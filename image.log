@@ -1,0 +1,1294 @@
+[32mINFO: [0mInvocation ID: db4f2dae-c58d-4cc5-9bf9-c9fe4c36b746
+[32mComputing main repo mapping:[0m 
+[32mLoading:[0m 
+[32mLoading:[0m 1 packages loaded
+[32mAnalyzing:[0m target //:image (1 packages loaded, 0 targets configured)
+[32mAnalyzing:[0m target //:image (1 packages loaded, 0 targets configured)
+
+[35mWARNING: [0mDownload from file:///Users/justin/Library/Application%20Support/switch-ios/gpu-device-data/m2v-device-15a8018125e4fec3.tar failed: class java.io.FileNotFoundException /Users/justin/Library/Application Support/switch-ios/gpu-device-data/m2v-device-15a8018125e4fec3.tar (No such file or directory)
+[33mDEBUG: [0m/Users/justin/Documents/GitHub/ios-on-switch-v1/gpu/deps.bzl:94:18: @gpu_device_data: m2v-device-15a8018125e4fec3.tar is in neither the repository cache nor /Users/justin/Library/Application Support/switch-ios/gpu-device-data/m2v-device-15a8018125e4fec3.tar; the seed is made without a console's data
+[32mAnalyzing:[0m target //:image (91 packages loaded, 13326 targets configured, 179 aspect applications)
+
+[32mINFO: [0mAnalyzed target //:image (92 packages loaded, 13331 targets configured, 179 aspect applications).
+[32m[1,387 / 2,013][0m Creating runfiles tree bazel-out/darwin_arm64-fastbuild/bin/install/image.runfiles; 0s local ... (6 actions running)
+[32m[3,556 / 11,135][0m Compiling boot/installer/apfs_tool.c [for tool]; 0s disk-cache, darwin-sandbox ... (8 actions, 7 running)
+[32m[8,601 / 14,805][0m Compiling boot/installer/apfs_tool.c [for tool]; 1s disk-cache, darwin-sandbox ... (8 actions, 6 running)
+[32m[11,635 / 16,685][0m Executing apple_genrule @@apple_support+//crosstool:exec_wrapped_clang.target_config [for tool]; 2s disk-cache, darwin-sandbox ... (9 actions, 7 running)
+[32m[11,648 / 16,705][0m Executing apple_genrule @@apple_support+//crosstool:exec_wrapped_clang.target_config [for tool]; 3s disk-cache, darwin-sandbox ... (8 actions running)
+[32m[11,670 / 17,103][0m Executing apple_genrule @@apple_support+//crosstool:exec_wrapped_clang.target_config [for tool]; 4s disk-cache, darwin-sandbox ... (9 actions running)
+[32m[11,680 / 17,112][0m Inflating the IPSW's 044-76034-038.dmg; 0s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[11,690 / 17,179][0m Inflating the IPSW's 044-76034-038.dmg; 1s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[11,699 / 17,181][0m Inflating the IPSW's 044-76034-038.dmg; 2s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[11,706 / 17,188][0m Inflating the IPSW's 044-76034-038.dmg; 4s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[11,713 / 17,188][0m Inflating the IPSW's 044-76034-038.dmg; 5s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[11,721 / 17,188][0m Inflating the IPSW's 044-76034-038.dmg; 6s disk-cache, darwin-sandbox ... (9 actions running)
+[32m[11,728 / 17,188][0m Inflating the IPSW's 044-76034-038.dmg; 7s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[11,735 / 17,188][0m Inflating the IPSW's 044-76034-038.dmg; 8s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[11,744 / 17,188][0m Inflating the IPSW's 044-76034-038.dmg; 9s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[11,754 / 17,188][0m Inflating the IPSW's 044-76034-038.dmg; 10s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[11,764 / 17,188][0m Inflating the IPSW's 044-76034-038.dmg; 11s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[11,773 / 17,188][0m Inflating the IPSW's 044-76034-038.dmg; 12s disk-cache, darwin-sandbox ... (10 actions running)
+[32mINFO: [0mFrom Executing genrule //third_party/mesa/src/util:shader_stats_h:
+
+****
+lxml or rnc2rng missing, skipping validation
+If this script fails, install for diagnostics
+****
+
+[32m[11,779 / 17,188][0m Inflating the IPSW's 044-76034-038.dmg; 13s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[11,962 / 17,188][0m Executing apple_genrule @@apple_support+//crosstool:generate_layering_check_modulemap [for tool]; 13s disk-cache, darwin-sandbox ... (9 actions running)
+[32m[12,368 / 17,189][0m Executing genrule //third_party/mesa/src/compiler/nir:nir_opt_algebraic_c; 13s disk-cache, darwin-sandbox ... (9 actions, 8 running)
+[32m[12,376 / 17,189][0m Executing genrule //third_party/mesa/src/compiler/nir:nir_opt_algebraic_c; 15s disk-cache, darwin-sandbox ... (9 actions, 8 running)
+[32m[12,381 / 17,189][0m Executing genrule //third_party/mesa/src/compiler/nir:nir_opt_algebraic_c; 16s disk-cache, darwin-sandbox ... (9 actions, 8 running)
+[32m[12,385 / 17,189][0m Executing genrule //third_party/mesa/src/compiler/nir:nir_opt_algebraic_c; 17s disk-cache, darwin-sandbox ... (9 actions, 7 running)
+[32m[12,391 / 17,189][0m Executing genrule //third_party/mesa/src/compiler/nir:nir_opt_algebraic_c; 18s disk-cache, darwin-sandbox ... (9 actions, 8 running)
+[32m[12,399 / 17,189][0m Executing genrule //third_party/mesa/src/compiler/nir:nir_opt_algebraic_c; 19s disk-cache, darwin-sandbox ... (9 actions, 8 running)
+[32m[12,406 / 17,189][0m Executing genrule //third_party/mesa/src/compiler/nir:nir_opt_algebraic_c; 20s disk-cache, darwin-sandbox ... (9 actions, 8 running)
+[32m[12,837 / 17,189][0m Executing genrule //third_party/mesa/src/compiler/nir:nir_opt_algebraic_c; 21s disk-cache, darwin-sandbox ... (9 actions, 8 running)
+[32m[13,557 / 17,189][0m Executing genrule //third_party/mesa/src/compiler/nir:nir_opt_algebraic_c; 22s disk-cache, darwin-sandbox ... (9 actions, 8 running)
+[32m[13,574 / 17,189][0m Executing genrule //third_party/mesa/src/compiler/nir:nir_opt_algebraic_c; 23s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[13,585 / 17,189][0m Executing apple_genrule @@apple_support+//crosstool:exec_libtool.target_config [for tool]; 6s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[13,593 / 17,189][0m Executing apple_genrule @@apple_support+//crosstool:exec_libtool.target_config [for tool]; 7s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[13,602 / 17,189][0m Executing apple_genrule @@apple_support+//crosstool:exec_libtool.target_config [for tool]; 8s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[13,629 / 17,257][0m Executing genrule //third_party/mesa/src/nouveau/headers:nv_push_clc96f_h; 0s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[13,701 / 17,268][0m Executing genrule //third_party/mesa/src/nouveau/headers:nv_push_clb197_h; 0s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[13,711 / 17,268][0m Executing genrule //third_party/mesa/src/nouveau/headers:nv_push_clc86f_h; 0s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[13,790 / 17,272][0m Compiling Rust (without process_wrapper) bin process_wrapper (6 files) [for tool]; 1s disk-cache, darwin-sandbox ... (10 actions running)
+[32mINFO: [0mFrom Laying out the Metal compiler's replies:
+compile replies {'kept': 0, 'refused': 0}
+[32m[13,797 / 17,272][0m Compiling Rust (without process_wrapper) bin process_wrapper (6 files) [for tool]; 2s disk-cache, darwin-sandbox ... (9 actions running)
+[32mINFO: [0mFrom Picking the pack's corpus lines:
+corpus for 21H461: 1224 lines taken; 1715 of other builds left out (24B119 1715), of them 289 Core Animation lines kept for their names
+our own apps' states: 45 lines (21H461.log)
+[32m[13,839 / 17,272][0m Executing apple_genrule @@apple_support+//crosstool:generate_layering_check_modulemap; 2s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[13,849 / 17,272][0m Executing apple_genrule @@apple_support+//crosstool:generate_layering_check_modulemap; 3s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[13,859 / 17,272][0m Executing apple_genrule @@apple_support+//crosstool:generate_layering_check_modulemap; 4s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[13,883 / 17,272][0m Executing apple_genrule @@apple_support+//crosstool:generate_layering_check_modulemap; 5s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[14,123 / 17,275][0m Executing apple_genrule @@apple_support+//crosstool:generate_layering_check_modulemap; 6s disk-cache, darwin-sandbox ... (9 actions running)
+[32mINFO: [0mFrom Indexing the crawled libraries' function names:
+bazel-out/darwin_arm64-fastbuild/bin/gpu/seed/21H461/crawl.names.json: 17250 function names in 153 libraries
+[32m[14,636 / 17,275][0m Executing apple_genrule @@apple_support+//crosstool:generate_layering_check_modulemap; 7s disk-cache, darwin-sandbox ... (9 actions, 8 running)
+[32mINFO: [0mFrom Resolving the shader corpus's libraries:
+library (lines: qc = QuartzCore by default, journaled, resolved by a unique name, guessed: in each of up to 3) 
+  /System/Library/PrivateFrameworks/RenderBox.framework/default.metallib         R.journaled=1097 R.resolved=80 S.journaled=1512 S.resolved=160
+  /System/Library/Frameworks/QuartzCore.framework/default.metallib               C.journaled=3 D.journaled=25 R.journaled=473 R.qc=539 S.journaled=297 S.qc=155
+  /System/Library/VideoProcessors/NRFV1.bundle/default.metallib                  C.journaled=94 R.journaled=115 S.journaled=73
+  /System/Library/Frameworks/MetalPerformanceShaders.framework/Frameworks/MPSImage.framework/default.metallib C.journaled=60 D.journaled=94 S.journaled=60
+  /Applications/SwitchHWTest.app/default.metallib                                C.journaled=11 D.journaled=26 R.journaled=111 S.journaled=2
+  /System/Library/PrivateFrameworks/VectorKit.framework/default.metallib         R.journaled=68 S.journaled=78
+  data:14af8d9fa06b96343082f9ccfaca240a5a34f5e15bd10d3f5992de57840b12b6          D.journaled=140
+  /System/Library/VideoProcessors/IntelligentDistortionCorrectionV1.bundle/default.metallib C.journaled=40 D.journaled=40
+  /System/Library/PrivateFrameworks/CinematicUtil.framework/default.metallib     C.journaled=43 S.journaled=27
+  /System/Library/PrivateFrameworks/PhotosUICore.framework/default.metallib      R.journaled=13 R.resolved=13 S.guessed=9 S.journaled=18 S.resolved=9
+  /System/Library/Frameworks/PencilKit.framework/default.metallib                C.journaled=7 D.journaled=8 R.journaled=14 S.journaled=25 S.resolved=7
+  /System/Library/VideoProcessors/VideoStabilizationV2.bundle/default.metallib   C.journaled=1 D.journaled=1 R.journaled=39 S.journaled=20
+  /System/Library/VideoProcessors/MetalFilter.bundle/default.metallib            R.journaled=18 S.journaled=18
+  /System/Library/PrivateFrameworks/CMImaging.framework/default.metallib         C.journaled=15 D.journaled=15 S.journaled=6
+  /System/Library/PrivateFrameworks/NanoUniverse.framework/default.metallib      R.journaled=12 S.journaled=22
+  /System/Library/Frameworks/CoreImage.framework/ci_stdlib_stitchable.metallib   S.guessed=5 S.journaled=26
+  /System/Library/Frameworks/VideoToolbox.framework/default.metallib             C.journaled=7 D.journaled=14 S.journaled=7 S.resolved=3
+  /System/Library/Frameworks/MetalPerformanceShaders.framework/Frameworks/MPSNeuralNetwork.framework/default.metallib D.journaled=30
+  ambiguous                                                                      R.ambiguous=8 S.ambiguous=12
+  /System/Library/PrivateFrameworks/WatchFacesWallpaperSupport.framework/PlugIns/KaleidoscopePoster.appex/default.metallib R.journaled=8 S.journaled=12
+  /System/Library/PrivateFrameworks/Espresso.framework/default.metallib          D.journaled=20
+  /System/Library/PrivateFrameworks/CinematicCommunication.framework/default.metallib C.journaled=9 S.journaled=9
+  /System/Library/Frameworks/MetalPerformanceShaders.framework/Frameworks/MPSMatrix.framework/default.metallib C.journaled=3 D.journaled=9 S.journaled=3
+  /System/Library/Frameworks/CoreImage.framework/coreui_archive.metallib         C.journaled=7 D.journaled=7
+  /System/Library/ExtensionKit/Extensions/PridePosterExtension.appex/default.metallib R.journaled=9 S.journaled=5
+  /System/Library/Frameworks/CoreImage.framework/ci_filters_stitchable.metallib  S.guessed=3 S.journaled=10
+  /System/Library/PrivateFrameworks/WeatherUI.framework/default.metallib         R.journaled=3 S.guessed=9 S.journaled=1
+  /private/var/containers/Bundle/Application/7AB0BCC3-DF84-4251-9A88-416960802D5A/KaleidoscopePosterApp.app/Extensions/KaleidoscopePoster.appex/default.metallib R.journaled=1 S.journaled=12
+  /System/Library/PrivateFrameworks/Tungsten.framework/default.metallib          R.journaled=13
+  /System/Library/PrivateFrameworks/VFX.framework/default.metallib               R.journaled=8 S.journaled=4
+  /private/var/containers/Bundle/Application/F7D686ED-248C-4E54-B17D-4CEB80C94774/PridePosterApp.app/Extensions/PridePosterExtension.appex/default.metallib C.journaled=2 D.journaled=2 R.journaled=1 S.journaled=5
+  /System/Library/PrivateFrameworks/WeatherUI.framework/ForegroundEffectShaders.metallib S.guessed=9
+  unknown                                                                        R.unknown=6 S.unknown=2
+  /System/Library/VideoProcessors/VideoDefringing.bundle/default.metallib        C.journaled=4 D.journaled=4
+  /System/Library/PrivateFrameworks/HelloPoster.framework/default.metallib       R.journaled=3 S.journaled=4
+  /System/Library/PrivateFrameworks/HelloPosterFramework.framework/default.metallib R.journaled=3 S.journaled=4
+  /System/Library/PrivateFrameworks/IconRendering.framework/default.metallib     S.journaled=6
+  /System/Library/PrivateFrameworks/WatchFacesWallpaperSupport.framework/default.metallib R.journaled=5 S.journaled=1
+  /System/Library/Frameworks/CoreImage.framework/ci_stdlib_stitchable_h.metallib S.guessed=5
+  /System/Library/PrivateFrameworks/ClockKitUI.framework/default.metallib        C.journaled=1 D.journaled=3
+  /System/Library/PrivateFrameworks/CinematicFraming.framework/default.metallib  C.journaled=2 D.journaled=2
+  data:4a87ba43637333934ac6c7ca13f8cf06974c553d0f66a107fe86ff07eaf842a3          D.journaled=4
+  data:03d8ef83d70042a0dce2a320595fe80959d6ecfcff4dfe4a4d6138fa38da2f62          D.journaled=4
+  /System/Library/Frameworks/CoreImage.framework/ci_filters.metallib             S.guessed=3
+  /System/Library/PrivateFrameworks/MediaCoreUI.framework/default.metallib       R.journaled=3
+  data:44f502910c7b402632d1fe17b41021270db1189fc6531e2429504dcf4e33635f          R.journaled=3
+  data:e43c5f0c9fb3a4765461a84ae5ff7365c462e67fcbc28871ca1b8785567ecd9e          C.journaled=1 D.journaled=2
+  data:f390c9e4c59a64d107b415e3aff68bd5866d2d9bcd0d47f1542948f26f98dc76          C.journaled=1 D.journaled=2
+  data:97554c1738a08a58d6f103d83fe3e7359cca5c5b288689aa35b87d863dd67351          C.journaled=1 D.journaled=2
+  data:ce9b7a76e845484b4ea0a5761313c1e5b1852c0eae811dc680b824c0492a22fe          C.journaled=1 D.journaled=2
+  data:2c3cd83ac4016a83749456fe788939895c196e6ed6eab6c915190115b7689df1          C.journaled=1 D.journaled=2
+  data:a254cc1e788cc02b2b5e6b9c961e8a2c8f8b9da817c0fb759a0be29acf88b9e5          C.journaled=1 D.journaled=2
+  data:620f61620043d62509d3c4984093cec09bfe1aa00b8957bb939a9481cc894759          R.journaled=3
+  data:6280c8a3b8ea80d51793caec085577a93e16774565827530323f3706f090f22c          C.journaled=1 D.journaled=2
+  data:1d968acc0c46ca32a88492c81424d2faa2cc63cb3e2fc417500e7cbb8e6e34e4          C.journaled=1 D.journaled=2
+  data:f69ba7153248940672608b1b78cb6e8ef4f86493b60a4046d76e6e70ab6e2f52          D.journaled=3
+  data:6f5ee3d8b032cd04654ce510139a17d8f275a6fea3bba417d7a3a38caaf9e02e          C.journaled=1 S.journaled=1
+  data:61436f4c6a127cc85d545b83cf1713e06ab6ada5597dde93c2e8f755a996eff6          C.journaled=1 S.journaled=1
+  data:d138e3f60892890d3116beead0a8bf696681369c7f66f47cad95f1bc2c36126b          R.journaled=2
+  /System/Library/ExtensionKit/Extensions/MercuryPosterExtension.appex/default.metallib R.journaled=1 S.journaled=1
+  data:3c1cdb128b11284bede6c80c0f9a0861d0d630b8a80ae7f7273118924fc490c1          C.journaled=1 D.journaled=1
+  data:284704013e52994ecd408e1da8e1143b0fff896d49719b0a7d9df720b45e16ff          C.journaled=1 D.journaled=1
+  /System/Library/PrivateFrameworks/CMCapture.framework/default.metallib         C.journaled=1 D.journaled=1
+  data:4d0ae783a777715300845bea273df8e1827739c0e80a6b2c84f6172df9747ce0          C.journaled=1 D.journaled=1
+  data:5c0c4cafa197b6a7da9751f62739e2b9834065b572eff30c2ba0478fe35fc4c1          C.journaled=1 D.journaled=1
+  data:4fcaed091824cd15e677558f38a00b9a66bfb7fb42c28fbebcc941480012d107          C.journaled=1 D.journaled=1
+  data:29859fa406aa1a3ce7350d2ec93af8d39863319149779009626b88a59c3f33f2          C.journaled=1 D.journaled=1
+  data:014fdac93ea73985cd7167ac2469f3f295afc1782f37a1f53f58bb1a5e1f4aed          C.journaled=1 D.journaled=1
+  data:41f747638533ddc008e9039aa9793cf216b587af032870b1e189040086cdc790          C.journaled=1 D.journaled=1
+  data:d921181639cd5bacbc65e66563c3c02eca9b4554679a55f40353f59cf3259d8c          C.journaled=1 D.journaled=1
+  data:f47ac5a8f3f24a8d9caaf0198396f4b5023ad9552d136e3f6a52e48b40be11bf          C.journaled=1 D.journaled=1
+  data:555c3c74b99f0f9543a25d3d6d83953462273d199e5264b5a53fba660369986c          C.journaled=1 D.journaled=1
+  /Applications/SwitchHWTest27e.app/default.metallib                             C.journaled=1 D.journaled=1
+  data:ba17cb0ff576192186c9abcddb48bfc0b7213dfee471ea5e298c507c99e4d692          C.journaled=1 D.journaled=1
+  data:022acdda98cea741c1a9635735b48aa3360c4dc03b4c70361aca20bc407e1722          D.journaled=2
+  data:5ec8316e613c8bdc1a47488355e90234dca6f08e05701b17c36aa586ee6175c5          D.journaled=2
+  data:b491ccaec878d2ded7bdc5255c2a42301181bba3cece203b7b54b47312f8bb26          D.journaled=2
+  data:ca2375fa1c5b391ed4c1331337ce795633529aead01f580d35e2791d13a6d656          D.journaled=2
+  data:e9b97d8d49395fd323ba48eb2d4ad4a58e559ee4a35b099371d47af30e439316          D.journaled=2
+  /private/var/containers/Bundle/Application/24337E25-DE08-46A3-9C5E-99E73A16A2F7/UnityPosterApp.app/Extensions/Unity2025Poster.appex/default.metallib R.journaled=1
+  data:8f840f0c81b46cd8ae83f4302915172f3bd67f982a85562d4f7bb33b7d9a63f8          D.journaled=1
+  data:650ce73f341d5be7fd4ff3f3c50859e0ecb166b1c95596a7cbc939ae6786a619          D.journaled=1
+  data:6a6a1233ce8a1ffb0d3ecd5825d4cc10de7b437ea991eb78dfd8f2f98e736fe9          D.journaled=1
+  data:96f0ad08308d33d9c5735742c51067d1e4d5ba2af97b502a1b4678e8f199a3fc          D.journaled=1
+  data:8e92d9706ad7625c384209c32844caabc44b1fbfab6e50fbf82872c43c1d5cbf          D.journaled=1
+  data:d107bed0b4e696266f000b532e19d5db33315cac86a6c30cbbc5db8f4b6c2bf5          D.journaled=1
+  data:f7f8c717a3aec017b5611b2c529974dfacdb37d445df115ae0562d9d3a09eaa9          D.journaled=1
+  data:ee057db03d749766127a9196460344cbde8bf1d1ebf506d869eb55c386bf4c69          D.journaled=1
+  data:8057ca7b9162d8467b4864f02b0128f3f896cd84dce1644e843af0f0f133b655          D.journaled=1
+  data:882e014572cd73a2a7376952ff1df1e78ac62510d1af6790afed00f5e21bfd26          D.journaled=1
+  data:2003662762933ee290e8212d6b598d1e53bb8b545559af1b870c81a1b6bf0496          D.journaled=1
+  data:84e690fd4bcfe2f485973072120d1dd8d664e20596a837cf2ec210a9348973ba          D.journaled=1
+  data:dc44fd825f322aa9bf7662bf95b781ffb5611d9866b5dff5ae2726889e4c7f21          D.journaled=1
+  data:5229bc3412bbd7b56d95014ae30606f6f7b6031e6f9c6a06bda1a79c5b34cf4d          D.journaled=1
+  data:9ac190568d0175f717bb1ae9610fba603b2eb25a8bcadaa96dd44b5aa07bc808          D.journaled=1
+  data:62d750a22a48cebab82a693a4dcdbc93e686e1feb06256f358541dabfd08c21f          D.journaled=1
+  data:aa23019d50e87b9b8ecd304b0d1e8ebe8c3859d10e646ff7fcd114e9416b2ee6          D.journaled=1
+  data:e977d3f74102de38d1fd3c5a1a13e85060bfce588030eabd026e3903218e1646          D.journaled=1
+  data:d73521f74d2f5b6d86637e98631d5804acd784803c59b73559fd6b16fe18a6a1          D.journaled=1
+  data:a57974606ca79344ebdc84519146ffa46235b80f6b597c3d86b7707d8666f2c1          D.journaled=1
+  data:46ca2b38ac5cbfe52c686d7c8ba911ebcae5f0132b1c9db664bd35db1cd1d491          D.journaled=1
+  data:3ba3ed56e79d587109aafdcbbdbe4119d868aea2dff99317a11bddab829fbabf          D.journaled=1
+  data:6c8de386ae386f059de389374ab28efe241adbfba1e1178073a3b39d84dca22e          D.journaled=1
+  data:f3758244c48fb3cbf9df471cf1769a7355bdbe8d9cfdeeb146ba9436d84f3a7f          D.journaled=1
+  data:cf92922b9820f867d79602a884535d77c7f8d8f4aad0ec2eac2614a61e322dd2          D.journaled=1
+  data:091cbed648030ba9b6c73b11f352c4a63ba3c6aedcdf7414ab0c7426f3120502          D.journaled=1
+  data:5cbc7958021517fdd73484570aef3273a96c60b38de01127d222e663d919702a          D.journaled=1
+  data:c0391bfff780bfcc730b8b663ec040164c75ecfb9a36470a45ce9eccfa8dfb35          D.journaled=1
+  data:eb4279ccd13bb25991217c4662648c6c6d1aeb78e17bc25df1479849e02b2879          D.journaled=1
+  data:1b951b461587c6e0d88020c9d26d9977905af16d3e8f83019d8bb078f0822c2e          D.journaled=1
+  data:afc37779ca8379e84499f4ea6fceb7da6f3925f06ff2223bb1c63e942823a635          D.journaled=1
+  data:5982473de8388f62e8b3e3b572833f3d9e77f7d54f9f4762a05b7290ce6a225a          D.journaled=1
+  data:eb5e5a98d97ad932b06df1a97911114ea10371f34cc5ae5fed74c588ed3fee15          D.journaled=1
+  data:8193234f4ab083f762372210ee6eb846a3822af7e5e45ab93cb66ae2bcd28b91          D.journaled=1
+  data:7e6a69c5cf94dada057c895d229dad4d79ab0495af2fb4123a6de11c8ae0c4c8          D.journaled=1
+[32m[15,426 / 17,275][0m Executing apple_genrule @@apple_support+//crosstool:generate_layering_check_modulemap; 8s disk-cache, darwin-sandbox ... (9 actions running)
+[32m[16,044 / 17,275][0m Executing apple_genrule @@apple_support+//crosstool:generate_layering_check_modulemap; 9s disk-cache, darwin-sandbox ... (9 actions, 8 running)
+[32m[16,272 / 17,300][0m Executing apple_genrule @@apple_support+//crosstool:generate_layering_check_modulemap; 10s disk-cache, darwin-sandbox ... (9 actions, 8 running)
+[32m[16,364 / 17,580][0m Executing apple_genrule @@apple_support+//crosstool:generate_layering_check_modulemap; 11s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[16,441 / 17,604][0m Executing apple_genrule @@apple_support+//crosstool:generate_layering_check_modulemap; 12s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[16,461 / 17,621][0m Executing apple_genrule @@apple_support+//crosstool:generate_layering_check_modulemap; 13s disk-cache, darwin-sandbox ... (9 actions, 8 running)
+[32m[16,473 / 17,652][0m Executing apple_genrule @@apple_support+//crosstool:generate_layering_check_modulemap; 14s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[16,481 / 17,652][0m Splitting the pack's states into buckets; 13s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[16,491 / 17,659][0m Splitting the pack's states into buckets; 14s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[16,501 / 17,659][0m Splitting the pack's states into buckets; 15s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[16,509 / 17,661][0m Splitting the pack's states into buckets; 16s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[16,514 / 17,661][0m Splitting the pack's states into buckets; 17s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[16,520 / 17,672][0m Splitting the pack's states into buckets; 19s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[16,543 / 17,679][0m Splitting the pack's states into buckets; 20s disk-cache, darwin-sandbox ... (10 actions, 8 running)
+[32m[16,554 / 17,679][0m Splitting the pack's states into buckets; 21s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[16,571 / 17,693][0m Splitting the pack's states into buckets; 22s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[16,583 / 17,697][0m Splitting the pack's states into buckets; 23s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[16,593 / 17,706][0m Splitting the pack's states into buckets; 24s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[16,601 / 17,706][0m Splitting the pack's states into buckets; 25s disk-cache, darwin-sandbox ... (10 actions running)
+[32mINFO: [0mFrom Planning the shader seed's buckets:
+plan: {"corpus.C": 333, "corpus.D": 526, "corpus.R": 2536, "corpus.S": 2475, "kernels.C": 6442, "neighbours.R": 37834, "targets.R": 37830}
+[32m[16,620 / 17,710][0m Splitting the pack's states into buckets; 26s disk-cache, darwin-sandbox ... (9 actions, 8 running)
+[32m[16,645 / 17,710][0m Splitting the pack's states into buckets; 27s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[16,670 / 17,710][0m Splitting the pack's states into buckets; 28s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[16,683 / 17,713][0m Splitting the pack's states into buckets; 29s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[16,696 / 17,717][0m Splitting the pack's states into buckets; 30s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[16,704 / 17,719][0m Splitting the pack's states into buckets; 31s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[16,710 / 17,719][0m Splitting the pack's states into buckets; 32s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[16,716 / 17,719][0m Splitting the pack's states into buckets; 33s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[16,735 / 17,719][0m Splitting the pack's states into buckets; 34s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[16,759 / 17,719][0m Splitting the pack's states into buckets; 35s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[16,786 / 17,719][0m Splitting the pack's states into buckets; 36s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[16,817 / 17,719][0m Splitting the pack's states into buckets; 37s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[16,844 / 17,719][0m Splitting the pack's states into buckets; 38s disk-cache, darwin-sandbox ... (9 actions running)
+[32m[16,872 / 17,719][0m Splitting the pack's states into buckets; 39s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[16,898 / 17,719][0m Splitting the pack's states into buckets; 40s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[16,917 / 17,719][0m Splitting the pack's states into buckets; 41s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[16,945 / 17,719][0m Splitting the pack's states into buckets; 42s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[16,973 / 17,719][0m Splitting the pack's states into buckets; 43s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[16,987 / 17,719][0m Splitting the pack's states into buckets; 44s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,000 / 17,719][0m Splitting the pack's states into buckets; 45s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,007 / 17,719][0m Splitting the pack's states into buckets; 46s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,019 / 17,719][0m Splitting the pack's states into buckets; 47s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,024 / 17,719][0m Splitting the pack's states into buckets; 48s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,029 / 17,719][0m Splitting the pack's states into buckets; 49s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,037 / 17,719][0m Splitting the pack's states into buckets; 50s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,045 / 17,719][0m Splitting the pack's states into buckets; 51s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,053 / 17,719][0m Splitting the pack's states into buckets; 52s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,059 / 17,719][0m Splitting the pack's states into buckets; 53s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,063 / 17,719][0m Splitting the pack's states into buckets; 54s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,073 / 17,719][0m Splitting the pack's states into buckets; 55s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,086 / 17,719][0m Splitting the pack's states into buckets; 56s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,104 / 17,719][0m Splitting the pack's states into buckets; 57s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,121 / 17,719][0m Splitting the pack's states into buckets; 58s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,135 / 17,719][0m Splitting the pack's states into buckets; 59s disk-cache, darwin-sandbox ... (9 actions running)
+[32m[17,150 / 17,719][0m Splitting the pack's states into buckets; 60s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,167 / 17,719][0m Splitting the pack's states into buckets; 61s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,181 / 17,719][0m Splitting the pack's states into buckets; 62s disk-cache, darwin-sandbox ... (10 actions running)
+[32mINFO: [0mFrom Compiling Rust staticlib nak_rs (54 files):
+[1m[33mwarning[0m[1m: unexpected `cfg` condition name: `test`[0m
+  [1m[94m--> [0m../mesa/src/nouveau/compiler/nak/lib.rs:49:11
+   [1m[94m|[0m
+[1m[94m49[0m [1m[94m|[0m #[cfg(all(test, not(nak_host_tests)))]
+   [1m[94m|[0m           [1m[33m^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mhelp[0m: expected names are: `switch_release` and 31 more
+   [1m[94m= [0m[1mhelp[0m: consider using a Cargo feature instead
+   [1m[94m= [0m[1mhelp[0m: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+            [lints.rust]
+            unexpected_cfgs = { level = "warn", check-cfg = ['cfg(test)'] }
+   [1m[94m= [0m[1mhelp[0m: or consider adding `println!("cargo::rustc-check-cfg=cfg(test)");` to the top of the `build.rs`
+   [1m[94m= [0m[1mnote[0m: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+   [1m[94m= [0m[1mnote[0m: `#[warn(unexpected_cfgs)]` on by default
+
+[1m[33mwarning[0m[1m: unexpected `cfg` condition name: `nak_host_tests`[0m
+  [1m[94m--> [0m../mesa/src/nouveau/compiler/nak/lib.rs:49:21
+   [1m[94m|[0m
+[1m[94m49[0m [1m[94m|[0m #[cfg(all(test, not(nak_host_tests)))]
+   [1m[94m|[0m                     [1m[33m^^^^^^^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mhelp[0m: consider using a Cargo feature instead
+   [1m[94m= [0m[1mhelp[0m: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+            [lints.rust]
+            unexpected_cfgs = { level = "warn", check-cfg = ['cfg(nak_host_tests)'] }
+   [1m[94m= [0m[1mhelp[0m: or consider adding `println!("cargo::rustc-check-cfg=cfg(nak_host_tests)");` to the top of the `build.rs`
+   [1m[94m= [0m[1mnote[0m: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+[1m[33mwarning[0m[1m: unexpected `cfg` condition name: `test`[0m
+  [1m[94m--> [0m../mesa/src/nouveau/compiler/nak/lib.rs:52:11
+   [1m[94m|[0m
+[1m[94m52[0m [1m[94m|[0m #[cfg(all(test, not(nak_host_tests)))]
+   [1m[94m|[0m           [1m[33m^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mhelp[0m: consider using a Cargo feature instead
+   [1m[94m= [0m[1mhelp[0m: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+            [lints.rust]
+            unexpected_cfgs = { level = "warn", check-cfg = ['cfg(test)'] }
+   [1m[94m= [0m[1mhelp[0m: or consider adding `println!("cargo::rustc-check-cfg=cfg(test)");` to the top of the `build.rs`
+   [1m[94m= [0m[1mnote[0m: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+[1m[33mwarning[0m[1m: unexpected `cfg` condition name: `nak_host_tests`[0m
+  [1m[94m--> [0m../mesa/src/nouveau/compiler/nak/lib.rs:52:21
+   [1m[94m|[0m
+[1m[94m52[0m [1m[94m|[0m #[cfg(all(test, not(nak_host_tests)))]
+   [1m[94m|[0m                     [1m[33m^^^^^^^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mhelp[0m: consider using a Cargo feature instead
+   [1m[94m= [0m[1mhelp[0m: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+            [lints.rust]
+            unexpected_cfgs = { level = "warn", check-cfg = ['cfg(nak_host_tests)'] }
+   [1m[94m= [0m[1mhelp[0m: or consider adding `println!("cargo::rustc-check-cfg=cfg(nak_host_tests)");` to the top of the `build.rs`
+   [1m[94m= [0m[1mnote[0m: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+[1m[33mwarning[0m[1m: unexpected `cfg` condition name: `test`[0m
+  [1m[94m--> [0m../mesa/src/nouveau/compiler/nak/lib.rs:55:11
+   [1m[94m|[0m
+[1m[94m55[0m [1m[94m|[0m #[cfg(all(test, not(nak_host_tests)))]
+   [1m[94m|[0m           [1m[33m^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mhelp[0m: consider using a Cargo feature instead
+   [1m[94m= [0m[1mhelp[0m: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+            [lints.rust]
+            unexpected_cfgs = { level = "warn", check-cfg = ['cfg(test)'] }
+   [1m[94m= [0m[1mhelp[0m: or consider adding `println!("cargo::rustc-check-cfg=cfg(test)");` to the top of the `build.rs`
+   [1m[94m= [0m[1mnote[0m: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+[1m[33mwarning[0m[1m: unexpected `cfg` condition name: `nak_host_tests`[0m
+  [1m[94m--> [0m../mesa/src/nouveau/compiler/nak/lib.rs:55:21
+   [1m[94m|[0m
+[1m[94m55[0m [1m[94m|[0m #[cfg(all(test, not(nak_host_tests)))]
+   [1m[94m|[0m                     [1m[33m^^^^^^^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mhelp[0m: consider using a Cargo feature instead
+   [1m[94m= [0m[1mhelp[0m: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+            [lints.rust]
+            unexpected_cfgs = { level = "warn", check-cfg = ['cfg(nak_host_tests)'] }
+   [1m[94m= [0m[1mhelp[0m: or consider adding `println!("cargo::rustc-check-cfg=cfg(nak_host_tests)");` to the top of the `build.rs`
+   [1m[94m= [0m[1mnote[0m: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+[1m[33mwarning[0m[1m: unexpected `cfg` condition name: `test`[0m
+    [1m[94m--> [0m../mesa/src/nouveau/compiler/nak/builder.rs:1056:7
+     [1m[94m|[0m
+[1m[94m1056[0m [1m[94m|[0m #[cfg(test)]
+     [1m[94m|[0m       [1m[33m^^^^[0m
+     [1m[94m|[0m
+     [1m[94m= [0m[1mhelp[0m: consider using a Cargo feature instead
+     [1m[94m= [0m[1mhelp[0m: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+              [lints.rust]
+              unexpected_cfgs = { level = "warn", check-cfg = ['cfg(test)'] }
+     [1m[94m= [0m[1mhelp[0m: or consider adding `println!("cargo::rustc-check-cfg=cfg(test)");` to the top of the `build.rs`
+     [1m[94m= [0m[1mnote[0m: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+[1m[33mwarning[0m[1m: unexpected `cfg` condition name: `test`[0m
+    [1m[94m--> [0m../mesa/src/nouveau/compiler/nak/calc_instr_deps.rs:1638:7
+     [1m[94m|[0m
+[1m[94m1638[0m [1m[94m|[0m #[cfg(test)]
+     [1m[94m|[0m       [1m[33m^^^^[0m
+     [1m[94m|[0m
+     [1m[94m= [0m[1mhelp[0m: consider using a Cargo feature instead
+     [1m[94m= [0m[1mhelp[0m: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+              [lints.rust]
+              unexpected_cfgs = { level = "warn", check-cfg = ['cfg(test)'] }
+     [1m[94m= [0m[1mhelp[0m: or consider adding `println!("cargo::rustc-check-cfg=cfg(test)");` to the top of the `build.rs`
+     [1m[94m= [0m[1mnote[0m: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+[1m[33mwarning[0m[1m: unexpected `cfg` condition name: `test`[0m
+   [1m[94m--> [0m../mesa/src/nouveau/compiler/nak/opt_instr_sched_postpass.rs:377:11
+    [1m[94m|[0m
+[1m[94m377[0m [1m[94m|[0m #[cfg(all(test, nak_host_tests))]
+    [1m[94m|[0m           [1m[33m^^^^[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mhelp[0m: consider using a Cargo feature instead
+    [1m[94m= [0m[1mhelp[0m: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+             [lints.rust]
+             unexpected_cfgs = { level = "warn", check-cfg = ['cfg(test)'] }
+    [1m[94m= [0m[1mhelp[0m: or consider adding `println!("cargo::rustc-check-cfg=cfg(test)");` to the top of the `build.rs`
+    [1m[94m= [0m[1mnote[0m: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+[1m[33mwarning[0m[1m: unexpected `cfg` condition name: `nak_host_tests`[0m
+   [1m[94m--> [0m../mesa/src/nouveau/compiler/nak/opt_instr_sched_postpass.rs:377:17
+    [1m[94m|[0m
+[1m[94m377[0m [1m[94m|[0m #[cfg(all(test, nak_host_tests))]
+    [1m[94m|[0m                 [1m[33m^^^^^^^^^^^^^^[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mhelp[0m: consider using a Cargo feature instead
+    [1m[94m= [0m[1mhelp[0m: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+             [lints.rust]
+             unexpected_cfgs = { level = "warn", check-cfg = ['cfg(nak_host_tests)'] }
+    [1m[94m= [0m[1mhelp[0m: or consider adding `println!("cargo::rustc-check-cfg=cfg(nak_host_tests)");` to the top of the `build.rs`
+    [1m[94m= [0m[1mnote[0m: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+[1m[33mwarning[0m[1m: unexpected `cfg` condition name: `test`[0m
+  [1m[94m--> [0m../mesa/src/nouveau/compiler/nak/opt_instr_sched_prepass.rs:41:7
+   [1m[94m|[0m
+[1m[94m41[0m [1m[94m|[0m #[cfg(test)]
+   [1m[94m|[0m       [1m[33m^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mhelp[0m: consider using a Cargo feature instead
+   [1m[94m= [0m[1mhelp[0m: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+            [lints.rust]
+            unexpected_cfgs = { level = "warn", check-cfg = ['cfg(test)'] }
+   [1m[94m= [0m[1mhelp[0m: or consider adding `println!("cargo::rustc-check-cfg=cfg(test)");` to the top of the `build.rs`
+   [1m[94m= [0m[1mnote[0m: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+[1m[33mwarning[0m[1m: unexpected `cfg` condition name: `test`[0m
+    [1m[94m--> [0m../mesa/src/nouveau/compiler/nak/opt_instr_sched_prepass.rs:1151:11
+     [1m[94m|[0m
+[1m[94m1151[0m [1m[94m|[0m #[cfg(all(test, nak_host_tests))]
+     [1m[94m|[0m           [1m[33m^^^^[0m
+     [1m[94m|[0m
+     [1m[94m= [0m[1mhelp[0m: consider using a Cargo feature instead
+     [1m[94m= [0m[1mhelp[0m: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+              [lints.rust]
+              unexpected_cfgs = { level = "warn", check-cfg = ['cfg(test)'] }
+     [1m[94m= [0m[1mhelp[0m: or consider adding `println!("cargo::rustc-check-cfg=cfg(test)");` to the top of the `build.rs`
+     [1m[94m= [0m[1mnote[0m: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+[1m[33mwarning[0m[1m: unexpected `cfg` condition name: `nak_host_tests`[0m
+    [1m[94m--> [0m../mesa/src/nouveau/compiler/nak/opt_instr_sched_prepass.rs:1151:17
+     [1m[94m|[0m
+[1m[94m1151[0m [1m[94m|[0m #[cfg(all(test, nak_host_tests))]
+     [1m[94m|[0m                 [1m[33m^^^^^^^^^^^^^^[0m
+     [1m[94m|[0m
+     [1m[94m= [0m[1mhelp[0m: consider using a Cargo feature instead
+     [1m[94m= [0m[1mhelp[0m: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+              [lints.rust]
+              unexpected_cfgs = { level = "warn", check-cfg = ['cfg(nak_host_tests)'] }
+     [1m[94m= [0m[1mhelp[0m: or consider adding `println!("cargo::rustc-check-cfg=cfg(nak_host_tests)");` to the top of the `build.rs`
+     [1m[94m= [0m[1mnote[0m: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+[1m[33mwarning[0m[1m: unexpected `cfg` condition name: `test`[0m
+   [1m[94m--> [0m../mesa/src/nouveau/compiler/nak/opt_sm53_half_probe.rs:789:7
+    [1m[94m|[0m
+[1m[94m789[0m [1m[94m|[0m #[cfg(test)]
+    [1m[94m|[0m       [1m[33m^^^^[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mhelp[0m: consider using a Cargo feature instead
+    [1m[94m= [0m[1mhelp[0m: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+             [lints.rust]
+             unexpected_cfgs = { level = "warn", check-cfg = ['cfg(test)'] }
+    [1m[94m= [0m[1mhelp[0m: or consider adding `println!("cargo::rustc-check-cfg=cfg(test)");` to the top of the `build.rs`
+    [1m[94m= [0m[1mnote[0m: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+[1m[33mwarning[0m[1m: unexpected `cfg` condition name: `test`[0m
+   [1m[94m--> [0m../mesa/src/nouveau/compiler/nak/opt_sm53_half_probe.rs:602:11
+    [1m[94m|[0m
+[1m[94m602[0m [1m[94m|[0m     #[cfg(test)]
+    [1m[94m|[0m           [1m[33m^^^^[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mhelp[0m: consider using a Cargo feature instead
+    [1m[94m= [0m[1mhelp[0m: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+             [lints.rust]
+             unexpected_cfgs = { level = "warn", check-cfg = ['cfg(test)'] }
+    [1m[94m= [0m[1mhelp[0m: or consider adding `println!("cargo::rustc-check-cfg=cfg(test)");` to the top of the `build.rs`
+    [1m[94m= [0m[1mnote[0m: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+[1m[33mwarning[0m[1m: unexpected `cfg` condition name: `test`[0m
+   [1m[94m--> [0m../mesa/src/nouveau/compiler/nak/opt_unorm_outputs.rs:118:7
+    [1m[94m|[0m
+[1m[94m118[0m [1m[94m|[0m #[cfg(test)]
+    [1m[94m|[0m       [1m[33m^^^^[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mhelp[0m: consider using a Cargo feature instead
+    [1m[94m= [0m[1mhelp[0m: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+             [lints.rust]
+             unexpected_cfgs = { level = "warn", check-cfg = ['cfg(test)'] }
+    [1m[94m= [0m[1mhelp[0m: or consider adding `println!("cargo::rustc-check-cfg=cfg(test)");` to the top of the `build.rs`
+    [1m[94m= [0m[1mnote[0m: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+[1m[33mwarning[0m[1m: unexpected `cfg` condition name: `test`[0m
+   [1m[94m--> [0m../mesa/src/nouveau/compiler/nak/reg_banks.rs:245:7
+    [1m[94m|[0m
+[1m[94m245[0m [1m[94m|[0m #[cfg(test)]
+    [1m[94m|[0m       [1m[33m^^^^[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mhelp[0m: consider using a Cargo feature instead
+    [1m[94m= [0m[1mhelp[0m: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+             [lints.rust]
+             unexpected_cfgs = { level = "warn", check-cfg = ['cfg(test)'] }
+    [1m[94m= [0m[1mhelp[0m: or consider adding `println!("cargo::rustc-check-cfg=cfg(test)");` to the top of the `build.rs`
+    [1m[94m= [0m[1mnote[0m: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+[1m[33mwarning[0m[1m: unexpected `cfg` condition name: `test`[0m
+  [1m[94m--> [0m../mesa/src/nouveau/compiler/nak/sm50.rs:13:7
+   [1m[94m|[0m
+[1m[94m13[0m [1m[94m|[0m #[cfg(test)]
+   [1m[94m|[0m       [1m[33m^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mhelp[0m: consider using a Cargo feature instead
+   [1m[94m= [0m[1mhelp[0m: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+            [lints.rust]
+            unexpected_cfgs = { level = "warn", check-cfg = ['cfg(test)'] }
+   [1m[94m= [0m[1mhelp[0m: or consider adding `println!("cargo::rustc-check-cfg=cfg(test)");` to the top of the `build.rs`
+   [1m[94m= [0m[1mnote[0m: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+[1m[33mwarning[0m[1m: unexpected `cfg` condition name: `test`[0m
+  [1m[94m--> [0m../mesa/src/nouveau/compiler/nak/sm50.rs:15:7
+   [1m[94m|[0m
+[1m[94m15[0m [1m[94m|[0m #[cfg(test)]
+   [1m[94m|[0m       [1m[33m^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mhelp[0m: consider using a Cargo feature instead
+   [1m[94m= [0m[1mhelp[0m: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+            [lints.rust]
+            unexpected_cfgs = { level = "warn", check-cfg = ['cfg(test)'] }
+   [1m[94m= [0m[1mhelp[0m: or consider adding `println!("cargo::rustc-check-cfg=cfg(test)");` to the top of the `build.rs`
+   [1m[94m= [0m[1mnote[0m: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+[1m[33mwarning[0m[1m: unexpected `cfg` condition name: `test`[0m
+  [1m[94m--> [0m../mesa/src/nouveau/compiler/nak/sm50.rs:17:7
+   [1m[94m|[0m
+[1m[94m17[0m [1m[94m|[0m #[cfg(test)]
+   [1m[94m|[0m       [1m[33m^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mhelp[0m: consider using a Cargo feature instead
+   [1m[94m= [0m[1mhelp[0m: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+            [lints.rust]
+            unexpected_cfgs = { level = "warn", check-cfg = ['cfg(test)'] }
+   [1m[94m= [0m[1mhelp[0m: or consider adding `println!("cargo::rustc-check-cfg=cfg(test)");` to the top of the `build.rs`
+   [1m[94m= [0m[1mnote[0m: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+[1m[33mwarning[0m[1m: unexpected `cfg` condition name: `test`[0m
+  [1m[94m--> [0m../mesa/src/nouveau/compiler/nak/sm50.rs:19:7
+   [1m[94m|[0m
+[1m[94m19[0m [1m[94m|[0m #[cfg(test)]
+   [1m[94m|[0m       [1m[33m^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mhelp[0m: consider using a Cargo feature instead
+   [1m[94m= [0m[1mhelp[0m: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+            [lints.rust]
+            unexpected_cfgs = { level = "warn", check-cfg = ['cfg(test)'] }
+   [1m[94m= [0m[1mhelp[0m: or consider adding `println!("cargo::rustc-check-cfg=cfg(test)");` to the top of the `build.rs`
+   [1m[94m= [0m[1mnote[0m: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+[1m[33mwarning[0m[1m: unexpected `cfg` condition name: `test`[0m
+    [1m[94m--> [0m../mesa/src/nouveau/compiler/nak/sm50.rs:4083:7
+     [1m[94m|[0m
+[1m[94m4083[0m [1m[94m|[0m #[cfg(test)]
+     [1m[94m|[0m       [1m[33m^^^^[0m
+     [1m[94m|[0m
+     [1m[94m= [0m[1mhelp[0m: consider using a Cargo feature instead
+     [1m[94m= [0m[1mhelp[0m: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+              [lints.rust]
+              unexpected_cfgs = { level = "warn", check-cfg = ['cfg(test)'] }
+     [1m[94m= [0m[1mhelp[0m: or consider adding `println!("cargo::rustc-check-cfg=cfg(test)");` to the top of the `build.rs`
+     [1m[94m= [0m[1mnote[0m: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+[1m[33mwarning[0m[1m: unexpected `cfg` condition name: `test`[0m
+   [1m[94m--> [0m../mesa/src/nouveau/compiler/nak/sm50/hsetp2.rs:103:7
+    [1m[94m|[0m
+[1m[94m103[0m [1m[94m|[0m #[cfg(test)]
+    [1m[94m|[0m       [1m[33m^^^^[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mhelp[0m: consider using a Cargo feature instead
+    [1m[94m= [0m[1mhelp[0m: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+             [lints.rust]
+             unexpected_cfgs = { level = "warn", check-cfg = ['cfg(test)'] }
+    [1m[94m= [0m[1mhelp[0m: or consider adding `println!("cargo::rustc-check-cfg=cfg(test)");` to the top of the `build.rs`
+    [1m[94m= [0m[1mnote[0m: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+[1m[33mwarning[0m[1m: unexpected `cfg` condition name: `test`[0m
+   [1m[94m--> [0m../mesa/src/nouveau/compiler/nak/sm50/int3.rs:218:7
+    [1m[94m|[0m
+[1m[94m218[0m [1m[94m|[0m #[cfg(test)]
+    [1m[94m|[0m       [1m[33m^^^^[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mhelp[0m: consider using a Cargo feature instead
+    [1m[94m= [0m[1mhelp[0m: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+             [lints.rust]
+             unexpected_cfgs = { level = "warn", check-cfg = ['cfg(test)'] }
+    [1m[94m= [0m[1mhelp[0m: or consider adding `println!("cargo::rustc-check-cfg=cfg(test)");` to the top of the `build.rs`
+    [1m[94m= [0m[1mnote[0m: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+[1m[33mwarning[0m[1m: unexpected `cfg` condition name: `test`[0m
+   [1m[94m--> [0m../mesa/src/nouveau/compiler/nak/sm50/texs.rs:189:7
+    [1m[94m|[0m
+[1m[94m189[0m [1m[94m|[0m #[cfg(test)]
+    [1m[94m|[0m       [1m[33m^^^^[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mhelp[0m: consider using a Cargo feature instead
+    [1m[94m= [0m[1mhelp[0m: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+             [lints.rust]
+             unexpected_cfgs = { level = "warn", check-cfg = ['cfg(test)'] }
+    [1m[94m= [0m[1mhelp[0m: or consider adding `println!("cargo::rustc-check-cfg=cfg(test)");` to the top of the `build.rs`
+    [1m[94m= [0m[1mnote[0m: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+[1m[33mwarning[0m[1m: unused import: `crate::ir::*`[0m
+  [1m[94m--> [0m../mesa/src/nouveau/compiler/nak/sm50/texs.rs:10:5
+   [1m[94m|[0m
+[1m[94m10[0m [1m[94m|[0m use crate::ir::*;
+   [1m[94m|[0m     [1m[33m^^^^^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+[1m[33mwarning[0m[1m: unexpected `cfg` condition name: `test`[0m
+   [1m[94m--> [0m../mesa/src/nouveau/compiler/nak/sm50/xmad.rs:215:7
+    [1m[94m|[0m
+[1m[94m215[0m [1m[94m|[0m #[cfg(test)]
+    [1m[94m|[0m       [1m[33m^^^^[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mhelp[0m: consider using a Cargo feature instead
+    [1m[94m= [0m[1mhelp[0m: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+             [lints.rust]
+             unexpected_cfgs = { level = "warn", check-cfg = ['cfg(test)'] }
+    [1m[94m= [0m[1mhelp[0m: or consider adding `println!("cargo::rustc-check-cfg=cfg(test)");` to the top of the `build.rs`
+    [1m[94m= [0m[1mnote[0m: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+[1m[33mwarning[0m[1m: unexpected `cfg` condition name: `test`[0m
+   [1m[94m--> [0m../mesa/src/nouveau/compiler/nak/ssa_value.rs:328:7
+    [1m[94m|[0m
+[1m[94m328[0m [1m[94m|[0m #[cfg(test)]
+    [1m[94m|[0m       [1m[33m^^^^[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mhelp[0m: consider using a Cargo feature instead
+    [1m[94m= [0m[1mhelp[0m: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+             [lints.rust]
+             unexpected_cfgs = { level = "warn", check-cfg = ['cfg(test)'] }
+    [1m[94m= [0m[1mhelp[0m: or consider adding `println!("cargo::rustc-check-cfg=cfg(test)");` to the top of the `build.rs`
+    [1m[94m= [0m[1mnote[0m: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+[1m[33mwarning[0m[1m: associated function `new` is never used[0m
+   [1m[94m--> [0m../mesa/src/nouveau/compiler/nak/legalize.rs:473:19
+    [1m[94m|[0m
+[1m[94m472[0m [1m[94m|[0m impl<'a> LegalizeBuilder<'a> {
+    [1m[94m|[0m [1m[94m----------------------------[0m [1m[94massociated function in this implementation[0m
+[1m[94m473[0m [1m[94m|[0m     pub(crate) fn new(
+    [1m[94m|[0m                   [1m[33m^^^[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mnote[0m: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+[1m[33mwarning[0m[1m: 29 warnings emitted[0m
+
+[32m[17,197 / 17,719][0m Splitting the pack's states into buckets; 63s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,210 / 17,719][0m Splitting the pack's states into buckets; 64s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,225 / 17,719][0m Splitting the pack's states into buckets; 65s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,243 / 17,719][0m Splitting the pack's states into buckets; 66s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,257 / 17,719][0m Splitting the pack's states into buckets; 67s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,270 / 17,719][0m Splitting the pack's states into buckets; 68s disk-cache, darwin-sandbox ... (3 actions running)
+[32m[17,271 / 17,719][0m Splitting the pack's states into buckets; 72s disk-cache, darwin-sandbox ... (3 actions, 2 running)
+[32m[17,276 / 17,719][0m Splitting the pack's states into buckets; 73s disk-cache, darwin-sandbox ... (2 actions running)
+[32m[17,277 / 17,719][0m Splitting the pack's states into buckets; 78s disk-cache, darwin-sandbox ... (2 actions, 1 running)
+[32m[17,300 / 17,719][0m Splitting the pack's states into buckets; 79s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,311 / 17,719][0m Splitting the pack's states into buckets; 80s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,334 / 17,719][0m Splitting the pack's states into buckets; 81s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,351 / 17,719][0m Splitting the pack's states into buckets; 82s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,371 / 17,719][0m Splitting the pack's states into buckets; 83s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,379 / 17,719][0m Splitting the pack's states into buckets; 84s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,386 / 17,719][0m Splitting the pack's states into buckets; 85s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,394 / 17,719][0m Splitting the pack's states into buckets; 86s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,404 / 17,719][0m Splitting the pack's states into buckets; 88s disk-cache, darwin-sandbox ... (6 actions, 5 running)
+[32m[17,407 / 17,719][0m Splitting the pack's states into buckets; 89s disk-cache, darwin-sandbox ... (6 actions running)
+[32m[17,408 / 17,719][0m Splitting the pack's states into buckets; 91s disk-cache, darwin-sandbox ... (6 actions, 5 running)
+[32m[17,417 / 17,719][0m Splitting the pack's states into buckets; 93s disk-cache, darwin-sandbox ... (5 actions running)
+[32m[17,418 / 17,719][0m Splitting the pack's states into buckets; 95s disk-cache, darwin-sandbox ... (5 actions, 4 running)
+[32m[17,422 / 17,719][0m Splitting the pack's states into buckets; 96s disk-cache, darwin-sandbox ... (2 actions running)
+[32mINFO: [0mFrom Splitting the pack's states into buckets:
+make_pack: CADeviceUseCIF10 as stage_format.py leaves it: False
+make_pack: RenderBox states, closure: 0
+make_pack: Core Animation states harvested, another build's constants for their names: 0
+make_pack: fetching states, rung 2: HDR scale or EDR factor: 451
+make_pack: fetching states, rung 2: colour opcodes: 43
+make_pack: fetching states, rung 2: form on rung 2: 595
+make_pack: fetching states, rung 2: unbounded range on an 8-bit target: 32
+make_pack: fetching states, rung 3: HDR scale or EDR factor: 11355
+make_pack: fetching states, rung 3: blended colour not 8-bit unorm: 673
+make_pack: fetching states, rung 3: cbn beyond the bound on the host gate: 775
+make_pack: fetching states, rung 3: cbn.u beyond the bound on the host gate with its texture function: 3
+make_pack: fetching states, rung 3: cdg beyond the bound on the host gate: 652
+make_pack: fetching states, rung 3: cdg.u beyond the bound on the host gate with its texture function: 3
+make_pack: fetching states, rung 3: col beyond the bound on the host gate: 327
+make_pack: fetching states, rung 3: colour opcodes: 1376
+make_pack: fetching states, rung 3: dif beyond the bound on the host gate with its texture function: 9
+make_pack: fetching states, rung 3: div beyond the bound on the host gate: 428
+make_pack: fetching states, rung 3: div.u beyond the bound on the host gate with its texture function: 3
+make_pack: fetching states, rung 3: drk beyond the bound on the host gate with its texture function: 9
+make_pack: fetching states, rung 3: dso beyond the bound on the host gate with its texture function: 9
+make_pack: fetching states, rung 3: form on rung 3: 7714
+make_pack: fetching states, rung 3: hue beyond the bound on the host gate: 320
+make_pack: fetching states, rung 3: lbn beyond the bound on the host gate with its texture function: 9
+make_pack: fetching states, rung 3: lso beyond the bound on the host gate with its texture function: 9
+make_pack: fetching states, rung 3: lum beyond the bound on the host gate with its image function: 15
+make_pack: fetching states, rung 3: lum beyond the bound on the host gate with its texture function: 15
+make_pack: fetching states, rung 3: mpy beyond the bound on the host gate with its texture function: 9
+make_pack: fetching states, rung 3: no iterated program for adc: 357
+make_pack: fetching states, rung 3: no iterated program for asb: 357
+make_pack: fetching states, rung 3: no iterated program for col: 37
+make_pack: fetching states, rung 3: no iterated program for dif: 37
+make_pack: fetching states, rung 3: no iterated program for drk: 37
+make_pack: fetching states, rung 3: no iterated program for dso: 37
+make_pack: fetching states, rung 3: no iterated program for hlt: 37
+make_pack: fetching states, rung 3: no iterated program for hue: 37
+make_pack: fetching states, rung 3: no iterated program for lbn: 37
+make_pack: fetching states, rung 3: no iterated program for lso: 37
+make_pack: fetching states, rung 3: no iterated program for ltn: 37
+make_pack: fetching states, rung 3: no iterated program for lum: 37
+make_pack: fetching states, rung 3: no iterated program for mpy: 37
+make_pack: fetching states, rung 3: no iterated program for ovl: 37
+make_pack: fetching states, rung 3: no iterated program for pdi: 37
+make_pack: fetching states, rung 3: no iterated program for pin: 37
+make_pack: fetching states, rung 3: no iterated program for pld: 38
+make_pack: fetching states, rung 3: no iterated program for sat: 37
+make_pack: fetching states, rung 3: no iterated program for sds: 37
+make_pack: fetching states, rung 3: no iterated program for slt: 37
+make_pack: fetching states, rung 3: no iterated program for vci: 357
+make_pack: fetching states, rung 3: no iterated program for vcm: 37
+make_pack: fetching states, rung 3: no iterated program for vdr: 357
+make_pack: fetching states, rung 3: no iterated program for vds: 666
+make_pack: fetching states, rung 3: no iterated program for vlc: 357
+make_pack: fetching states, rung 3: no iterated program for vlr: 357
+make_pack: fetching states, rung 3: no iterated program for vls: 357
+make_pack: fetching states, rung 3: ovl beyond the bound on the host gate with its texture function: 9
+make_pack: fetching states, rung 3: pdi beyond the bound on the host gate: 428
+make_pack: fetching states, rung 3: pld beyond the bound on the host gate with its texture function: 9
+make_pack: fetching states, rung 3: sat beyond the bound on the host gate with its image function: 15
+make_pack: fetching states, rung 3: sat beyond the bound on the host gate with its texture function: 9
+make_pack: fetching states, rung 3: sbt beyond the bound on the host gate with its texture function: 9
+make_pack: fetching states, rung 3: sds beyond the bound on the host gate with its texture function: 9
+make_pack: fetching states, rung 3: slt beyond the bound on the host gate with its texture function: 9
+make_pack: fetching states, rung 3: writes another colour: 4370
+make_pack: Core Animation states, harvested: 515
+make_pack: Core Animation states, corpus: 185
+make_pack: Core Animation states, demand: 0
+make_pack: Core Animation states, manifest: 874
+make_pack: Core Animation states, variants: 0
+make_pack: Core Animation states, blend: 12576
+make_pack: Core Animation states, fetch: 15473
+make_pack: Core Animation states, closure: 63311
+make_pack: RenderBox fetching states, copy: its coverage lerp needs dual-source blend: 14
+[32m[17,424 / 17,719][0m Compiling Rust rlib serde v1.0.229 (25 files); 0s disk-cache, darwin-sandbox ... (2 actions running)
+[32m[17,426 / 17,719][0m Compiling Rust rlib metal2vulkan-air v0.2.0 (132 files); 0s disk-cache, darwin-sandbox ... (2 actions running)
+[32m[17,427 / 17,719][0m Compiling Rust rlib metal2vulkan-air v0.2.0 (132 files); 6s disk-cache, darwin-sandbox ... (3 actions, 1 running)
+[32m[17,427 / 17,719][0m Compiling Rust rlib metal2vulkan-air v0.2.0 (132 files); 8s disk-cache, darwin-sandbox ... (3 actions running)
+[32m[17,428 / 17,719][0m Compiling Rust rlib metal2vulkan v0.2.0 (740 files); 7s disk-cache, darwin-sandbox ... (2 actions running)
+[32m[17,428 / 17,719][0m Compiling Rust rlib metal2vulkan v0.2.0 (740 files); 19s disk-cache, darwin-sandbox ... (2 actions running)
+[32m[17,429 / 17,719][0m Compiling Rust rlib metal2vulkan v0.2.0 (740 files); 37s disk-cache, darwin-sandbox ... (2 actions, 1 running)
+[32m[17,429 / 17,719][0m Compiling Rust rlib metal2vulkan v0.2.0 (740 files); 39s disk-cache, darwin-sandbox ... (2 actions running)
+[32mINFO: [0mFrom Compiling Rust rlib translate v0.1.0 (20 files):
+[1m[33mwarning[0m[1m: unexpected `cfg` condition name: `test`[0m
+  [1m[94m--> [0mdrivers/TegraGM20BMetal/translate/NativeMetalAddressMaps.rs:91:7
+   [1m[94m|[0m
+[1m[94m91[0m [1m[94m|[0m #[cfg(test)]
+   [1m[94m|[0m       [1m[33m^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mhelp[0m: expected names are: `target_j181` and 32 more
+   [1m[94m= [0m[1mhelp[0m: consider using a Cargo feature instead
+   [1m[94m= [0m[1mhelp[0m: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+            [lints.rust]
+            unexpected_cfgs = { level = "warn", check-cfg = ['cfg(test)'] }
+   [1m[94m= [0m[1mhelp[0m: or consider adding `println!("cargo::rustc-check-cfg=cfg(test)");` to the top of the `build.rs`
+   [1m[94m= [0m[1mnote[0m: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+   [1m[94m= [0m[1mnote[0m: `#[warn(unexpected_cfgs)]` on by default
+
+[1m[33mwarning[0m[1m: unexpected `cfg` condition name: `test`[0m
+   [1m[94m--> [0mdrivers/TegraGM20BMetal/translate/NativeMetalDescriptors.rs:578:7
+    [1m[94m|[0m
+[1m[94m578[0m [1m[94m|[0m #[cfg(test)]
+    [1m[94m|[0m       [1m[33m^^^^[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mhelp[0m: consider using a Cargo feature instead
+    [1m[94m= [0m[1mhelp[0m: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+             [lints.rust]
+             unexpected_cfgs = { level = "warn", check-cfg = ['cfg(test)'] }
+    [1m[94m= [0m[1mhelp[0m: or consider adding `println!("cargo::rustc-check-cfg=cfg(test)");` to the top of the `build.rs`
+    [1m[94m= [0m[1mnote[0m: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+[1m[33mwarning[0m[1m: unexpected `cfg` condition name: `test`[0m
+   [1m[94m--> [0mdrivers/TegraGM20BMetal/translate/NativeMetalDirect.rs:461:7
+    [1m[94m|[0m
+[1m[94m461[0m [1m[94m|[0m #[cfg(test)]
+    [1m[94m|[0m       [1m[33m^^^^[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mhelp[0m: consider using a Cargo feature instead
+    [1m[94m= [0m[1mhelp[0m: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+             [lints.rust]
+             unexpected_cfgs = { level = "warn", check-cfg = ['cfg(test)'] }
+    [1m[94m= [0m[1mhelp[0m: or consider adding `println!("cargo::rustc-check-cfg=cfg(test)");` to the top of the `build.rs`
+    [1m[94m= [0m[1mnote[0m: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+[1m[33mwarning[0m[1m: unexpected `cfg` condition name: `test`[0m
+   [1m[94m--> [0mdrivers/TegraGM20BMetal/translate/NativeMetalDirectComputeBinds.rs:239:7
+    [1m[94m|[0m
+[1m[94m239[0m [1m[94m|[0m #[cfg(test)]
+    [1m[94m|[0m       [1m[33m^^^^[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mhelp[0m: consider using a Cargo feature instead
+    [1m[94m= [0m[1mhelp[0m: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+             [lints.rust]
+             unexpected_cfgs = { level = "warn", check-cfg = ['cfg(test)'] }
+    [1m[94m= [0m[1mhelp[0m: or consider adding `println!("cargo::rustc-check-cfg=cfg(test)");` to the top of the `build.rs`
+    [1m[94m= [0m[1mnote[0m: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+[1m[33mwarning[0m[1m: unexpected `cfg` condition name: `test`[0m
+   [1m[94m--> [0mdrivers/TegraGM20BMetal/translate/NativeMetalDirectComputeWords.rs:249:7
+    [1m[94m|[0m
+[1m[94m249[0m [1m[94m|[0m #[cfg(test)]
+    [1m[94m|[0m       [1m[33m^^^^[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mhelp[0m: consider using a Cargo feature instead
+    [1m[94m= [0m[1mhelp[0m: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+             [lints.rust]
+             unexpected_cfgs = { level = "warn", check-cfg = ['cfg(test)'] }
+    [1m[94m= [0m[1mhelp[0m: or consider adding `println!("cargo::rustc-check-cfg=cfg(test)");` to the top of the `build.rs`
+    [1m[94m= [0m[1mnote[0m: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+[1m[33mwarning[0m[1m: unexpected `cfg` condition name: `test`[0m
+   [1m[94m--> [0mdrivers/TegraGM20BMetal/translate/NativeMetalDirectComputeWrites.rs:214:7
+    [1m[94m|[0m
+[1m[94m214[0m [1m[94m|[0m #[cfg(test)]
+    [1m[94m|[0m       [1m[33m^^^^[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mhelp[0m: consider using a Cargo feature instead
+    [1m[94m= [0m[1mhelp[0m: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+             [lints.rust]
+             unexpected_cfgs = { level = "warn", check-cfg = ['cfg(test)'] }
+    [1m[94m= [0m[1mhelp[0m: or consider adding `println!("cargo::rustc-check-cfg=cfg(test)");` to the top of the `build.rs`
+    [1m[94m= [0m[1mnote[0m: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+[1m[33mwarning[0m[1m: unexpected `cfg` condition name: `test`[0m
+   [1m[94m--> [0mdrivers/TegraGM20BMetal/translate/NativeMetalDirectDraw.rs:402:7
+    [1m[94m|[0m
+[1m[94m402[0m [1m[94m|[0m #[cfg(test)]
+    [1m[94m|[0m       [1m[33m^^^^[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mhelp[0m: consider using a Cargo feature instead
+    [1m[94m= [0m[1mhelp[0m: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+             [lints.rust]
+             unexpected_cfgs = { level = "warn", check-cfg = ['cfg(test)'] }
+    [1m[94m= [0m[1mhelp[0m: or consider adding `println!("cargo::rustc-check-cfg=cfg(test)");` to the top of the `build.rs`
+    [1m[94m= [0m[1mnote[0m: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+[1m[33mwarning[0m[1m: unexpected `cfg` condition name: `test`[0m
+   [1m[94m--> [0mdrivers/TegraGM20BMetal/translate/NativeMetalDirectProbe.rs:347:7
+    [1m[94m|[0m
+[1m[94m347[0m [1m[94m|[0m #[cfg(test)]
+    [1m[94m|[0m       [1m[33m^^^^[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mhelp[0m: consider using a Cargo feature instead
+    [1m[94m= [0m[1mhelp[0m: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+             [lints.rust]
+             unexpected_cfgs = { level = "warn", check-cfg = ['cfg(test)'] }
+    [1m[94m= [0m[1mhelp[0m: or consider adding `println!("cargo::rustc-check-cfg=cfg(test)");` to the top of the `build.rs`
+    [1m[94m= [0m[1mnote[0m: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+[1m[33mwarning[0m[1m: unexpected `cfg` condition name: `test`[0m
+   [1m[94m--> [0mdrivers/TegraGM20BMetal/translate/NativeMetalKernelTextures.rs:104:7
+    [1m[94m|[0m
+[1m[94m104[0m [1m[94m|[0m #[cfg(test)]
+    [1m[94m|[0m       [1m[33m^^^^[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mhelp[0m: consider using a Cargo feature instead
+    [1m[94m= [0m[1mhelp[0m: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+             [lints.rust]
+             unexpected_cfgs = { level = "warn", check-cfg = ['cfg(test)'] }
+    [1m[94m= [0m[1mhelp[0m: or consider adding `println!("cargo::rustc-check-cfg=cfg(test)");` to the top of the `build.rs`
+    [1m[94m= [0m[1mnote[0m: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+[1m[33mwarning[0m[1m: unexpected `cfg` condition name: `test`[0m
+   [1m[94m--> [0mdrivers/TegraGM20BMetal/translate/NativeMetalReflection.rs:348:7
+    [1m[94m|[0m
+[1m[94m348[0m [1m[94m|[0m #[cfg(test)]
+    [1m[94m|[0m       [1m[33m^^^^[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mhelp[0m: consider using a Cargo feature instead
+    [1m[94m= [0m[1mhelp[0m: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+             [lints.rust]
+             unexpected_cfgs = { level = "warn", check-cfg = ['cfg(test)'] }
+    [1m[94m= [0m[1mhelp[0m: or consider adding `println!("cargo::rustc-check-cfg=cfg(test)");` to the top of the `build.rs`
+    [1m[94m= [0m[1mnote[0m: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+[1m[33mwarning[0m[1m: unexpected `cfg` condition name: `test`[0m
+   [1m[94m--> [0mdrivers/TegraGM20BMetal/translate/NativeMetalTessModes.rs:126:7
+    [1m[94m|[0m
+[1m[94m126[0m [1m[94m|[0m #[cfg(test)]
+    [1m[94m|[0m       [1m[33m^^^^[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mhelp[0m: consider using a Cargo feature instead
+    [1m[94m= [0m[1mhelp[0m: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+             [lints.rust]
+             unexpected_cfgs = { level = "warn", check-cfg = ['cfg(test)'] }
+    [1m[94m= [0m[1mhelp[0m: or consider adding `println!("cargo::rustc-check-cfg=cfg(test)");` to the top of the `build.rs`
+    [1m[94m= [0m[1mnote[0m: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+[1m[33mwarning[0m[1m: 11 warnings emitted[0m
+
+[32m[17,430 / 17,719][0m Compiling Rust rlib metal2vulkan v0.2.0 (740 files); 45s disk-cache, darwin-sandbox
+[32m[17,430 / 17,719][0m Compiling Rust rlib metal2vulkan v0.2.0 (740 files); 56s disk-cache, darwin-sandbox
+[32m[17,431 / 17,719][0m [Prepa] Compiling Rust staticlib translate_static (1 file)
+[32m[17,433 / 17,719][0m Building the pack's tools and mock GM20B; 0s disk-cache, darwin-sandbox
+[32m[17,433 / 17,719][0m Building the pack's tools and mock GM20B; 11s disk-cache, darwin-sandbox
+[32m[17,434 / 17,719][0m [Prepa] Compiling native shader records 6 of 258 ... (8 actions, 0 running)
+[32m[17,434 / 17,719][0m Making the pack's bucket 1 of 17 directly; 1s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,435 / 17,719][0m Making the pack's bucket 1 of 17 directly; 9s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,435 / 17,719][0m Making the pack's bucket 1 of 17 directly; 10s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,436 / 17,719][0m Making the pack's bucket 1 of 17 directly; 11s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,438 / 17,719][0m Making the pack's bucket 1 of 17 directly; 12s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,439 / 17,719][0m Making the pack's bucket 1 of 17 directly; 13s disk-cache, darwin-sandbox ... (9 actions running)
+[32m[17,440 / 17,719][0m Making the pack's bucket 1 of 17 directly; 14s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,441 / 17,719][0m Making the pack's bucket 1 of 17 directly; 15s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,442 / 17,719][0m Making the pack's bucket 1 of 17 directly; 16s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,443 / 17,719][0m Making the pack's bucket 1 of 17 directly; 17s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,443 / 17,719][0m Making the pack's bucket 1 of 17 directly; 19s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,444 / 17,719][0m Making the pack's bucket 1 of 17 directly; 21s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,444 / 17,719][0m Making the pack's bucket 1 of 17 directly; 22s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,445 / 17,719][0m Making the pack's bucket 1 of 17 directly; 23s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,447 / 17,719][0m Making the pack's bucket 1 of 17 directly; 24s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,447 / 17,719][0m Making the pack's bucket 1 of 17 directly; 25s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,448 / 17,719][0m Making the pack's bucket 1 of 17 directly; 27s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,450 / 17,719][0m Making the pack's bucket 1 of 17 directly; 28s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,450 / 17,719][0m Making the pack's bucket 1 of 17 directly; 29s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,451 / 17,719][0m Making the pack's bucket 1 of 17 directly; 31s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,452 / 17,719][0m Making the pack's bucket 1 of 17 directly; 32s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,453 / 17,719][0m Making the pack's bucket 1 of 17 directly; 34s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,454 / 17,719][0m Making the pack's bucket 1 of 17 directly; 35s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,454 / 17,719][0m Making the pack's bucket 1 of 17 directly; 36s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,456 / 17,719][0m Making the pack's bucket 1 of 17 directly; 37s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,457 / 17,719][0m Making the pack's bucket 1 of 17 directly; 38s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,457 / 17,719][0m Making the pack's bucket 1 of 17 directly; 40s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,458 / 17,719][0m Making the pack's bucket 1 of 17 directly; 42s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,458 / 17,719][0m Making the pack's bucket 1 of 17 directly; 43s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,460 / 17,719][0m Making the pack's bucket 1 of 17 directly; 44s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,461 / 17,719][0m Making the pack's bucket 1 of 17 directly; 45s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,462 / 17,719][0m Making the pack's bucket 1 of 17 directly; 46s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,463 / 17,719][0m Making the pack's bucket 1 of 17 directly; 48s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,465 / 17,719][0m Making the pack's bucket 1 of 17 directly; 50s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,465 / 17,719][0m Making the pack's bucket 1 of 17 directly; 51s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,467 / 17,719][0m Making the pack's bucket 1 of 17 directly; 52s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,468 / 17,719][0m Making the pack's bucket 1 of 17 directly; 55s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,468 / 17,719][0m Making the pack's bucket 1 of 17 directly; 56s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,471 / 17,719][0m Making the pack's bucket 1 of 17 directly; 57s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,472 / 17,719][0m Making the pack's bucket 1 of 17 directly; 59s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,472 / 17,719][0m Making the pack's bucket 1 of 17 directly; 60s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,473 / 17,719][0m Making the pack's bucket 1 of 17 directly; 61s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,474 / 17,719][0m Making the pack's bucket 1 of 17 directly; 62s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,475 / 17,719][0m Making the pack's bucket 1 of 17 directly; 64s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,475 / 17,719][0m Making the pack's bucket 1 of 17 directly; 65s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,477 / 17,719][0m Making the pack's bucket 1 of 17 directly; 66s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,478 / 17,719][0m Making the pack's bucket 1 of 17 directly; 67s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,479 / 17,719][0m Making the pack's bucket 1 of 17 directly; 68s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,479 / 17,719][0m Making the pack's bucket 1 of 17 directly; 70s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,480 / 17,719][0m Making the pack's bucket 1 of 17 directly; 73s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,480 / 17,719][0m Making the pack's bucket 1 of 17 directly; 74s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,483 / 17,719][0m Making the pack's bucket 1 of 17 directly; 75s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,484 / 17,719][0m Making the pack's bucket 1 of 17 directly; 77s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,484 / 17,719][0m Making the pack's bucket 1 of 17 directly; 78s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,485 / 17,719][0m Making the pack's bucket 1 of 17 directly; 79s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,485 / 17,719][0m Making the pack's bucket 1 of 17 directly; 80s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,487 / 17,719][0m Making the pack's bucket 1 of 17 directly; 81s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,488 / 17,719][0m Making the pack's bucket 1 of 17 directly; 84s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,490 / 17,719][0m Making the pack's bucket 1 of 17 directly; 85s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,491 / 17,719][0m Making the pack's bucket 1 of 17 directly; 88s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,492 / 17,719][0m Making the pack's bucket 1 of 17 directly; 89s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,493 / 17,719][0m Making the pack's bucket 1 of 17 directly; 91s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,495 / 17,719][0m Making the pack's bucket 1 of 17 directly; 92s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,496 / 17,719][0m Making the pack's bucket 1 of 17 directly; 94s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,496 / 17,719][0m Making the pack's bucket 1 of 17 directly; 95s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,497 / 17,719][0m Making the pack's bucket 1 of 17 directly; 99s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,498 / 17,719][0m Making the pack's bucket 1 of 17 directly; 101s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,499 / 17,719][0m Making the pack's bucket 1 of 17 directly; 105s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,500 / 17,719][0m Making the pack's bucket 1 of 17 directly; 106s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,502 / 17,719][0m Making the pack's bucket 1 of 17 directly; 108s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,503 / 17,719][0m Making the pack's bucket 1 of 17 directly; 114s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,504 / 17,719][0m Making the pack's bucket 1 of 17 directly; 116s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,504 / 17,719][0m Making the pack's bucket 1 of 17 directly; 117s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,505 / 17,719][0m Making the pack's bucket 1 of 17 directly; 118s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,505 / 17,719][0m Making the pack's bucket 1 of 17 directly; 119s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,507 / 17,719][0m Making the pack's bucket 1 of 17 directly; 120s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,507 / 17,719][0m Making the pack's bucket 1 of 17 directly; 121s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,508 / 17,719][0m Making the pack's bucket 1 of 17 directly; 122s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,508 / 17,719][0m Making the pack's bucket 1 of 17 directly; 123s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,510 / 17,719][0m Making the pack's bucket 1 of 17 directly; 124s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,511 / 17,719][0m Making the pack's bucket 1 of 17 directly; 127s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,512 / 17,719][0m Making the pack's bucket 1 of 17 directly; 128s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,512 / 17,719][0m Making the pack's bucket 1 of 17 directly; 130s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,513 / 17,719][0m Making the pack's bucket 1 of 17 directly; 133s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,515 / 17,719][0m Making the pack's bucket 1 of 17 directly; 134s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,515 / 17,719][0m Making the pack's bucket 1 of 17 directly; 136s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,516 / 17,719][0m Making the pack's bucket 1 of 17 directly; 137s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,516 / 17,719][0m Making the pack's bucket 1 of 17 directly; 139s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,517 / 17,719][0m Making the pack's bucket 1 of 17 directly; 140s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,520 / 17,719][0m Making the pack's bucket 1 of 17 directly; 141s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,521 / 17,719][0m Making the pack's bucket 1 of 17 directly; 142s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,521 / 17,719][0m Making the pack's bucket 1 of 17 directly; 144s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,522 / 17,719][0m Making the pack's bucket 1 of 17 directly; 146s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,522 / 17,719][0m Making the pack's bucket 1 of 17 directly; 148s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,523 / 17,719][0m Making the pack's bucket 1 of 17 directly; 151s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,523 / 17,719][0m Making the pack's bucket 1 of 17 directly; 153s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,525 / 17,719][0m Making the pack's bucket 1 of 17 directly; 154s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,527 / 17,719][0m Making the pack's bucket 1 of 17 directly; 155s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,528 / 17,719][0m Making the pack's bucket 1 of 17 directly; 157s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,529 / 17,719][0m Making the pack's bucket 1 of 17 directly; 159s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,530 / 17,719][0m Making the pack's bucket 1 of 17 directly; 163s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,531 / 17,719][0m Making the pack's bucket 1 of 17 directly; 164s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,533 / 17,719][0m Making the pack's bucket 1 of 17 directly; 165s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,534 / 17,719][0m Making the pack's bucket 1 of 17 directly; 167s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,536 / 17,719][0m Making the pack's bucket 1 of 17 directly; 168s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,537 / 17,719][0m Making the pack's bucket 1 of 17 directly; 174s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,538 / 17,719][0m Making the pack's bucket 1 of 17 directly; 175s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,539 / 17,719][0m Making the pack's bucket 1 of 17 directly; 178s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,541 / 17,719][0m Making the pack's bucket 1 of 17 directly; 180s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,542 / 17,719][0m Making the pack's bucket 1 of 17 directly; 181s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,543 / 17,719][0m Making the pack's bucket 1 of 17 directly; 183s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,543 / 17,719][0m Making the pack's bucket 1 of 17 directly; 184s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,544 / 17,719][0m Making the pack's bucket 1 of 17 directly; 185s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,545 / 17,719][0m Making the pack's bucket 1 of 17 directly; 186s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,546 / 17,719][0m Making the pack's bucket 1 of 17 directly; 188s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,547 / 17,719][0m Making the pack's bucket 1 of 17 directly; 189s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,548 / 17,719][0m Making the pack's bucket 1 of 17 directly; 190s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,549 / 17,719][0m Making the pack's bucket 1 of 17 directly; 192s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,550 / 17,719][0m Making the pack's bucket 1 of 17 directly; 193s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,552 / 17,719][0m Making the pack's bucket 1 of 17 directly; 195s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,553 / 17,719][0m Making the pack's bucket 1 of 17 directly; 197s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,554 / 17,719][0m Making the pack's bucket 1 of 17 directly; 198s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,555 / 17,719][0m Making the pack's bucket 1 of 17 directly; 200s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,557 / 17,719][0m Making the pack's bucket 1 of 17 directly; 201s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,558 / 17,719][0m Making the pack's bucket 1 of 17 directly; 202s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,560 / 17,719][0m Making the pack's bucket 1 of 17 directly; 203s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,561 / 17,719][0m Making the pack's bucket 1 of 17 directly; 207s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,561 / 17,719][0m Making the pack's bucket 1 of 17 directly; 208s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,562 / 17,719][0m Making the pack's bucket 1 of 17 directly; 209s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,564 / 17,719][0m Making the pack's bucket 1 of 17 directly; 210s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,565 / 17,719][0m Making the pack's bucket 1 of 17 directly; 211s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,566 / 17,719][0m Making the pack's bucket 1 of 17 directly; 213s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,567 / 17,719][0m Making the pack's bucket 1 of 17 directly; 214s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,568 / 17,719][0m Making the pack's bucket 1 of 17 directly; 215s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,569 / 17,719][0m Making the pack's bucket 1 of 17 directly; 217s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,569 / 17,719][0m Making the pack's bucket 1 of 17 directly; 219s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,570 / 17,719][0m Making the pack's bucket 1 of 17 directly; 222s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,572 / 17,719][0m Making the pack's bucket 1 of 17 directly; 223s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,574 / 17,719][0m Making the pack's bucket 1 of 17 directly; 224s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,575 / 17,719][0m Making the pack's bucket 1 of 17 directly; 226s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,575 / 17,719][0m Making the pack's bucket 1 of 17 directly; 227s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,576 / 17,719][0m Making the pack's bucket 1 of 17 directly; 229s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,577 / 17,719][0m Making the pack's bucket 1 of 17 directly; 230s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,579 / 17,719][0m Making the pack's bucket 1 of 17 directly; 232s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,580 / 17,719][0m Making the pack's bucket 1 of 17 directly; 233s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,581 / 17,719][0m Making the pack's bucket 1 of 17 directly; 235s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,583 / 17,719][0m Making the pack's bucket 1 of 17 directly; 236s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,583 / 17,719][0m Making the pack's bucket 1 of 17 directly; 237s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,584 / 17,719][0m Making the pack's bucket 1 of 17 directly; 238s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,585 / 17,719][0m Making the pack's bucket 1 of 17 directly; 240s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,586 / 17,719][0m Making the pack's bucket 1 of 17 directly; 242s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,587 / 17,719][0m Making the pack's bucket 1 of 17 directly; 243s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,587 / 17,719][0m Making the pack's bucket 1 of 17 directly; 244s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,588 / 17,719][0m Making the pack's bucket 1 of 17 directly; 245s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,589 / 17,719][0m Making the pack's bucket 1 of 17 directly; 246s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,591 / 17,719][0m Making the pack's bucket 1 of 17 directly; 247s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,592 / 17,719][0m Making the pack's bucket 1 of 17 directly; 249s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,592 / 17,719][0m Making the pack's bucket 1 of 17 directly; 250s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,594 / 17,719][0m Making the pack's bucket 1 of 17 directly; 251s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,595 / 17,719][0m Making the pack's bucket 1 of 17 directly; 254s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,596 / 17,719][0m Making the pack's bucket 1 of 17 directly; 255s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,596 / 17,719][0m Making the pack's bucket 1 of 17 directly; 256s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,597 / 17,719][0m Making the pack's bucket 1 of 17 directly; 257s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,598 / 17,719][0m Making the pack's bucket 1 of 17 directly; 261s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,599 / 17,719][0m Making the pack's bucket 1 of 17 directly; 262s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,600 / 17,719][0m Making the pack's bucket 1 of 17 directly; 265s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,602 / 17,719][0m Making the pack's bucket 1 of 17 directly; 266s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,603 / 17,719][0m Making the pack's bucket 1 of 17 directly; 268s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,604 / 17,719][0m Making the pack's bucket 1 of 17 directly; 269s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,605 / 17,719][0m Making the pack's bucket 1 of 17 directly; 270s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,607 / 17,719][0m Making the pack's bucket 1 of 17 directly; 271s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,608 / 17,719][0m Making the pack's bucket 1 of 17 directly; 272s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,609 / 17,719][0m Making the pack's bucket 1 of 17 directly; 274s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,610 / 17,719][0m Making the pack's bucket 1 of 17 directly; 275s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,611 / 17,719][0m Making the pack's bucket 1 of 17 directly; 276s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,611 / 17,719][0m Making the pack's bucket 1 of 17 directly; 277s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,614 / 17,719][0m Making the pack's bucket 1 of 17 directly; 278s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,615 / 17,719][0m Making the pack's bucket 1 of 17 directly; 279s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,616 / 17,719][0m Making the pack's bucket 1 of 17 directly; 280s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,617 / 17,719][0m Making the pack's bucket 1 of 17 directly; 282s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,617 / 17,719][0m Making the pack's bucket 1 of 17 directly; 283s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,620 / 17,719][0m Making the pack's bucket 1 of 17 directly; 284s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,621 / 17,719][0m Making the pack's bucket 1 of 17 directly; 286s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,623 / 17,719][0m Making the pack's bucket 1 of 17 directly; 288s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,624 / 17,719][0m Making the pack's bucket 1 of 17 directly; 289s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,624 / 17,719][0m Making the pack's bucket 1 of 17 directly; 291s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,625 / 17,719][0m Making the pack's bucket 1 of 17 directly; 292s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,627 / 17,719][0m Making the pack's bucket 1 of 17 directly; 293s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,629 / 17,719][0m Making the pack's bucket 1 of 17 directly; 294s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,629 / 17,719][0m Making the pack's bucket 1 of 17 directly; 296s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,630 / 17,719][0m Making the pack's bucket 1 of 17 directly; 297s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,631 / 17,719][0m Making the pack's bucket 1 of 17 directly; 298s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,633 / 17,719][0m Making the pack's bucket 1 of 17 directly; 299s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,634 / 17,719][0m Making the pack's bucket 1 of 17 directly; 300s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,635 / 17,719][0m Making the pack's bucket 1 of 17 directly; 302s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,637 / 17,719][0m Making the pack's bucket 1 of 17 directly; 303s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,637 / 17,719][0m Making the pack's bucket 1 of 17 directly; 304s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,638 / 17,719][0m Making the pack's bucket 1 of 17 directly; 305s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,639 / 17,719][0m Making the pack's bucket 1 of 17 directly; 307s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,640 / 17,719][0m Making the pack's bucket 1 of 17 directly; 309s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,641 / 17,719][0m Making the pack's bucket 1 of 17 directly; 311s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,641 / 17,719][0m Making the pack's bucket 1 of 17 directly; 313s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,642 / 17,719][0m Making the pack's bucket 1 of 17 directly; 314s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,643 / 17,719][0m Making the pack's bucket 1 of 17 directly; 315s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,644 / 17,719][0m Making the pack's bucket 1 of 17 directly; 316s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,644 / 17,719][0m Making the pack's bucket 1 of 17 directly; 317s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,645 / 17,719][0m Making the pack's bucket 1 of 17 directly; 320s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,646 / 17,719][0m Making the pack's bucket 1 of 17 directly; 322s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,647 / 17,719][0m Making the pack's bucket 1 of 17 directly; 323s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,647 / 17,719][0m Making the pack's bucket 1 of 17 directly; 325s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,648 / 17,719][0m Making the pack's bucket 1 of 17 directly; 326s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,649 / 17,719][0m Making the pack's bucket 1 of 17 directly; 328s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,650 / 17,719][0m Making the pack's bucket 1 of 17 directly; 329s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,652 / 17,719][0m Making the pack's bucket 1 of 17 directly; 331s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,652 / 17,719][0m Making the pack's bucket 1 of 17 directly; 332s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,653 / 17,719][0m Making the pack's bucket 1 of 17 directly; 333s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,653 / 17,719][0m Making the pack's bucket 1 of 17 directly; 335s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,654 / 17,719][0m Making the pack's bucket 1 of 17 directly; 337s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,656 / 17,719][0m Making the pack's bucket 1 of 17 directly; 338s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,658 / 17,719][0m Making the pack's bucket 1 of 17 directly; 340s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,659 / 17,719][0m Making the pack's bucket 1 of 17 directly; 341s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,659 / 17,719][0m Making the pack's bucket 1 of 17 directly; 343s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,660 / 17,719][0m Making the pack's bucket 1 of 17 directly; 345s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,662 / 17,719][0m Making the pack's bucket 1 of 17 directly; 346s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,662 / 17,719][0m Making the pack's bucket 1 of 17 directly; 348s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,663 / 17,719][0m Making the pack's bucket 1 of 17 directly; 349s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,664 / 17,719][0m Making the pack's bucket 1 of 17 directly; 350s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,665 / 17,719][0m Making the pack's bucket 1 of 17 directly; 353s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,666 / 17,719][0m Making the pack's bucket 1 of 17 directly; 354s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,667 / 17,719][0m Making the pack's bucket 1 of 17 directly; 355s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,669 / 17,719][0m Making the pack's bucket 1 of 17 directly; 357s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,670 / 17,719][0m Making the pack's bucket 1 of 17 directly; 359s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,670 / 17,719][0m Making the pack's bucket 1 of 17 directly; 361s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,672 / 17,719][0m Making the pack's bucket 1 of 17 directly; 362s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,673 / 17,719][0m Making the pack's bucket 1 of 17 directly; 364s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,675 / 17,719][0m Making the pack's bucket 1 of 17 directly; 366s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,675 / 17,719][0m Making the pack's bucket 1 of 17 directly; 367s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,676 / 17,719][0m Making the pack's bucket 1 of 17 directly; 368s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,677 / 17,719][0m Making the pack's bucket 1 of 17 directly; 369s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,678 / 17,719][0m Making the pack's bucket 1 of 17 directly; 370s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,678 / 17,719][0m Making the pack's bucket 1 of 17 directly; 372s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,678 / 17,719][0m Making the pack's bucket 1 of 17 directly; 373s disk-cache, darwin-sandbox ... (9 actions running)
+[32m[17,680 / 17,719][0m Making the pack's bucket 1 of 17 directly; 374s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,681 / 17,719][0m Making the pack's bucket 1 of 17 directly; 375s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,682 / 17,719][0m Making the pack's bucket 1 of 17 directly; 376s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,684 / 17,719][0m Making the pack's bucket 1 of 17 directly; 378s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,687 / 17,719][0m Making the pack's bucket 1 of 17 directly; 379s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,688 / 17,719][0m Making the pack's bucket 1 of 17 directly; 380s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,689 / 17,719][0m Making the pack's bucket 1 of 17 directly; 381s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,690 / 17,719][0m Making the pack's bucket 1 of 17 directly; 382s disk-cache, darwin-sandbox ... (10 actions running)
+[32mINFO: [0mFrom Making the pack's bucket 17 of 17 directly:
+make_pack: bucket16: directpack: directpack: reflections: 46 render (0 none), 0 compute (0 none)
+[32m[17,692 / 17,719][0m Making the pack's bucket 1 of 17 directly; 383s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,693 / 17,719][0m Making the pack's bucket 1 of 17 directly; 384s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,694 / 17,719][0m Making the pack's bucket 1 of 17 directly; 385s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,695 / 17,719][0m Making the pack's bucket 1 of 17 directly; 390s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,695 / 17,719][0m Making the pack's bucket 1 of 17 directly; 391s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,695 / 17,719][0m Making the pack's bucket 1 of 17 directly; 401s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,695 / 17,719][0m Making the pack's bucket 1 of 17 directly; 431s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,695 / 17,719][0m Making the pack's bucket 1 of 17 directly; 492s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,695 / 17,719][0m Making the pack's bucket 1 of 17 directly; 550s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,695 / 17,719][0m Making the pack's bucket 1 of 17 directly; 551s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,695 / 17,719][0m Making the pack's bucket 1 of 17 directly; 552s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,695 / 17,719][0m Making the pack's bucket 1 of 17 directly; 553s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,695 / 17,719][0m Making the pack's bucket 1 of 17 directly; 554s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,695 / 17,719][0m Making the pack's bucket 1 of 17 directly; 555s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,695 / 17,719][0m Making the pack's bucket 1 of 17 directly; 556s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,695 / 17,719][0m Making the pack's bucket 1 of 17 directly; 557s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,696 / 17,719][0m Making the pack's bucket 1 of 17 directly; 558s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,696 / 17,719][0m Making the pack's bucket 1 of 17 directly; 559s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,696 / 17,719][0m Making the pack's bucket 1 of 17 directly; 560s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,696 / 17,719][0m Making the pack's bucket 1 of 17 directly; 561s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,696 / 17,719][0m Making the pack's bucket 1 of 17 directly; 562s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,696 / 17,719][0m Making the pack's bucket 1 of 17 directly; 563s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,696 / 17,719][0m Making the pack's bucket 1 of 17 directly; 564s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,696 / 17,719][0m Making the pack's bucket 1 of 17 directly; 565s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,696 / 17,719][0m Making the pack's bucket 1 of 17 directly; 566s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,696 / 17,719][0m Making the pack's bucket 1 of 17 directly; 568s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,696 / 17,719][0m Making the pack's bucket 1 of 17 directly; 569s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,697 / 17,719][0m Making the pack's bucket 1 of 17 directly; 596s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,697 / 17,719][0m Making the pack's bucket 1 of 17 directly; 598s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,698 / 17,719][0m Making the pack's bucket 1 of 17 directly; 605s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,698 / 17,719][0m Making the pack's bucket 1 of 17 directly; 607s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,698 / 17,719][0m Making the pack's bucket 1 of 17 directly; 617s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,698 / 17,719][0m Making the pack's bucket 1 of 17 directly; 647s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,698 / 17,719][0m Making the pack's bucket 1 of 17 directly; 708s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,698 / 17,719][0m Making the pack's bucket 1 of 17 directly; 768s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,698 / 17,719][0m Making the pack's bucket 1 of 17 directly; 828s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,698 / 17,719][0m Making the pack's bucket 1 of 17 directly; 889s disk-cache, darwin-sandbox ... (10 actions running)
+[32mINFO: [0mFrom Making the pack's bucket 1 of 17 directly:
+make_pack: bucket0: directpack: directpack: reflections: 6195 render (0 none), 2 compute (0 none)
+[32m[17,699 / 17,719][0m Making the pack's bucket 16 of 17 directly; 549s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,699 / 17,719][0m Making the pack's bucket 16 of 17 directly; 551s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,699 / 17,719][0m Making the pack's bucket 16 of 17 directly; 561s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,699 / 17,719][0m Making the pack's bucket 16 of 17 directly; 591s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,699 / 17,719][0m Making the pack's bucket 16 of 17 directly; 652s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,699 / 17,719][0m Making the pack's bucket 16 of 17 directly; 713s disk-cache, darwin-sandbox ... (10 actions running)
+[32mINFO: [0mFrom Making the pack's bucket 14 of 17 directly:
+make_pack: bucket13: directpack: directpack: reflections: 5923 render (0 none), 2 compute (0 none)
+[32m[17,700 / 17,719][0m Making the pack's bucket 16 of 17 directly; 742s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,700 / 17,719][0m Making the pack's bucket 16 of 17 directly; 744s disk-cache, darwin-sandbox ... (10 actions running)
+[32mINFO: [0mFrom Making the pack's bucket 15 of 17 directly:
+make_pack: bucket14: directpack: directpack: reflections: 5779 render (0 none), 2 compute (0 none)
+[32m[17,701 / 17,719][0m Making the pack's bucket 16 of 17 directly; 753s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,701 / 17,719][0m Making the pack's bucket 16 of 17 directly; 754s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,701 / 17,719][0m Making the pack's bucket 16 of 17 directly; 764s disk-cache, darwin-sandbox ... (10 actions running)
+[32mINFO: [0mFrom Making the pack's bucket 11 of 17 directly:
+make_pack: bucket10: directpack: directpack: reflections: 5780 render (0 none), 2 compute (0 none)
+[32m[17,702 / 17,719][0m Making the pack's bucket 16 of 17 directly; 767s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,702 / 17,719][0m Making the pack's bucket 16 of 17 directly; 769s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,702 / 17,719][0m Making the pack's bucket 16 of 17 directly; 779s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,702 / 17,719][0m Making the pack's bucket 16 of 17 directly; 809s disk-cache, darwin-sandbox ... (10 actions running)
+[32mINFO: [0mFrom Making the pack's bucket 12 of 17 directly:
+make_pack: bucket11: directpack: directpack: reflections: 5881 render (0 none), 1 compute (0 none)
+[32m[17,703 / 17,719][0m Making the pack's bucket 16 of 17 directly; 812s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,703 / 17,719][0m Making the pack's bucket 16 of 17 directly; 813s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,703 / 17,719][0m Making the pack's bucket 16 of 17 directly; 824s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,703 / 17,719][0m Making the pack's bucket 16 of 17 directly; 854s disk-cache, darwin-sandbox ... (10 actions running)
+[32mINFO: [0mFrom Making the pack's bucket 9 of 17 directly:
+make_pack: bucket8: directpack: directpack: reflections: 5862 render (0 none), 7 compute (0 none)
+[32m[17,704 / 17,719][0m Making the pack's bucket 16 of 17 directly; 871s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[32m[17,704 / 17,719][0m Making the pack's bucket 16 of 17 directly; 873s disk-cache, darwin-sandbox ... (10 actions running)
+[32m[17,704 / 17,719][0m Making the pack's bucket 16 of 17 directly; 882s disk-cache, darwin-sandbox ... (10 actions running)
+[32mINFO: [0mFrom Making the pack's bucket 10 of 17 directly:
+make_pack: bucket9: directpack: directpack: reflections: 5891 render (0 none), 3 compute (0 none)
+[32m[17,705 / 17,719][0m Making the pack's bucket 16 of 17 directly; 893s disk-cache, darwin-sandbox ... (9 actions running)
+[32m[17,705 / 17,719][0m Making the pack's bucket 16 of 17 directly; 903s disk-cache, darwin-sandbox ... (9 actions running)
+[32mINFO: [0mFrom Making the pack's bucket 16 of 17 directly:
+make_pack: bucket15: directpack: directpack: reflections: 5863 render (0 none), 4 compute (0 none)
+[32m[17,706 / 17,719][0m Making the pack's bucket 13 of 17 directly; 908s disk-cache, darwin-sandbox ... (8 actions running)
+[32m[17,706 / 17,719][0m Making the pack's bucket 13 of 17 directly; 919s disk-cache, darwin-sandbox ... (8 actions running)
+[32mINFO: [0mFrom Making the pack's bucket 13 of 17 directly:
+make_pack: bucket12: directpack: directpack: reflections: 5895 render (0 none), 5 compute (0 none)
+[32m[17,707 / 17,719][0m Making the pack's bucket 8 of 17 directly; 725s disk-cache, darwin-sandbox ... (7 actions running)
+[32m[17,707 / 17,719][0m Making the pack's bucket 8 of 17 directly; 737s disk-cache, darwin-sandbox ... (7 actions running)
+[32m[17,707 / 17,719][0m Making the pack's bucket 8 of 17 directly; 767s disk-cache, darwin-sandbox ... (7 actions running)
+[32mINFO: [0mFrom Making the pack's bucket 8 of 17 directly:
+make_pack: bucket7: directpack: directpack: reflections: 5862 render (0 none), 1 compute (0 none)
+[32m[17,708 / 17,719][0m Making the pack's bucket 2 of 17 directly; 488s disk-cache, darwin-sandbox ... (6 actions running)
+[32m[17,708 / 17,719][0m Making the pack's bucket 2 of 17 directly; 499s disk-cache, darwin-sandbox ... (6 actions running)
+[32m[17,708 / 17,719][0m Making the pack's bucket 2 of 17 directly; 529s disk-cache, darwin-sandbox ... (6 actions running)
+[32m[17,708 / 17,719][0m Making the pack's bucket 2 of 17 directly; 589s disk-cache, darwin-sandbox ... (6 actions running)
+[32mINFO: [0mFrom Making the pack's bucket 2 of 17 directly:
+make_pack: bucket1: directpack: directpack: reflections: 5751 render (0 none), 7 compute (0 none)
+[32m[17,709 / 17,719][0m Making the pack's bucket 7 of 17 directly; 420s disk-cache, darwin-sandbox ... (5 actions running)
+[32m[17,709 / 17,719][0m Making the pack's bucket 7 of 17 directly; 431s disk-cache, darwin-sandbox ... (5 actions running)
+[32m[17,709 / 17,719][0m Making the pack's bucket 7 of 17 directly; 461s disk-cache, darwin-sandbox ... (5 actions running)
+[32m[17,709 / 17,719][0m Making the pack's bucket 7 of 17 directly; 522s disk-cache, darwin-sandbox ... (5 actions running)
+[32mINFO: [0mFrom Making the pack's bucket 7 of 17 directly:
+make_pack: bucket6: directpack: directpack: reflections: 5765 render (0 none), 3 compute (0 none)
+[32m[17,710 / 17,719][0m Making the pack's bucket 6 of 17 directly; 516s disk-cache, darwin-sandbox ... (4 actions running)
+[32mINFO: [0mFrom Making the pack's bucket 6 of 17 directly:
+make_pack: bucket5: directpack: directpack: reflections: 5849 render (0 none), 4 compute (0 none)
+[32m[17,711 / 17,719][0m Making the pack's bucket 5 of 17 directly; 508s disk-cache, darwin-sandbox ... (3 actions running)
+[32m[17,711 / 17,719][0m Making the pack's bucket 5 of 17 directly; 520s disk-cache, darwin-sandbox ... (3 actions running)
+[32m[17,711 / 17,719][0m Making the pack's bucket 5 of 17 directly; 550s disk-cache, darwin-sandbox ... (3 actions running)
+[32mINFO: [0mFrom Making the pack's bucket 5 of 17 directly:
+make_pack: bucket4: directpack: directpack: reflections: 5857 render (0 none), 5 compute (0 none)
+[32m[17,712 / 17,719][0m Making the pack's bucket 4 of 17 directly; 522s disk-cache, darwin-sandbox ... (2 actions running)
+[32mINFO: [0mFrom Making the pack's bucket 3 of 17 directly:
+make_pack: bucket2: directpack: directpack: reflections: 5851 render (0 none), 5 compute (0 none)
+[32m[17,713 / 17,719][0m Making the pack's bucket 4 of 17 directly; 532s disk-cache, darwin-sandbox
+[32m[17,713 / 17,719][0m Making the pack's bucket 4 of 17 directly; 542s disk-cache, darwin-sandbox
+[32m[17,713 / 17,719][0m Making the pack's bucket 4 of 17 directly; 572s disk-cache, darwin-sandbox
+[32mINFO: [0mFrom Making the pack's bucket 4 of 17 directly:
+make_pack: bucket3: directpack: directpack: reflections: 5774 render (0 none), 2 compute (0 none)
+[32m[17,714 / 17,719][0m [Prepa] Linking the driver's pipeline pack
+[32m[17,714 / 17,719][0m Linking the driver's pipeline pack; 1s disk-cache, darwin-sandbox
+[32m[17,714 / 17,719][0m Linking the driver's pipeline pack; 11s disk-cache, darwin-sandbox
+[32m[17,714 / 17,719][0m Linking the driver's pipeline pack; 41s disk-cache, darwin-sandbox
+[32m[17,714 / 17,719][0m Linking the driver's pipeline pack; 102s disk-cache, darwin-sandbox
+[32mINFO: [0mFrom Linking the driver's pipeline pack:
+144341 states made directly, 144339 records, 2 refused
+301 variant records: 300 of a test class, 0 of cubic samplers, 0 of sampled two-plane textures, 5 of written formats
+39 per-pipeline registers: 210 754 f90 1160 1164 1168 116c 1170 1174 1224 1360 1364 1368 193c 1a00 1a04 1a08 1a0c 1c00 1e04 1e08 1e0c 1e10 1e14 1e18 1e24 1e28 1e2c 1e30 1e34 1e38 1e44 1e48 1e4c 1e50 1e54 1e58 2044 2144
+60 baseline registers over post-init
+tier 0: 3220 states
+6191 program variants, 0 tessellation states
+1096 fragment programs split: 1805775 -> 1583706 instruction slots (-12.3%)
+tier 1: 141119 states
+341295 program variants, 0 tessellation states
+31253 fragment programs split: 10990854 -> 10343880 instruction slots (-5.9%)
+138284 programs (161 with shader data), shader heap image 502792 KiB
+7848 fetch-free forms: 134 on rung 2, 7714 on rung 3 (23 iterated blend programs); 0 colour matrix forms left out: no uniform buffer shows the matrix past its reads
+85 compute kernels, 0 dispatch shapes left out
+61 compute states answered
+archive key lists: 44 archives, 2506 keys (481 render rows, 2025 compute rows); 61 compute states held as kernels
+93793 render and 36 compute reflections, 338 distinct
+tier 0 state segments: 3220 pipelines, 8954 variant combos, 7621 distinct (1768 KiB), tier0 slm 2048 B/warp
+pack.bin 656400 KiB: 144339 pipelines, 85 kernels, 138345 programs, 32349 splits, 13 constexpr samplers, 65132 blob dwords (9060266 unshared), 60 baseline regs
+pack sections (KiB, tier 0 KiB): programs 6484 (224), pipelines 103743 (2314), samplers 0 (0), baseline 0 (0), init 21 (21), blob 254 (254), strings 20958 (383), heap 504974 (52608), kernels 85 (0), splits 10172 (344), variants 4072 (72), archives 20 (0), iterated 13 (13), compute states 1 (0), reflections 3903 (0), fast keys 1465 (36), segments 107 (107)
+  refused (m2v refused its translation: compile: Unsupported(Unsupported { feature: Lowering(Access), needs: NotImplemented, location: Some(Function { func: "resolve_b5g6r5_frag", block: Some(13), inst: Some(70) }), symbol: None })): samples=1 topo=0 ds=0/0 c0=40:15:0:1:0:0:1:0:0  | v resolve_vert  | f resolve_b5g6r5_frag
+  refused (m2v refused its translation: compile: Unsupported(Unsupported { feature: Lowering(Access), needs: NotImplemented, location: Some(Function { func: "resolve_bgr5a1_frag", block: Some(13), inst: Some(70) }), symbol: None })): samples=1 topo=0 ds=0/0 c0=43:15:0:1:0:0:1:0:0  | v resolve_vert  | f resolve_bgr5a1_frag
+link seconds: gather 59.1, programs 1.0, registers 3.2, tiers 2.5, pipelines 6.9, fetchfree 0.7, kernels 0.0, reflections 11.2, segments 1.1, bytes 6.2, json 16.4, files 3.4
+corpus for 21H461: 1224 lines taken; 1715 of other builds left out (24B119 1715), of them 289 Core Animation lines kept for their names
+our own apps' states: 45 lines (21H461.log)
+0 states left out, each named in report.txt
+[32m[17,715 / 17,719][0m [Prepa] Stamping the pack with the tools' stack key
+[32mINFO: [0mFrom Stamping the pack with the tools' stack key:
+raw pack: stack a6b2eee17a41210d
+[32m[17,716 / 17,719][0m [Prepa] Laying out the shader seed for the Data volume
+[32m[17,716 / 17,719][0m Laying out the shader seed for the Data volume; 1s disk-cache, darwin-sandbox
+[32m[17,717 / 17,719][0m Composing, populating and packing the install image (//install:packed_image); 0s local, disk-cache
+[32m[17,717 / 17,719][0m Composing, populating and packing the install image (//install:packed_image); 11s local, disk-cache
+[32m[17,717 / 17,719][0m Composing, populating and packing the install image (//install:packed_image); 41s local, disk-cache
+[32mINFO: [0mFrom Composing, populating and packing the install image (//install:packed_image):
+  compose: copying the OS container: 67%, 3.8/5.7 GiB, 769 MiB/s, 0:03 left
+  pack: writing IOS17.SII: 68%, 6.6/9.6 GiB, 1.3 GiB/s, 0:02 left
+[32m[17,718 / 17,719][0m [Prepa] runfiles for //install:image
+[32mINFO: [0mFound 1 target...
+Target //install:image up-to-date:
+  bazel-bin/install/image
+[32mINFO: [0mElapsed time: 2185.664s, Critical Path: 1300.83s
+[32mINFO: [0m4464 processes: 8919 action cache hit, 2805 internal, 1658 darwin-sandbox, 1 local.
+[32mINFO: [0mBuild completed successfully, 4464 total actions
+[32mINFO: [0mRunning command line: bazel-bin/install/image '--packed=_main/install/packed_image'
+[0mfolder: /Users/justin/Documents/GitHub/ios-on-switch-v1/out/sd; IOS17 needs a partition of 17.6 GiB or more

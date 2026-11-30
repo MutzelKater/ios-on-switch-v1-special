@@ -1,0 +1,179 @@
+[32mINFO: [0mInvocation ID: 7dc6a16a-07ca-4ddd-8510-cae18255d6e6
+[32mComputing main repo mapping:[0m 
+[32mLoading:[0m 
+[32mLoading:[0m 0 packages loaded
+[32mAnalyzing:[0m target //:boot (0 packages loaded, 0 targets configured)
+[32mAnalyzing:[0m target //:boot (0 packages loaded, 0 targets configured)
+
+[32mINFO: [0mAnalyzed target //:boot (4 packages loaded, 200 targets configured, 1 aspect application).
+[32m[12,303 / 13,277][0m Signing a development image's SSH server and process tools; 0s disk-cache, darwin-sandbox ... (2 actions, 1 running)
+[32m[13,123 / 13,277][0m [Prepa] Assembling and signing the rootless Sileo bootstrap
+[32m[13,128 / 13,277][0m Assembling and signing the rootless Sileo bootstrap; 1s disk-cache, darwin-sandbox
+[32m[13,129 / 13,277][0m [Prepa] BootstrapManagedPackage bootstrap/payload.sileo.deb
+[32m[13,134 / 13,277][0m Building build/switch-bootstrap/switch-bootstrap; 1s disk-cache, darwin-sandbox
+[32mINFO: [0mFrom Hashing the overlay's code:
+overlay: 48 files (19 trusted) -> Data /private/var/Switch/overlay
+[32m[13,137 / 13,277][0m Laying out the userland overlay; 0s disk-cache, darwin-sandbox ... (2 actions running)
+[32mINFO: [0mFrom Compressing the kernel window's MiB 0:
+using blocks of size 1024 KB 
+[32m[13,192 / 13,277][0m Compressing the kernel window's MiB 76; 0s disk-cache, darwin-sandbox ... (10 actions running)
+[32mINFO: [0mFrom Compressing the kernel window's MiB 76:
+using blocks of size 1024 KB 
+[32mINFO: [0mFrom Compressing the kernel window's MiB 73:
+using blocks of size 1024 KB 
+[32mINFO: [0mFrom Compressing the kernel window's MiB 1:
+using blocks of size 1024 KB 
+using blocks of size 1024 KB 
+[32mINFO: [0mFrom Compressing the kernel window's MiB 75:
+using blocks of size 1024 KB 
+[32mINFO: [0mFrom Compressing the kernel window's MiB 74:
+using blocks of size 1024 KB 
+[32mINFO: [0mFrom Compressing the kernel window's MiB 71:
+using blocks of size 1024 KB 
+[32mINFO: [0mFrom Compressing the kernel window's MiB 72:
+using blocks of size 1024 KB 
+[32mINFO: [0mFrom Compressing the kernel window's MiB 70:
+using blocks of size 1024 KB 
+[32mINFO: [0mFrom Compressing the kernel window's MiB 2:
+using blocks of size 1024 KB 
+[32mINFO: [0mFrom Compressing the kernel window's MiB 63:
+using blocks of size 1024 KB 
+[32mINFO: [0mFrom Compressing the kernel window's MiB 61:
+using blocks of size 1024 KB 
+using blocks of size 1024 KB 
+[32mINFO: [0mFrom Compressing the kernel window's MiB 3:
+using blocks of size 1024 KB 
+[32mINFO: [0mFrom Compressing the kernel window's MiB 59:
+using blocks of size 1024 KB 
+[32mINFO: [0mFrom Compressing the kernel window's MiB 60:
+using blocks of size 1024 KB 
+[32mINFO: [0mFrom Compressing the kernel window's MiB 58:
+using blocks of size 1024 KB 
+[32mINFO: [0mFrom Compressing the kernel window's MiB 64:
+using blocks of size 1024 KB 
+using blocks of size 1024 KB 
+[32mINFO: [0mFrom Compressing the kernel window's MiB 57:
+using blocks of size 1024 KB 
+[32mINFO: [0mFrom Compressing the kernel window's MiB 4:
+using blocks of size 1024 KB 
+[32mINFO: [0mFrom Compressing the kernel window's MiB 65:
+using blocks of size 1024 KB 
+[32mINFO: [0mFrom Compressing the kernel window's MiB 56:
+using blocks of size 1024 KB 
+[32mINFO: [0mFrom Compressing the kernel window's MiB 69:
+using blocks of size 1024 KB 
+[32mINFO: [0mFrom Compressing the kernel window's MiB 55:
+using blocks of size 1024 KB 
+[32mINFO: [0mFrom Compressing the kernel window's MiB 54:
+using blocks of size 1024 KB 
+[32mINFO: [0mFrom Compressing the kernel window's MiB 67:
+using blocks of size 1024 KB 
+[32mINFO: [0mFrom Compressing the kernel window's MiB 5:
+using blocks of size 1024 KB 
+[32mINFO: [0mFrom Compressing the kernel window's MiB 53:
+using blocks of size 1024 KB 
+[32mINFO: [0mFrom Compressing the kernel window's MiB 52:
+using blocks of size 1024 KB 
+[32mINFO: [0mFrom Compressing the kernel window's MiB 51:
+using blocks of size 1024 KB 
+[32mINFO: [0mFrom Compressing the kernel window's MiB 50:
+using blocks of size 1024 KB 
+[32mINFO: [0mFrom Compressing the kernel window's MiB 6:
+using blocks of size 1024 KB 
+using blocks of size 1024 KB 
+[32mINFO: [0mFrom Compressing the kernel window's MiB 68:
+using blocks of size 1024 KB 
+[32mINFO: [0mFrom Compressing the kernel window's MiB 49:
+using blocks of size 1024 KB 
+[32mINFO: [0mFrom Compressing the kernel window's MiB 66:
+using blocks of size 1024 KB 
+[32mINFO: [0mFrom Compressing the kernel window's MiB 42:
+using blocks of size 1024 KB 
+using blocks of size 1024 KB 
+[32mINFO: [0mFrom Compressing the kernel window's MiB 41:
+using blocks of size 1024 KB 
+[32mINFO: [0mFrom Compressing the kernel window's MiB 47:
+using blocks of size 1024 KB 
+[32mINFO: [0mFrom Compressing the kernel window's MiB 40:
+using blocks of size 1024 KB 
+[32mINFO: [0mFrom Compressing the kernel window's MiB 46:
+using blocks of size 1024 KB 
+[32mINFO: [0mFrom Compressing the kernel window's MiB 48:
+using blocks of size 1024 KB 
+using blocks of size 1024 KB 
+[32mINFO: [0mFrom Compressing the kernel window's MiB 24:
+using blocks of size 1024 KB 
+using blocks of size 1024 KB 
+[32mINFO: [0mFrom Compressing the kernel window's MiB 23:
+using blocks of size 1024 KB 
+[32mINFO: [0mFrom Compressing the kernel window's MiB 29:
+using blocks of size 1024 KB 
+using blocks of size 1024 KB 
+using blocks of size 1024 KB 
+using blocks of size 1024 KB 
+[32mINFO: [0mFrom Compressing the kernel window's MiB 22:
+using blocks of size 1024 KB 
+[32mINFO: [0mFrom Compressing the kernel window's MiB 25:
+using blocks of size 1024 KB 
+using blocks of size 1024 KB 
+[32mINFO: [0mFrom Compressing the kernel window's MiB 27:
+using blocks of size 1024 KB 
+using blocks of size 1024 KB 
+[32mINFO: [0mFrom Compressing the kernel window's MiB 28:
+using blocks of size 1024 KB 
+using blocks of size 1024 KB 
+using blocks of size 1024 KB 
+[32mINFO: [0mFrom Compressing the kernel window's MiB 21:
+using blocks of size 1024 KB 
+using blocks of size 1024 KB 
+[32mINFO: [0mFrom Compressing the kernel window's MiB 19:
+using blocks of size 1024 KB 
+using blocks of size 1024 KB 
+using blocks of size 1024 KB 
+using blocks of size 1024 KB 
+using blocks of size 1024 KB 
+[32mINFO: [0mFrom Compressing the kernel window's MiB 7:
+using blocks of size 1024 KB 
+using blocks of size 1024 KB 
+[32mINFO: [0mFrom Compressing the kernel window's MiB 11:
+using blocks of size 1024 KB 
+[32mINFO: [0mFrom Compressing the kernel window's MiB 13:
+using blocks of size 1024 KB 
+using blocks of size 1024 KB 
+[32mINFO: [0mFrom Compressing the kernel window's MiB 18:
+using blocks of size 1024 KB 
+using blocks of size 1024 KB 
+[32mINFO: [0mFrom Compressing the kernel window's MiB 8:
+using blocks of size 1024 KB 
+[32mINFO: [0mFrom Compressing the kernel window's MiB 26:
+using blocks of size 1024 KB 
+using blocks of size 1024 KB 
+using blocks of size 1024 KB 
+using blocks of size 1024 KB 
+[32mINFO: [0mFrom Compressing the kernel window's MiB 9:
+using blocks of size 1024 KB 
+using blocks of size 1024 KB 
+[32mINFO: [0mFrom Compressing the kernel window's MiB 20:
+using blocks of size 1024 KB 
+using blocks of size 1024 KB 
+[32mINFO: [0mFrom Compressing the kernel window's MiB 10:
+using blocks of size 1024 KB 
+[32mINFO: [0mFrom Compressing the kernel window's MiB 12:
+using blocks of size 1024 KB 
+using blocks of size 1024 KB 
+using blocks of size 1024 KB 
+[32mINFO: [0mFrom Compressing the kernel window's MiB 14:
+using blocks of size 1024 KB 
+using blocks of size 1024 KB 
+[32m[13,268 / 13,277][0m Staging the kernel window; 0s disk-cache, darwin-sandbox
+[32mINFO: [0mFrom Staging the kernel window:
+kernel window 18427904 bytes in 90 blocks, entry 0xb53ed4c8
+[32m[13,274 / 13,277][0m Linking the native loader; 0s disk-cache, darwin-sandbox
+[32m[13,275 / 13,277][0m Staging the boot files and the kernel window in bl33.bin; 0s disk-cache, darwin-sandbox
+[32mINFO: [0mFound 1 target...
+Target //boot:package up-to-date:
+  bazel-bin/boot/ios
+[32mINFO: [0mElapsed time: 18.978s, Critical Path: 17.27s
+[32mINFO: [0m153 processes: 3489 action cache hit, 3 internal, 150 darwin-sandbox.
+[32mINFO: [0mBuild completed successfully, 153 total actions
+[0m

@@ -2,108 +2,109 @@
 <a id="readme-top"></a>
 
 <div align="center">
-  <a href="https://github.com/brunostjohn/ios-on-switch-lmao">
-    <img src=".github/logo.svg" alt="ios-on-switch-lmao logo" width="96" height="96">
+  <a href="https://github.com/justinthebergejr/ios-on-switch-v1">
+    <img src=".github/logo.svg" alt="ios-on-switch-v1 logo" width="96" height="96">
   </a>
 
-  <h3 align="center">ios-on-switch-lmao</h3>
+  <h3 align="center">ios-on-switch-v1</h3>
 
   <p align="center">
-    iPadOS natively on a Nintendo Switch OLED.
-    <br />
-    <a href="https://ios-on-switch-lmao.brunostjohn.com"><strong>Read the docs »</strong></a>
+    iPadOS natively on the original Nintendo Switch.
     <br />
     <br />
-    <a href="https://ios-on-switch-lmao.brunostjohn.com/installation">Installation</a>
+    <a href="#status">Status</a>
     &middot;
-    <a href="https://ios-on-switch-lmao.brunostjohn.com/what-works">What works</a>
+    <a href="#installing">Installing</a>
     &middot;
-    <a href="https://ios-on-switch-lmao.brunostjohn.com/how-it-works">How it works</a>
+    <a href="ERISTA.md">Port notes</a>
   </p>
 </div>
 
 <details>
   <summary>Table of Contents</summary>
   <ol>
-    <li><a href="#switch-v1-port">Switch v1 port</a></li>
     <li><a href="#about-the-project">About the project</a></li>
-    <li><a href="#getting-started">Getting started</a></li>
+    <li><a href="#status">Status</a></li>
+    <li><a href="#installing">Installing</a></li>
     <li><a href="#contributing">Contributing</a></li>
-    <li><a href="#sponsors">Sponsors</a></li>
     <li><a href="#license">License</a></li>
-    <li><a href="#contact">Contact</a></li>
-    <li><a href="#acknowledgments">Acknowledgments</a></li>
+    <li><a href="#credits">Credits</a></li>
   </ol>
 </details>
-
-## Switch v1 port
-
-This fork also runs on the original Switch: HAC-001, unpatched, a T210 on the Icosa board. Build it with
-`--config=icosa`. [ERISTA.md](ERISTA.md) has the plan, the hardware and the steps that differ from the OLED's.
-
-<img src="assets/switch-v1.jpg" alt="A Switch v1 showing the iPadOS 17 Home Screen" width="480">
-
-First boot on 30 November 2026, iPadOS 17.7.11, with ERISTA.md's first-boot arguments:
-
-- Working: the Home Screen, touch, the power and volume buttons, brightness, charging and the battery level.
-- Off for now: the GPU, CPU and memory clock scaling (so it's slow, everything is drawn on the CPU), sleep, Wi-Fi,
-  Bluetooth, audio and video decode.
-
-The caution below is upstream's and still holds, apart from its first point about other models.
-
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ## About the project
 
 > [!CAUTION]
-> **Read this before you do anything.**
 >
-> - There is no warranty. If you break your console, that's your fault.
-> - This port runs on the Nintendo Switch OLED and nothing else, and there are no plans to support any other Switch
->   model.
-> - There is no support with running this, for installing it, or for anything else. Issues are disabled.
-> - Don't send me Twitter DMs or emails asking for help.
-> - PRs are accepted, but straight slop won't be merged. im not reading allat.
-> - There's no promise when, or whether, a PR gets merged. i have a life too.
+> - There is no warranty. If you break your console, that's on you.
+> - This is a work in progress. The next phases change CPU, GPU and memory voltages, and a wrong value can damage the
+>   SoC or the RAM.
+> - There is no support for running or installing it.
 
-<br />
+<img src="assets/switch-v1.jpg" alt="A Switch v1 showing the iPadOS 17 Home Screen" width="480">
 
-<img src="docs/assets/switch-ios.jpg" alt="A Switch OLED showing the iPadOS Home Screen" width="720">
+iPadOS 17 running directly on a first-generation Switch: HAC-001, unpatched, a Tegra X1 (T210) on the Icosa board. The
+kernel is Apple's XNU built from Apple's published source, with drivers for the Switch's hardware. Everything else
+comes from the iPadOS IPSW, which the build downloads from Apple. You boot it from hekate, the same way people boot
+Android or Linux.
 
-iPadOS running directly on the Switch. The kernel is Apple's XNU, built from the source published by Apple, with drivers
-for the Switch's hardware. Everything else is generated from the iPadOS IPSW downloaded during the installation process.
-You boot it the same way people boot Android/Linux from Hekate.
-
-The docs list [what works and what doesn't](https://ios-on-switch-lmao.brunostjohn.com/what-works) and explain
-[how it works](https://ios-on-switch-lmao.brunostjohn.com/how-it-works).
+It's a port of Bruno St John's [ios-on-switch-lmao](https://github.com/brunostjohn/ios-on-switch-lmao), which runs on
+the Switch OLED (T210B01). The two consoles share the CPU cores, the GPU and the RAM size, but not the power parts,
+the clock tables or the screen, so the v1 build is picked at build time with `--config=icosa`.
+[ERISTA.md](ERISTA.md) has what differs, the test console's hardware and the plan.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-## Getting started
+## Status
 
-You need a Switch OLED that already boots hekate, a microSD card, and a Mac with
-[Bazelisk](https://github.com/bazelbuild/bazelisk) installed. The
-[installation guide](https://ios-on-switch-lmao.brunostjohn.com/installation) will explain how to sort out everything
-else.
+It boots to the Home Screen. The first boot was on 30 November 2026, iPadOS 17.7.11.
 
-Support questions are answered in the docs. Please do **NOT** DM me on twitter or e-mail me about help with
-installing/using this.
+| Works | Off for now |
+|---|---|
+| Home Screen and apps | GPU: everything is drawn on the CPU, so it's slow |
+| Touch | CPU and memory clock scaling (stays at hekate's clocks) |
+| Power and volume buttons | Sleep |
+| Brightness | Wi-Fi and Bluetooth |
+| Charging and battery level | Audio |
+| | Video decode |
+
+What's off is held off by boot arguments until its phase in [ERISTA.md](ERISTA.md) is done. CPU clocks come next,
+then memory, then the GPU.
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+## Installing
+
+You need an unpatched Switch v1 that boots hekate through RCM, a microSD card, and a Mac with Xcode 27.2, its Metal
+Toolchain (`xcodebuild -downloadComponent MetalToolchain`) and [Bazelisk](https://github.com/bazelbuild/bazelisk).
+
+1. In hekate, open Tools → Partition SD Card and give **Android** the space you want for iOS. The installer needs the
+   GPT that hekate only writes when there's an Android partition. This wipes the card.
+2. Build the image and copy it to the card (`diskutil list` shows its `diskN`):
+
+   ```sh
+   bazel run //:image --config=icosa
+   bazel run //:image_to_card --config=icosa -- diskN --yes
+   ```
+
+3. Create `switchroot/ios/bootargs.txt` on the card's FAT partition with the first-boot arguments:
+
+   ```text
+   -v switch-no-gpu switch-no-sleep switch-no-wlan switch-no-bt switch-no-audio switch-no-nvdec switch-no-dfll
+   ```
+
+4. In hekate, run `install-ios.bin` from Payloads, pick the image and the `userdata` partition, and press VOL+. It ends
+   in RCM, so inject hekate again.
+5. Boot the **iOS** entry from Launch. The first boot spends a few extra minutes under the Apple logo.
+
+The build fetches only the parts of the IPSW it needs, so there's nothing to download by hand.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ## Contributing
 
-Pull requests are the only contributions accepted. Fill in every section of the PR template, because I likely won't look
-at your PR otherwise. [Contributing](https://ios-on-switch-lmao.brunostjohn.com/contributing) covers building and
-testing.
-
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
-
-## Sponsors
-
-Thank you for your ongoing support. [Click here to become my sponsor.](https://github.com/sponsors/brunostjohn)
-
-<!-- sponsors --><!-- sponsors -->
+Pull requests are welcome. Anything that changes voltages or clock tables needs every value checked against its L4T
+source, as [ERISTA.md](ERISTA.md) describes.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -114,17 +115,13 @@ The project's own code is licensed under GPL-2.0-only (see [LICENSE](LICENSE)). 
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-## Contact
+## Credits
 
-Bruno St John: [@brunostjohn](https://x.com/brunostjohn) on Twitter. Please don't DM me for help with running this.
+Built on [ios-on-switch-lmao](https://github.com/brunostjohn/ios-on-switch-lmao) by
+[Bruno St John](https://github.com/brunostjohn), which did the hard part: XNU, the drivers and the install pipeline for
+the Switch OLED.
 
-Project link: [github.com/brunostjohn/ios-on-switch-lmao](https://github.com/brunostjohn/ios-on-switch-lmao)
-
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
-
-## Acknowledgments
-
-Thanks to these projects and the people behind them:
+Thanks also to these projects and the people behind them:
 
 - [UniXNU](https://github.com/UniXNU/UniXNU) and [UniXNU-qemu](https://github.com/xVanTuring/UniXNU-qemu)
 - [hekate](https://github.com/CTCaer/hekate) by CTCaer
