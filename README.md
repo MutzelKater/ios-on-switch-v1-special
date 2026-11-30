@@ -3,7 +3,7 @@
 
 <div align="center">
   <a href="https://github.com/justinthebergejr/ios-on-switch-v1">
-    <img src=".github/logo.svg" alt="ios-on-switch-v1 logo" width="96" height="96">
+    <img src=".github/logov1.svg" alt="ios-on-switch-v1 logo" width="96" height="96">
   </a>
 
   <h3 align="center">ios-on-switch-v1</h3>
