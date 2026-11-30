@@ -9,7 +9,7 @@
   <h3 align="center">ios-on-switch-v1</h3>
 
   <p align="center">
-    iPadOS natively on the original Nintendo Switch.
+    iPadOS natively on the original Nintendo Switch (V1).
     <br />
     <br />
     <a href="#status">Status</a>
