@@ -44,6 +44,7 @@ host_test(
         "//drivers/TegraSE:TegraSE.h",
         "//drivers/TegraSE:TegraSESmmu.h",
         "//drivers/TegraSMMU:TegraSMMU.h",
+        "//kits/SwitchBoard:SwitchBoard.h",
         "//kits/SwitchCAR:SwitchCAR.h",
         "//kits/SwitchDMA:SwitchDMABuffer.h",
         "//kits/SwitchDMA:SwitchDcache.h",
@@ -54,6 +55,33 @@ host_test(
     ],
     additional_compiler_inputs = ["//drivers/TegraSE:TegraSE.cpp"],
     defines = ["SWITCH_MMIO_HOST_MODEL=1"],
+    deps = [":kernel"],
+)
+
+# The same on the Switch v1 (//bazel:board=icosa): SE1 only, nothing reaches SE2's address.
+host_test(
+    name = "tegra_se_bringup_icosa_test",
+    srcs = [
+        "tegra_se_bringup_test.cpp",
+        "tegra_se_model.h",
+        "//drivers/ArmGIC:SwitchInterrupts.h",
+        "//drivers/TegraSE:TegraSE.h",
+        "//drivers/TegraSE:TegraSESmmu.h",
+        "//drivers/TegraSMMU:TegraSMMU.h",
+        "//kits/SwitchBoard:SwitchBoard.h",
+        "//kits/SwitchCAR:SwitchCAR.h",
+        "//kits/SwitchDMA:SwitchDMABuffer.h",
+        "//kits/SwitchDMA:SwitchDcache.h",
+        "//kits/SwitchMMIO:SwitchMMIO.h",
+        "//kits/SwitchMMIO:SwitchMMIOKernel.h",
+        "//kits/SwitchRefusal:SwitchRefusal.h",
+        "//kits/SwitchTime:SwitchTime.h",
+    ],
+    additional_compiler_inputs = ["//drivers/TegraSE:TegraSE.cpp"],
+    defines = [
+        "SWITCH_BOARD_ICOSA=1",
+        "SWITCH_MMIO_HOST_MODEL=1",
+    ],
     deps = [":kernel"],
 )
 
@@ -68,6 +96,7 @@ host_test(
         "//drivers/TegraSE:TegraSE.h",
         "//drivers/TegraSE:TegraSESmmu.h",
         "//drivers/TegraSMMU:TegraSMMU.h",
+        "//kits/SwitchBoard:SwitchBoard.h",
         "//kits/SwitchCAR:SwitchCAR.h",
         "//kits/SwitchDMA:SwitchDMABuffer.h",
         "//kits/SwitchDMA:SwitchDcache.h",

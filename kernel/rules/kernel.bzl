@@ -109,6 +109,11 @@ _STATS_FLAGS = [
     ("//bazel:stats_io_on", "-DSWITCH_STATS_IO=1"),
 ]
 
+_BOARD_FLAGS = {
+    "//bazel:board_icosa": ["-DSWITCH_BOARD_ICOSA=1"],
+    "//conditions:default": [],
+}
+
 def _stats_selects():
     out = []
     for setting, flag in _STATS_FLAGS:
@@ -326,8 +331,8 @@ def kernel_driver(
                 name = lib,
                 srcs = group,
                 hdrs = hdrs,
-                cxxopts = _expand(cxx_flags + extra) + select(_DIAGNOSTICS_OFF_FLAGS) + select(_RECORDER_FLAGS) + stats_opts,
-                conlyopts = _expand(c_copts + extra) + select(_DIAGNOSTICS_OFF_FLAGS) + select(_RECORDER_FLAGS) + stats_opts,
+                cxxopts = _expand(cxx_flags + extra) + select(_DIAGNOSTICS_OFF_FLAGS) + select(_RECORDER_FLAGS) + select(_BOARD_FLAGS) + stats_opts,
+                conlyopts = _expand(c_copts + extra) + select(_DIAGNOSTICS_OFF_FLAGS) + select(_RECORDER_FLAGS) + select(_BOARD_FLAGS) + stats_opts,
                 features = lib_features,
                 deps = header_deps + _generated(flags),
                 toolchains = [KERNEL_SDK],

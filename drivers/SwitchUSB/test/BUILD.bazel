@@ -148,6 +148,7 @@ host_library(
         "//drivers/SwitchUSB:XusbSuperSpeed.h",
         "//drivers/SwitchUSB:XusbUtmiPad.cpp",
         "//drivers/SwitchUSB:XusbUtmiPad.h",
+        "//kits/SwitchBoard:SwitchBoard.h",
         "//kits/SwitchCAR:SwitchCAR.cpp",
         "//kits/SwitchCAR:SwitchCAR.h",
         "//kits/SwitchCAR:SwitchPadctl.cpp",

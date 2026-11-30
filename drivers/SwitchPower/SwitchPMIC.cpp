@@ -74,6 +74,7 @@
 #include "../../diagnostics/switch/SwitchPowerTrail.h"
 #include "../../kernel/switch/include/switch/heartbeat.h"
 #include "../../kernel/switch/include/switch/idle.h"
+#include "../../kits/SwitchBoard/SwitchBoard.h"
 #include "../SwitchBrightness/TegraPanel.h"
 #include "../TegraBPMP/TegraBPMP.h"
 #include "../TegraI2C/TegraI2C.h"
@@ -954,6 +955,10 @@ extern "C" int switch_pmic_start(void)
     }
     (void)switch_monotonic_clock_start(rtcSecs, rtcStamp);
 
+#if SWITCH_BOARD_ICOSA
+    // No BPMP firmware on the T210: DRAM stays where hekate's Minerva left it (ERISTA.md, phase 7).
+    IOLog("SwitchEMC: T210, EMC left at hekate's rate\n");
+#else
     {
         char line[256];
         unsigned targetKhz = SWITCH_EMC_STOCK_MAX_KHZ;
@@ -982,6 +987,7 @@ extern "C" int switch_pmic_start(void)
             switch_emc_start();
         }
     }
+#endif
     if (switch_thermal_start())
         IOLog("SwitchPMIC: SwitchThermal did not start, the board thread retries\n");
     return err ? -1 : 0;

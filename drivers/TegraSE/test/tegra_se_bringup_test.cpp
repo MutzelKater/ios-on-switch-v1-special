@@ -4,6 +4,7 @@
 // is a panic. Each scenario runs in a process of its own (the driver's state is boot-wide) and is given 5 s; one still
 // waiting then is let go (callers refused as at system sleep) and fails.
 #include "tegra_se_model.h"
+#include "kits/SwitchBoard/SwitchBoard.h"
 #include "bazel/testing/fresh_process.h"
 
 namespace se_model {
@@ -123,12 +124,32 @@ void callerOperationThatNeverEnds()
     (void)tegra_se_digest(256, caller.va, kBulk, digest);
     ADD_FAILURE() << "a caller's operation that never ended returned:\n" << se_model::log();
 }
+
+void bringUpOnTheT210()
+{
+    const bool ended = se_model::finishes([] {
+        seThread(nullptr, THREAD_AWAKENED);
+    });
+    EXPECT_TRUE(ended) << se_model::log();
+    EXPECT_TRUE(gReady);
+    EXPECT_TRUE(gEngines[0].up);
+    EXPECT_FALSE(gEngines[1].up);
+    EXPECT_EQ(se_model::engines[1].started, 0u) << "an operation reached SE2, which the T210 does not have";
+    EXPECT_TRUE(se_model::engines[1].regs.empty()) << "a register was written at SE2's address on the T210";
+}
 }  // namespace
 
+#if SWITCH_BOARD_ICOSA
+TEST(TegraSEBringUp, TheT210BringsUpSe1AndNeverTouchesSe2)
+{
+    switch_ios::test::ExpectPassesInFreshProcess(bringUpOnTheT210);
+}
+#else
 TEST(TegraSEBringUp, AnEngineThatNeverEndsAnOperationIsOffAndBringUpFinishesWithoutIt)
 {
     switch_ios::test::ExpectPassesInFreshProcess(bringUpWithSe2LostOnItsSecondOperation);
 }
+#endif
 
 TEST(TegraSEBringUp, AStateLoadCheckOfAnEngineThatWentOffEndsAtOnce)
 {
