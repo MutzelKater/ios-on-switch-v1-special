@@ -25,6 +25,7 @@
 <details>
   <summary>Table of Contents</summary>
   <ol>
+    <li><a href="#switch-v1-port">Switch v1 port</a></li>
     <li><a href="#about-the-project">About the project</a></li>
     <li><a href="#getting-started">Getting started</a></li>
     <li><a href="#contributing">Contributing</a></li>
@@ -34,6 +35,23 @@
     <li><a href="#acknowledgments">Acknowledgments</a></li>
   </ol>
 </details>
+
+## Switch v1 port
+
+This fork also runs on the original Switch: HAC-001, unpatched, a T210 on the Icosa board. Build it with
+`--config=icosa`. [ERISTA.md](ERISTA.md) has the plan, the hardware and the steps that differ from the OLED's.
+
+<img src="assets/switch-v1.jpg" alt="A Switch v1 showing the iPadOS 17 Home Screen" width="480">
+
+First boot on 30 November 2026, iPadOS 17.7.11, with ERISTA.md's first-boot arguments:
+
+- Working: the Home Screen, touch, the power and volume buttons, brightness, charging and the battery level.
+- Off for now: the GPU, CPU and memory clock scaling (so it's slow, everything is drawn on the CPU), sleep, Wi-Fi,
+  Bluetooth, audio and video decode.
+
+The caution below is upstream's and still holds, apart from its first point about other models.
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ## About the project
 

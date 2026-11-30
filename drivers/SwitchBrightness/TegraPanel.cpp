@@ -38,7 +38,9 @@ extern "C" {
 #include "../ArmGIC/SwitchInterrupts.h"
 #include "SwitchBrightness.h"
 #include "TegraPanel.h"
+#include "TegraPanelPwm.h"
 #include "TegraPanelSteps.h"
+#include "../../kits/SwitchBoard/SwitchBoard.h"
 #include "../../kits/SwitchMMIO/SwitchMMIOKernel.h"
 #include "../../kits/SwitchMMIO/SwitchMMIOWords.h"
 
@@ -97,10 +99,13 @@ constexpr uint32_t kCommandsInVideo = 1u << 0, kOnLine4 = 4u << 1;  // DSI_CMD_P
 constexpr uint32_t kLineBufferErrors = 3u << 8;  // DSI_STATUS LB_OVERFLOW (8), LB_UNDERFLOW (9), L4T dsi_regs.h
 
 // MIPI DSI data types and DCS commands (hekate di.h, Linux include/video/mipi_display.h).
-constexpr uint32_t kShortWrite = 0x05, kShortWriteParam = 0x15, kLongWrite = 0x39;
+constexpr uint32_t kShortWrite = 0x05;
 constexpr uint32_t kEnterSleep = 0x10, kExitSleep = 0x11, kDisplayOff = 0x28, kDisplayOn = 0x29;
+#if !SWITCH_BOARD_ICOSA
+constexpr uint32_t kShortWriteParam = 0x15, kLongWrite = 0x39;
 constexpr uint32_t kSetBrightness = 0x51, kControlDisplay = 0x53;
 constexpr uint32_t kBrightnessControl = 1u << 5, kDimmingControl = 1u << 3;  // 0x28, as hekate and L4T send it
+#endif
 
 constexpr unsigned kFrameTimeoutUS = 50000;  // per frame end, and per step-4 callout: three frames at 60 Hz
 
@@ -292,6 +297,50 @@ int sendCommand(uint32_t command, const char *what, bool panicOnLoss = true)
     return sendPacket(&word, 1, what, panicOnLoss);
 }
 
+#if SWITCH_BOARD_ICOSA
+// The Switch v1's LCDs (hekate PANEL_AUO_A062TAN01, PANEL_INL_P062CCA_AZ1, PANEL_JDI_*) take no brightness command:
+// the level is the WLED driver's PWM duty (TegraPanelPwm.h), set at once, and DCS carries only display and sleep.
+// hekate gives their sleep-in 50 ms (_display_panel_and_hw_end); the OLED's dimming ramp has no counterpart.
+constexpr unsigned kDarkSettleMS = 0, kSleepInSettleMS = 50;
+volatile uint8_t *gPwm;
+
+// Under the lock. A dark panel keeps its backlight off, so the display has to be running, as for a DCS command; a
+// gated or reset PWM block would stall the bus.
+bool pwmRunning()
+{
+    using tegra_panel_pwm::kClockL;
+    if (!displayRunning())
+        return false;
+    if (!gPwm)
+        gPwm = switch_mmio_map(tegra_panel_pwm::kPwmPA, 0x1000);
+    return gPwm && (switch_mmio_read32(gCar, CLK_OUT_ENB_L) & kClockL) &&
+           !(switch_mmio_read32(gCar, RST_DEVICES_L) & kClockL);
+}
+
+int setLevel(unsigned level, bool = true)
+{
+    using namespace tegra_panel_pwm;
+    if (!pwmRunning())
+        return -1;
+    switch_mmio_write32(gPwm, kCsr0, csr(duty(level, TEGRA_PANEL_BRIGHTNESS_MAX)));
+    return 0;
+}
+
+int sendControl()
+{
+    return 0;
+}
+
+int bootLevel()
+{
+    if (!pwmRunning())
+        return -1;
+    return tegra_panel_pwm::level(switch_mmio_read32(gPwm, tegra_panel_pwm::kCsr0), TEGRA_PANEL_BRIGHTNESS_MAX);
+}
+#else
+constexpr unsigned kDarkSettleMS = 100;  // hekate _display_dsi_backlight_brightness: the panel's dimming ramp
+constexpr unsigned kSleepInSettleMS = 120;
+
 int sendCommand(uint32_t command, uint32_t parameter, const char *what)
 {
     const uint32_t word = (command | parameter << 8) << 8 | kShortWriteParam;
@@ -299,23 +348,15 @@ int sendCommand(uint32_t command, uint32_t parameter, const char *what)
 }
 
 // DCS long write: header (3 bytes: command + 2 parameter bytes), then the payload, big-endian level.
-int sendBrightness(unsigned level, bool panicOnLoss = true)
+int setLevel(unsigned level, bool panicOnLoss = true)
 {
     const uint32_t words[2] = {3u << 8 | kLongWrite, kSetBrightness | (level >> 8) << 8 | (level & 0xff) << 16};
     return sendPacket(words, 2, "brightness", panicOnLoss);
 }
 
-// Under the lock.
-int setBrightness(unsigned level)
+int sendControl()
 {
-    int result = 0;
-    if (!gControlSent) {
-        result = sendCommand(kControlDisplay, kBrightnessControl | kDimmingControl, "brightness control");
-        gControlSent = result == 0;
-    }
-    if (!result)
-        result = sendBrightness(level);
-    return result;
+    return sendCommand(kControlDisplay, kBrightnessControl | kDimmingControl, "brightness control");
 }
 
 int bootLevel()
@@ -326,6 +367,20 @@ int bootLevel()
     if (!duty || duty > 255)
         return -1;
     return static_cast<int>(duty * TEGRA_PANEL_BRIGHTNESS_MAX / 255);
+}
+#endif
+
+// Under the lock.
+int setBrightness(unsigned level)
+{
+    int result = 0;
+    if (!gControlSent) {
+        result = sendControl();
+        gControlSent = result == 0;
+    }
+    if (!result)
+        result = setLevel(level);
+    return result;
 }
 
 template <typename F> int locked(F body)
@@ -365,10 +420,11 @@ extern "C" int tegra_panel_power_off(void)
                 gHaveLevel = true;
             }
         }
-        int result = sendBrightness(0);
+        int result = setLevel(0);
         if (result)
             return result;
-        IOSleep(100);  // hekate _display_dsi_backlight_brightness: the panel's dimming ramp
+        if (kDarkSettleMS)
+            IOSleep(kDarkSettleMS);
         result = sendCommand(kDisplayOff, "display off");
         if (result)
             return result;
@@ -376,7 +432,7 @@ extern "C" int tegra_panel_power_off(void)
         result = sendCommand(kEnterSleep, "sleep in");
         if (result)
             return result;
-        IOSleep(120);
+        IOSleep(kSleepInSettleMS);
         gControlSent = false;  // sent again on wake, as L4T's init list does
         return 0;
     });
@@ -399,9 +455,10 @@ extern "C" int tegra_panel_shutdown_off(void)
         IOLog("TegraPanel: shutdown skipped panel off: command lock busy\n");
         return -1;
     }
-    int result = sendBrightness(0, false);
+    int result = setLevel(0, false);
     if (!result) {
-        IOSleep(100);
+        if (kDarkSettleMS)
+            IOSleep(kDarkSettleMS);
         result = sendCommand(kDisplayOff, "display off", false);
     }
     if (!result) {
@@ -409,7 +466,7 @@ extern "C" int tegra_panel_shutdown_off(void)
         result = sendCommand(kEnterSleep, "sleep in", false);
     }
     if (!result) {
-        IOSleep(120);
+        IOSleep(kSleepInSettleMS);
         gControlSent = false;
     }
     IOLockUnlock(lock);
@@ -426,7 +483,7 @@ extern "C" int tegra_panel_power_on(int level)
         if (result)
             return result;
         IOSleep(180);
-        result = sendCommand(kControlDisplay, kBrightnessControl | kDimmingControl, "brightness control");
+        result = sendControl();
         if (result)
             return result;
         gControlSent = true;
@@ -442,7 +499,7 @@ extern "C" int tegra_panel_power_on(int level)
         }
         if (target > TEGRA_PANEL_BRIGHTNESS_MAX)
             target = TEGRA_PANEL_BRIGHTNESS_MAX;
-        result = sendBrightness(target);
+        result = setLevel(target);
         if (result)
             return result;
         gLevel = target;

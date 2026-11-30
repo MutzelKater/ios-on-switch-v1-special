@@ -26,7 +26,7 @@ at a time, each behind its existing `switch-no-*` boot-arg until it is proven.
 | VDD_GPU | MAX77812 M1 | MAX77621 on I2C5 0x1c | `drivers/TegraGM20B/platform.c`, `gpu_power.c` |
 | CPU DVFS | B01 CVB tables, A01 only | T210 CVB tables (L4T `tegra210_cpu_cvb_tables`), lower ceiling | `drivers/TegraDFLL` |
 | GPU DVFS | B01 NA-PLL / voltage tables | T210 GPCPLL tables, 921 MHz ceiling | `drivers/TegraGM20B/gpu_clock.c` |
-| Panel | Samsung AMS699VC01, DCS brightness | JDI / InnoLux / AUO 6.2" LCD (several IDs), PWM1 backlight, LCD bias rails | `drivers/NativeMobileDisplay/TegraDisplayPower.*`, `drivers/SwitchBrightness` |
+| Panel | Samsung AMS699VC01, DCS brightness | JDI / InnoLux / AUO 6.2" LCD (several IDs), PWM0 backlight, LCD AVDD rails | `drivers/NativeMobileDisplay/TegraDisplayPower.*`, `drivers/SwitchBrightness` |
 | PCIe / USB pads | B01 UPHY, PLLE, prod values | T210 values (the PCIe code started from a verified Erista sequence) | `drivers/SwitchWLAN/TegraPCIe.cpp`, `drivers/SwitchUSB/Xusb*` |
 | Security engine | SE1 + SE2 | SE1 only | `drivers/TegraSE` |
 | Thermal limits, fan | B01 SOC_THERM, speedo | T210 limits, speedo and fuse layout | `drivers/SwitchPower/SwitchSocTherm*`, `SwitchThermal.cpp` |
@@ -46,7 +46,7 @@ phases 6–8 must cover.
 | SoC | T210 (Erista) A02, SKU 0x83, Icosa / Odin retail |
 | Speedo (CPU / GPU / SoC) | 2096 / 2093 / 1989; L4T: CPU speedo ID 3, CPU process 0, SoC process 1 |
 | DRAM | DRAM ID 0, Samsung K4F6E304HB-MGCH, 4 GiB LPDDR4; L4T caps EMC at 1600 MHz |
-| Panel | AUO A062TAN01, hekate `PANEL_AUO_A062TAN01` (0x0F30): PWM0 backlight, enable on GPIO PV0 |
+| Panel | AUO A062TAN01, hekate `PANEL_AUO_A062TAN01` (0x0F30): PWM0 on LCD_BL_PWM (PV0), WLED enable PV1, reset PV2, AVDD PI0/PI1 |
 | Touch | Nissha NFT-K12D, STM FTM4CD60D (chip id 0x3670, what SwitchTouch checks) |
 | Regulators | MAX77620 (I2C5 0x3c), MAX77621 for VDD_CPU and VDD_GPU |
 
@@ -72,10 +72,24 @@ First boot args, in `switchroot/ios/bootargs.txt`:
 U-Boot prints each refusal on screen. `WRONG_BOARD` means U-Boot's `${t210b01}`/`${sku}` aren't `0`/`0`
 (`tools/package/boot_script.py` `BOARDS`).
 
+Installing:
+
+```text
+bazel run //:image --config=icosa
+bazel run //:image_to_card --config=icosa -- diskN --yes
+```
+
+`//:image_to_card` copies what `//:image` left in `out/sd`, `install-ios.bin` included, so run `//:image` again after
+changing the installer. Hekate's partition manager writes a GPT, which the installer needs, only when the layout has
+an Android partition: an Android-only layout works, and iOS goes into its `userdata`. On an Icosa the installer ends
+in RCM, since a plain reboot of an unpatched console starts Horizon instead of hekate.
+
 ## Phases
 
-Done: 2, and the parts of 3 that don't need hardware (the boot gate, ADT identity, DTB selection, no BPMP EMC in the
-loader or SwitchPMIC, SE2 kept down). The OLED's boot script and ADT come out byte-identical. Untested on hardware.
+Done: 1 to 3, and the brightness of 4. On 30 November 2026 the test console booted iPadOS 17.7.11 to the Home Screen
+with the first-boot arguments. Touch, the power and volume buttons, the PWM0 brightness, charging and the battery level
+work. It is slow, as expected with the GPU off and the CPU and memory at hekate's clocks. The OLED's boot script and
+ADT come out byte-identical.
 
 1. **Build host.** A Mac with the pinned Xcode. Nothing below builds without it.
 2. **Board flag.** `//bazel:board`, `--config=icosa`, `SWITCH_BOARD_ICOSA` for drivers and the loader, and
@@ -86,9 +100,11 @@ loader or SwitchPMIC, SE2 kept down). The OLED's boot script and ADT come out by
    unreadable") until phase 6 reads the MAX77621. The DFLL and the fixed PLL ladder already
    refuse a non-B01 chip, so the CPU stays at hekate's clock. Boot with `-v switch-no-gpu switch-no-sleep switch-no-wlan
    switch-no-bt switch-no-audio switch-no-nvdec switch-no-dfll`. The goal is the Home Screen on hekate's scanout.
-4. **Panel and backlight.** Port hekate's LCD init/deinit (`bdk/display/di.c`, the non-AMS699VC01 branches) and the
-   PWM1 backlight. Tell the panels apart with the same `SECURE_SCRATCH113` panel ID. This unblocks shutdown's
-   "panel dark first" step, display power on lock and later SC7.
+4. **Panel and backlight.** Brightness is PWM0's duty (`drivers/SwitchBrightness/TegraPanelPwm.h`), which hekate
+   leaves clocked and muxed. Lock and shutdown send display off and sleep in over the same DCS engine, and wake sends
+   sleep out and display on; the panel keeps its registers in sleep mode. Still to do: the cold init/deinit for SC7
+   (`bdk/display/di.c`, the non-AMS699VC01 branches, picked by the `SECURE_SCRATCH113` panel ID), and
+   `backlight-calibration-parameters` for the LCD's luminance (`SwitchBacklightMath.h` assumes 400 nits).
 5. **USB, touch, buttons.** Use the T210 XUSB pad values. Charging comes before any long session.
 6. **CPU DVFS.** MAX77621 VDD_CPU driver, T210 CVB tables, DFLL tuning. This is the first phase that changes
    voltages: compare every table entry against L4T, cap the ceiling below stock at first, and watch temps.
