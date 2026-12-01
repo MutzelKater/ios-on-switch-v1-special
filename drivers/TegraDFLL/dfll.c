@@ -20,6 +20,7 @@
 #include <soc/tegra/tegra-dfll.h>
 #include "TegraDFLL.h"
 #include "../TegraI2C/TegraI2C.h"
+#include "../../kits/SwitchBoard/SwitchBoard.h"
 
 /* clk-dfll.c register offsets used for status (DFLL_CTRL, DFLL_FREQ_REQ, DFLL_MONITOR_*, DFLL_I2C_STS, LUT RAM) */
 #define DFLL_CTRL 0x00
@@ -33,15 +34,30 @@
 #define DFLL_I2C_STS 0x48
 #define DFLL_LUT 0x200
 #define DFLL_REF_RATE 51000000UL
-#define MAX77812_UV(code) (250000u + 5000u * (unsigned)(code))
+#if SWITCH_BOARD_ICOSA
+/* VDD_CPU's MAX77621 VOUT_DVS (platform.c): 606.25 mV + 6.25 mV per step in bits 6:0 */
+#define VDD_CPU_CODE(code) ((unsigned)(code) & 0x7fu)
+#define VDD_CPU_UV(code) (606250u + 6250u * VDD_CPU_CODE(code))
+#define VDD_CPU_PMIC "MAX77621"
+#define CHIP_NAME "T210"
+#define cpu_cvb_tables tegra210_cpu_cvb_tables
+#define CPU_CVB_TABLES 21 /* clk-tegra124-dfll-fcpu.c tegra210_cpu_cvb_tables; a wrong count reads past it */
+#else
+#define VDD_CPU_CODE(code) ((unsigned)(code))
+#define VDD_CPU_UV(code) (250000u + 5000u * (unsigned)(code))
+#define VDD_CPU_PMIC "MAX77812"
+#define CHIP_NAME "T210B01"
+#define cpu_cvb_tables tegra210b01_cpu_cvb_tables
+#define CPU_CVB_TABLES 4
+#endif
 
 /* clk-dfll.c (clk-dfll.h is not on this file's include path) */
 void tegra_dfll_resume(struct platform_device *pdev, bool on_dfll);
 
-/* clk-tegra124-dfll-fcpu.c: the T210B01 CPU CVB tables (global there, no header declares them) */
-extern struct cvb_table tegra210b01_cpu_cvb_tables[4];
+/* clk-tegra124-dfll-fcpu.c: the board's CPU CVB tables (global there, no header declares them) */
+extern struct cvb_table cpu_cvb_tables[CPU_CVB_TABLES];
 
-/* bounded waits (no interrupt to wait on): loop settle before the one check after enable; MAX77812 slew after a
+/* bounded waits (no interrupt to wait on): loop settle before the one check after enable; the PMIC slew after a
  * VDD_CPU write (<= 1275 mV at the DT's 5 mV/us = 255 us; SwitchThermal waits the same 1 ms) */
 #define ENABLE_SETTLE_MS 10
 #define VOUT_SLEW_MS 1
@@ -97,8 +113,8 @@ static const struct cvb_table *chosen_cvb(void)
 {
 	unsigned int i = 0;
 
-	for (i = 0; i < ARRAY_SIZE(tegra210b01_cpu_cvb_tables); i++) {
-		const struct cvb_table *t = &tegra210b01_cpu_cvb_tables[i];
+	for (i = 0; i < ARRAY_SIZE(cpu_cvb_tables); i++) {
+		const struct cvb_table *t = &cpu_cvb_tables[i];
 
 		if ((t->speedo_id == -1 || t->speedo_id == tegra_sku_info.cpu_speedo_id) &&
 		    (t->process_id == -1 || t->process_id == tegra_sku_info.cpu_process_id))
@@ -118,7 +134,7 @@ static int probe_locked(void)
 
 	if (!chosen_cvb()) {
 		return fail(st.prepare_why, sizeof(st.prepare_why), -ENODEV,
-			    "no T210B01 CVB row for CPU speedo id %d, process %d",
+			    "no " CHIP_NAME " CVB row for CPU speedo id %d, process %d",
 			    tegra_sku_info.cpu_speedo_id, tegra_sku_info.cpu_process_id);
 	}
 	pdev->dev.driver = &drv->driver;
@@ -199,7 +215,7 @@ static int to_pllx_locked(char *why, size_t len)
 		return fail(why, len, -EIO,
 			    "VDD_CPU not restored to %u mV (TegraI2C %d); the CPU stays on PLLP "
 			    "408 MHz",
-			    MAX77812_UV(st.kept_vout) / 1000, ret);
+			    VDD_CPU_UV(st.kept_vout) / 1000, ret);
 	}
 	msleep(VOUT_SLEW_MS);
 	if (!tdfll_platform_pllx_locked())
@@ -238,10 +254,11 @@ static int check_closed_loop(char *why, size_t len)
 		return fail(why, len, -EIO, "VDD_CPU unreadable after the switch (TegraI2C %d)",
 			    err);
 	}
-	if (vout != dfll_last_sent(before) && vout != dfll_last_sent(after)) {
+	if (VDD_CPU_CODE(vout) != VDD_CPU_CODE(dfll_last_sent(before)) &&
+	    VDD_CPU_CODE(vout) != VDD_CPU_CODE(dfll_last_sent(after))) {
 		return fail(why, len, -EIO,
-			    "MAX77812 holds %u mV but the DFLL last sent %u mV (DFLL_I2C_STS %#x)",
-			    MAX77812_UV(vout) / 1000, MAX77812_UV(dfll_last_sent(after)) / 1000,
+			    VDD_CPU_PMIC " holds %u mV but the DFLL last sent %u mV (DFLL_I2C_STS %#x)",
+			    VDD_CPU_UV(vout) / 1000, VDD_CPU_UV(dfll_last_sent(after)) / 1000,
 			    after);
 	}
 	return 0;
@@ -270,7 +287,7 @@ int tegra_dfll_cpu_enable(unsigned long rate_hz, char *why, size_t len)
 	if (!ret)
 		ret = tdfll_platform_i2c5_shareable(why, len);
 	if (!ret && tdfll_platform_vout_read(&st.kept_vout)) {
-		ret = fail(why, len, -EIO, "VDD_CPU (MAX77812 %#x) does not answer",
+		ret = fail(why, len, -EIO, "VDD_CPU (" VDD_CPU_PMIC " %#x) does not answer",
 			   tdfll_platform_pmic_address());
 	}
 	if (ret)
@@ -309,7 +326,7 @@ int tegra_dfll_cpu_enable(unsigned long rate_hz, char *why, size_t len)
 		goto out;
 	}
 	printk("CPU on the DFLL, closed loop at %lu kHz (from PLLX %lu kHz, VDD_CPU was %u mV)\n",
-	       rate_hz / 1000, now / 1000, MAX77812_UV(st.kept_vout) / 1000);
+	       rate_hz / 1000, now / 1000, VDD_CPU_UV(st.kept_vout) / 1000);
 out:
 	unlock();
 	return ret;
@@ -355,7 +372,7 @@ int tegra_dfll_cpu_disable_to_pllx(char *why, size_t len)
 		ret = to_pllx_locked(why, len);
 		if (!ret) {
 			printk("CPU back on PLLX, VDD_CPU %u mV\n",
-			       MAX77812_UV(st.kept_vout) / 1000);
+			       VDD_CPU_UV(st.kept_vout) / 1000);
 		}
 	}
 	unlock();
@@ -422,7 +439,7 @@ void tegra_dfll_cpu_status(unsigned long *target_hz, unsigned long *measured, un
 		*target_hz = clk_get_rate(st.dfll);
 		*measured = measured_hz();
 		*vdd_mv =
-			MAX77812_UV(dfll_last_sent(tdfll_platform_dfll_readl(DFLL_I2C_STS))) / 1000;
+			VDD_CPU_UV(dfll_last_sent(tdfll_platform_dfll_readl(DFLL_I2C_STS))) / 1000;
 	}
 	unlock();
 }
@@ -481,11 +498,11 @@ void tegra_dfll_cpu_describe(unsigned long rate_hz, char *buf, size_t len)
 		u32 sent = dfll_last_sent(tdfll_platform_dfll_readl(DFLL_I2C_STS));
 		u64 measured = measured_hz();
 		snprintf(buf + n, len - n,
-			 "; %s, target %lu MHz, measured %llu MHz, VDD_CPU sent %u mV (MAX77812 "
-			 "%#x)",
+			 "; %s, target %lu MHz, measured %llu MHz, VDD_CPU sent %u mV (" VDD_CPU_PMIC
+			 " %#x)",
 			 (ctrl & 3) == DFLL_CTRL_CLOSED_LOOP ? "closed loop" : "NOT closed loop",
 			 clk_get_rate(st.dfll) / 1000000, (unsigned long long)(measured / 1000000),
-			 MAX77812_UV(sent) / 1000, tdfll_platform_pmic_address());
+			 VDD_CPU_UV(sent) / 1000, tdfll_platform_pmic_address());
 		n = strlen(buf);
 	}
 	if (tdfll_poll_timeouts())

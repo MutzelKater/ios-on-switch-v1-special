@@ -73,6 +73,10 @@ enum {
 // PCV uses; also sys-clk's "1785 -> max clock, boost mode"). CTCaer's L4T tables go on to 2397 MHz (overclocks,
 // clk-tegra124-dfll-fcpu.c tegra210b01_cpu_max_freq_table "Overclocked from ..."), with max_millivolts raised to
 // 1235 mV for them; enable and set_rate refuse anything above this instead (-EINVAL).
+// On the Switch v1 (T210, CPU speedo ID 3, L4T's CPU_CVB_TABLE_ODN, 825..1257 mV) 1785 MHz is 1225 mV; 1224 MHz held
+// there first at 931 mV against the table's 1051 mV (landed 1198 MHz, 30 Nov 2026; ERISTA.md, phase 6). The indices
+// below select T210 voltages there: the floor is 950 mV below 15 C, the caps 1170 mV from 66 C and 1132 mV from 86 C
+// (tegra210_thermal_*_table, dt-bindings/thermal/tegra210-dfll-trips.h).
 #define TEGRA_DFLL_CPU_MAX_HZ 1785000000UL
 
 // Reads the fuses (CPU speedo/process, L4T speedo-tegra210.c), builds the CVB OPP table and the DFLL LUT, finds

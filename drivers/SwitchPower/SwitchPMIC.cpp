@@ -79,6 +79,7 @@
 #include "../TegraBPMP/TegraBPMP.h"
 #include "../TegraI2C/TegraI2C.h"
 #include "SwitchClocks.h"
+#include "SwitchMax77621.h"
 #include "SwitchEMC.h"
 #include "SwitchEMCGovernor.h"
 #include "SwitchMAX77620.h"
@@ -759,10 +760,22 @@ void reportClocks(const char *when)
     char cpuRate[16];
     char pllRate[16];
     char emcRate[16];
-    char rail[48];
+    char rail[256];
     formatMHz(cpuRate, sizeof(cpuRate), cpu.kHz);
     formatMHz(pllRate, sizeof(pllRate), pllKHz(cpu.pllx, refKHz(car), 8, false));
     formatMHz(emcRate, sizeof(emcRate), emc.kHz);
+#if SWITCH_BOARD_ICOSA
+    char cpuRail[124];
+    char gpuRail[124];
+    if (tegra_i2c_init(switch_max77621::kBus) == 0) {
+        switch_max77621::describe(tegra_i2c_read, cpuRail, sizeof(cpuRail), "VDD_CPU", switch_max77621::kCpuAddress);
+        switch_max77621::describe(tegra_i2c_read, gpuRail, sizeof(gpuRail), "VDD_GPU", switch_max77621::kGpuAddress);
+    } else {
+        snprintf(cpuRail, sizeof(cpuRail), "VDD_CPU unreadable (I2C5 not up)");
+        gpuRail[0] = 0;
+    }
+    snprintf(rail, sizeof(rail), "%s; %s", cpuRail, gpuRail);
+#else
     uint8_t address = 0;
     uint8_t vout = 0;
     const int err = readCpuRail(&address, &vout);
@@ -771,6 +784,7 @@ void reportClocks(const char *when)
     } else {
         snprintf(rail, sizeof(rail), "VDD_CPU %u mV (MAX77812 0x%02x)", voutMilliVolts(vout), address);
     }
+#endif
     IOLog("SwitchClocks %s: CPU %s from %s (CCLK %#x; PLLX %s = %u.%u x %u / %u / %u), %s; EMC %s from %s"
           " (CLK_SOURCE_EMC %#x)\n",
           when, cpuRate, cpuSourceName(cpu.source), cpu.policy, pllRate, refKHz(car) / 1000, refKHz(car) % 1000 / 100,

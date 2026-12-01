@@ -106,8 +106,14 @@ ADT come out byte-identical.
    (`bdk/display/di.c`, the non-AMS699VC01 branches, picked by the `SECURE_SCRATCH113` panel ID), and
    `backlight-calibration-parameters` for the LCD's luminance (`SwitchBacklightMath.h` assumes 400 nits).
 5. **USB, touch, buttons.** Use the T210 XUSB pad values. Charging comes before any long session.
-6. **CPU DVFS.** MAX77621 VDD_CPU driver, T210 CVB tables, DFLL tuning. This is the first phase that changes
-   voltages: compare every table entry against L4T, cap the ceiling below stock at first, and watch temps.
+6. **CPU DVFS.** On the DFLL, as L4T runs the T210: its `CPU_CVB_TABLE_ODN` rows (speedo ID 3, 825..1257 mV) over
+   VDD_CPU's MAX77621 at 0x1B, which the DFLL writes through VOUT_DVS (0x01; the enable bit is VOUT's and never
+   written). The DFLL node and regulator are `icosa-sku0.dtb`'s (`//drivers/TegraDFLL/test:icosa_dt_test`), the
+   thermal floor and caps L4T's T210 ones (950 mV below 15 C, 1170 mV from 66 C, 1132 mV from 86 C). SwitchThermal
+   checks the rail first (output on, CONTROL1 0xb0, a code inside the ODN range) and has no PLL ladder on the T210:
+   `switch-no-dfll` keeps the CPU at hekate's clock. 1224 MHz held on the test console (landed 1198 MHz at 931 mV,
+   SoC 21 C, 9 minutes); the cap is now 1785 MHz (1225 mV in the table), Horizon's boost clock, the same
+   `TEGRA_DFLL_CPU_MAX_HZ` as the OLED's.
 7. **DRAM 1600 MHz.** A CPU-side T210 EMC clock change using hekate's trained table (Minerva's `minerva_change_freq`
    path, or L4T's `tegra210-emc`). The VDD_CORE gate stays.
 8. **GPU.** MAX77621 VDD_GPU, T210 GPCPLL/voltage tables, then drop `switch-no-gpu`.

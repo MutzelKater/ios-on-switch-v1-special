@@ -9,6 +9,7 @@
 #include "bootfiles.h"
 #include "card.h"
 #include "catalog.h"
+#include "hekate.h"
 #include "images.h"
 #include "manifest.h"
 #include "source.h"
@@ -459,11 +460,13 @@ void ipl_main(void)
     bpmp_clk_rate_set(hw_get_chip_id() == GP_HIDREV_MAJOR_T210B01 ? BPMP_CLK_DEFAULT_BOOST : BPMP_CLK_LOWER_BOOST);
     run();
     line_y += 40;
-    say(UI_WHITE, "Press POWER to restart.");
+    say(UI_WHITE, "Press POWER to return to hekate.");
     while (!(press() & BTN_POWER)) {
     }
+    hekate_return();
     sd_end();
-    // An unpatched T210 reaches hekate only through RCM; a plain reboot would start Horizon.
+    // No hekate on the card to start: an unpatched T210 reaches it again only through RCM, where a plain reboot would
+    // start Horizon.
     power_set_state(hw_get_chip_id() == GP_HIDREV_MAJOR_T210B01 ? REBOOT_BYPASS_FUSES : REBOOT_RCM);
     while (1) {
         bpmp_halt();
