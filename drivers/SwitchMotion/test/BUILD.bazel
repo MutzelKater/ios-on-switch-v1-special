@@ -47,6 +47,7 @@ host_library(
         "//drivers/SwitchTouch:SwitchHID.h",
         "//drivers/TegraGPIO:TegraGPIO.h",
         "//drivers/TegraSPI:TegraSPI.h",
+        "//diagnostics/switch:SwitchPowerTrail.h",
     ],
 )
 

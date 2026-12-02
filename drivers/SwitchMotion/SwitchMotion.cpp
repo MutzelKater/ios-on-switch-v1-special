@@ -83,6 +83,7 @@
 #include "../ArmGIC/SwitchInterrupts.h"
 #include "../TegraGPIO/TegraGPIO.h"
 #include "../TegraSPI/TegraSPI.h"
+#include "../../diagnostics/switch/SwitchPowerTrail.h"
 #include "SwitchMotion.h"
 #include "SwitchMotionFusion.h"
 #if SWITCH_STATS_IO
@@ -179,8 +180,17 @@ struct FamilyInfo {
     uint32_t accelSettleMS, gyroSettleMS;
 };
 
+// The Switch v1 (Icosa) carries an ST part, and with the DT's ST matrix its portrait orientations came out upside down
+// while landscape was right (1 December 2026): console X has the wrong sign. Flipping X alone would make the matrix a
+// reflection, so Z flips with it, which gives the ICM parts' confirmed matrix (X = -y, Y = +x, Z = +z): the same
+// mounting. switchroot's tegra210-nx-sensor.dtsi gives every board the same ST matrix; it is kept for the OLED's ST
+// parts, which this project has not run.
 const FamilyInfo kST = {
+#if SWITCH_BOARD_ICOSA
+    {{1, -1}, {0, +1}, {2, +1}},
+#else
     {{1, +1}, {0, +1}, {2, -1}},
+#endif
     {{12500, 0x1, 0}, {26000, 0x2, 0}, {52000, 0x3, 0}, {104000, 0x4, 0}, {208000, 0x5, 0}},
     244,
     1,
@@ -1592,11 +1602,25 @@ void SwitchMotion::free()
 
 // System sleep (SwitchMotion.h): the part off, no interrupt and no watchdog, then the SPI clock off. The clients'
 // intervals are kept, so resume converts again exactly as before.
+// Switch v1 (sleep is off there, so only Shut Down comes here): durable marks inside this step, which a v1 shutdown
+// stopped in (mark 0x76, 1 December 2026). SWITCH_MARK_HALT_STEP + 13 once this work loop runs the action (else the
+// loop never gave its gate), + 14 before SPI4 is suspended (else the action itself hung).
+#if SWITCH_BOARD_ICOSA
+#define MOTION_HALT_MARK(n)                                   \
+    do {                                                      \
+        switch_power_trail_mark(SWITCH_MARK_HALT_STEP + (n)); \
+        switch_power_trail_mark_flush();                      \
+    } while (0)
+#else
+#define MOTION_HALT_MARK(n) ((void)0)
+#endif
+
 void SwitchMotion::suspend()
 {
     loop->runAction(
         [](OSObject *owner, void *, void *, void *, void *) -> IOReturn {
             auto *self = static_cast<SwitchMotion *>(owner);
+            MOTION_HALT_MARK(13);
             if (self->suspended)
                 return kIOReturnSuccess;
             self->stepDownTimer->cancelTimeout();
@@ -1612,6 +1636,7 @@ void SwitchMotion::suspend()
             return kIOReturnSuccess;
         },
         this);
+    MOTION_HALT_MARK(14);
     tegra_spi_suspend(kBus);
 }
 

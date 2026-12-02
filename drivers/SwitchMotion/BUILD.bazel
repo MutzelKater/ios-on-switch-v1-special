@@ -34,6 +34,7 @@ kernel_driver(
     # SwitchHID.h's report lengths are the IPSW kind's.
     copts = IPSW_KIND_FLAGS,
     hdr_deps = [
+        "diagnostics/switch",
         "drivers/ArmGIC",
         "drivers/NativeMobileDisplay",
         "drivers/SwitchTouch",

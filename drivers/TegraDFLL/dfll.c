@@ -20,6 +20,7 @@
 #include <soc/tegra/tegra-dfll.h>
 #include "TegraDFLL.h"
 #include "../TegraI2C/TegraI2C.h"
+#include "../../diagnostics/switch/SwitchPowerTrail.h"
 #include "../../kits/SwitchBoard/SwitchBoard.h"
 
 /* clk-dfll.c register offsets used for status (DFLL_CTRL, DFLL_FREQ_REQ, DFLL_MONITOR_*, DFLL_I2C_STS, LUT RAM) */
@@ -198,11 +199,25 @@ int tegra_dfll_cpu_prepare(char *why, size_t len)
 	return ret;
 }
 
+/* The Switch v1: a durable mark per step of leaving the DFLL (SWITCH_MARK_DFLL_EXIT + n), in the RTC before the step:
+ * after a failed closed loop that fallback has frozen boots (1 December 2026), and the next boot's power.log names
+ * the step. */
+static void exit_step(unsigned n)
+{
+#if SWITCH_BOARD_ICOSA
+	switch_power_trail_mark(SWITCH_MARK_DFLL_EXIT + n);
+	switch_power_trail_mark_flush();
+#else
+	(void)n;
+#endif
+}
+
 /* tegra124_cpu_switch_to_pllx, with regulator_sync_voltage = the VDD_CPU code found at enable */
 static int to_pllx_locked(char *why, size_t len)
 {
 	int ret = 0;
 
+	exit_step(0);
 	/* PRE_PARENT_CHANGE unlocks the DFLL (open loop), the mux moves to PLLP, the DFLL is unprepared (disabled) */
 	ret = clk_set_parent(st.cclk_g, st.pllp);
 	if (ret) {
@@ -210,6 +225,7 @@ static int to_pllx_locked(char *why, size_t len)
 			    "cannot move the CPU off the DFLL (%d); it stays on the DFLL", ret);
 	}
 	st.enabled = false;
+	exit_step(1);
 	ret = tdfll_platform_vout_write(st.kept_vout);
 	if (ret) {
 		return fail(why, len, -EIO,
@@ -218,6 +234,7 @@ static int to_pllx_locked(char *why, size_t len)
 			    VDD_CPU_UV(st.kept_vout) / 1000, ret);
 	}
 	msleep(VOUT_SLEW_MS);
+	exit_step(2);
 	if (!tdfll_platform_pllx_locked())
 		return fail(why, len, -EIO, "PLLX is not locked; the CPU stays on PLLP 408 MHz");
 	ret = clk_set_parent(st.cclk_g, st.pllx);
@@ -321,8 +338,13 @@ int tegra_dfll_cpu_enable(unsigned long rate_hz, char *why, size_t len)
 		ret = check_closed_loop(why, len);
 	}
 	if (ret) {
+		/* The reason first: the fallback below talks to the PMIC and the clock tree, and if it stops, this line is
+		 * all that is left. */
+		printk("CPU DFLL enable failed (%d): %s; returning to PLLX\n", ret, why && len ? why : "no reason given");
 		if (to_pllx_locked(undo, sizeof(undo)))
 			printk("could not return to PLLX: %s\n", undo);
+		else
+			exit_step(3);
 		goto out;
 	}
 	printk("CPU on the DFLL, closed loop at %lu kHz (from PLLX %lu kHz, VDD_CPU was %u mV)\n",

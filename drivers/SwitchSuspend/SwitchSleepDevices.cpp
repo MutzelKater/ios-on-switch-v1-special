@@ -177,28 +177,51 @@ extern "C" void switch_shutdown_paging_off(void)
     switch_power_journal_shutdown();
 }
 
+namespace {
+// A durable mark before each shutdown step (SWITCH_MARK_HALT_STEP + n), in the RTC before the step runs: a shutdown
+// that hangs here and ends with POWER held names its step in the next boot's power.log ("last boot's durable mark").
+void haltStep(unsigned n)
+{
+    switch_power_trail_mark(SWITCH_MARK_HALT_STEP + n);
+    switch_power_trail_mark_flush();
+}
+}  // namespace
+
 extern "C" bool switch_shutdown_devices(bool restart)
 {
     (void)restart;
     if (__atomic_exchange_n(&gShutdownDevicesDone, true, __ATOMIC_ACQ_REL))
         return __atomic_load_n(&gShutdownPanelDark, __ATOMIC_ACQUIRE);
     switch_idle_set_c7_paused(true);
+    haltStep(0);
     switch_shutdown_paging_off();
+    haltStep(1);
     switch_displayport_shutdown();
+    haltStep(2);
     switch_als_suspend();
+    haltStep(3);
     const bool alreadyDark = switch_backlight_shutdown();
     bool dark = alreadyDark;
+    haltStep(4);
     if (!alreadyDark) {
         dark = tegra_panel_shutdown_off() == 0;
         (void)native_legacy_display_set_scanout(false);
     }
     __atomic_store_n(&gShutdownPanelDark, dark, __ATOMIC_RELEASE);
+    haltStep(5);
     switch_touch_suspend();
+    haltStep(6);
     switch_motion_suspend();
+    haltStep(7);
     switch_joycon_shutdown();
+    haltStep(8);
     switch_usb_shutdown();
+    haltStep(9);
     tegra_nvdec_suspend();
+    haltStep(10);
     switch_thermal_shutdown();
+    haltStep(11);
     switch_block_shutdown();
+    haltStep(12);
     return dark;
 }
