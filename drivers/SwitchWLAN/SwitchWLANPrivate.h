@@ -170,6 +170,7 @@ private:
         kPhaseLinkDlUp,
         kPhaseLinkDlActive,
         kPhaseLinkRetryRst,
+        kPhaseLinkSettle,
     };
 
     Mmio car_, pmc_, gpio_, pinmux_, padctl_, pcie_, cs_, mselect_;

@@ -9,9 +9,24 @@
 #include "../ArmGIC/SwitchInterrupts.h"
 #include "../SwitchSuspend/SwitchWake.h"
 #include "SwitchWLANNet.h"
+#include "../../diagnostics/switch/SwitchPowerTrail.h"
 #include "firmware/a3/wire.h"
 
 using namespace swlan::core;
+
+namespace {
+// The v1's Wi-Fi bring-up after enumerate, as durable marks SWITCH_MARK_PCIE_ENUM + n, n 4 to 7 (0x18 to 0x1b; TegraPCIe
+// uses 0 to 3). Debug kernels only, as every mark.
+inline void wlanMark(unsigned n)
+{
+#if SWITCH_BOARD_ICOSA
+    switch_power_trail_mark(SWITCH_MARK_PCIE_ENUM + n);
+    switch_power_trail_mark_flush();
+#else
+    (void)n;
+#endif
+}
+}  // namespace
 
 OSDefineMetaClassAndStructors(SwitchWLAN, IOService);
 
@@ -762,12 +777,14 @@ void SwitchWLAN::bootFail(const char *stage)
     if (!bootIsRecovery_) {
         bootPhase_ = BootPhase::kIdle;
         IOLog("SwitchWLAN: stopped at %s: %s\n", stage, why_);
+        switch_power_journal("SwitchWLAN: stopped at %s: %s", stage, why_);  // power.log: the kernel log rarely lands
         return;
     }
     disableMsi();
     if (bootAfterSleep_)
         sleptRecover_ = true;
     IOLog("SwitchWLAN: recovery failed (%s): %s; next try in %u s\n", stage, why_, retryBackoffMs_ / 1000);
+    switch_power_journal("SwitchWLAN: recovery failed (%s): %s", stage, why_);
     bootPhase_ = BootPhase::kRecoverWait;
     stepTimer_->setTimeoutMS(retryBackoffMs_);
     retryBackoffMs_ = retryBackoffMs_ * 2 > kRetryMaxMs ? kRetryMaxMs : retryBackoffMs_ * 2;
@@ -799,6 +816,9 @@ void SwitchWLAN::stepBoot()
         if (!bootIsRecovery_) {
             IOLog("SwitchWLAN: PCIe link up on port 1 (Gen%u x%u): %04x:%04x, BAR0 %#x BAR2 %#x\n", bootEp_.linkSpeed,
                   bootEp_.linkWidth, bootEp_.vendor, bootEp_.device, bootEp_.bar0, bootEp_.bar2);
+            switch_power_journal("SwitchWLAN: PCIe link up (Gen%u x%u): %04x:%04x, BAR0 %#x BAR2 %#x",
+                                 bootEp_.linkSpeed, bootEp_.linkWidth, bootEp_.vendor, bootEp_.device, bootEp_.bar0,
+                                 bootEp_.bar2);
             if (bootEp_.vendor != 0x14E4 || bootEp_.device != 0x43EC) {
                 snprintf(why_, sizeof(why_), "endpoint %04x:%04x is not the BCM4356 (14e4:43ec)", bootEp_.vendor,
                          bootEp_.device);
@@ -811,6 +831,7 @@ void SwitchWLAN::stepBoot()
             bootFail("PCIe");
             return;
         }
+        wlanMark(4);  // the chip's backplane through BAR0 next
         if (!chip_.attach(&pcie_, ep_.bar0, ep_.bar2, why_, sizeof(why_))) {
             bootFail("chip");
             return;
@@ -822,6 +843,7 @@ void SwitchWLAN::stepBoot()
             return;
         }
         bootPhase_ = BootPhase::kChipBoot;
+        wlanMark(5);  // firmware download next
         const auto bs = chip_.startBoot(switch_wlan_fw_image, switch_wlan_fw_image_size, nvramBuf_, nvramLen_, why_,
                                         sizeof(why_), waitMs);
         if (bs == swlan::StepStatus::kWaitMs) {
@@ -852,6 +874,7 @@ void SwitchWLAN::stepBoot()
 
 void SwitchWLAN::bootAttachRingsAndMsi()
 {
+    wlanMark(6);  // firmware up: rings and MSI next
     mb_.setRxLoanHandler(&SwitchWLAN::onFrameLoan);
     if (!mb_.attach(&chip_, &SwitchWLAN::onEvent, &SwitchWLAN::onFrame, this, why_, sizeof(why_))) {
         bootFail("rings");
@@ -1029,6 +1052,7 @@ void SwitchWLAN::startRadioInit()
 
 void SwitchWLAN::finishBootSuccess()
 {
+    wlanMark(7);  // booted
     bootPhase_ = BootPhase::kIdle;
     retryBackoffMs_ = kRetryFirstMs;
     status_.state = powerOn_ ? SWLAN_STA_IDLE : SWLAN_STA_OFF;
@@ -1040,6 +1064,7 @@ void SwitchWLAN::finishBootSuccess()
     if (!bootIsRecovery_) {
         IOLog("SwitchWLAN: BCM%x rev %u, %u cores, RAM %u KiB at %#x\n", chip_.id(), chip_.rev(), chip_.coreCount(),
               chip_.ramSize() / 1024, chip_.ramBase());
+        switch_power_journal("SwitchWLAN: BCM%x rev %u up, en0 next", chip_.id(), chip_.rev());
         bootReadyOnce_ = true;
         if (!netStarted_) {
             switch_wlan_net_start(this, loop_, permMac_);

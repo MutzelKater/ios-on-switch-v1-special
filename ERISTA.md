@@ -86,10 +86,12 @@ in RCM, since a plain reboot of an unpatched console starts Horizon instead of h
 
 ## Phases
 
-Done: 1 to 3, and the brightness of 4. On 30 November 2026 the test console booted iPadOS 17.7.11 to the Home Screen
-with the first-boot arguments. Touch, the power and volume buttons, the PWM0 brightness, charging and the battery level
-work. It is slow, as expected with the GPU off and the CPU and memory at hekate's clocks. The OLED's boot script and
-ADT come out byte-identical.
+Done: 1 to 3, the brightness of 4, 6, 8 and most of 9. On 30 November 2026 the test console booted iPadOS 17.7.11 to the
+Home Screen with the first-boot arguments; by 2 December the GPU (614.4 MHz), the CPU on the DFLL (1785 MHz), audio,
+Bluetooth, Wi-Fi, rotation and USB to a Mac work, booted with `-v switch-no-sleep switch-no-nvdec`. Open: the memory
+clock (7), sleep (10), Shut Down, which hangs at the end, an occasional freeze of the DFLL's closed loop (then
+`switch-no-dfll`), USB host mode, NVDEC, and a speaker EQ for the v1. The OLED's boot script and ADT come out
+byte-identical.
 
 1. **Build host.** A Mac with the pinned Xcode. Nothing below builds without it.
 2. **Board flag.** `//bazel:board`, `--config=icosa`, `SWITCH_BOARD_ICOSA` for drivers and the loader, and
@@ -114,10 +116,32 @@ ADT come out byte-identical.
    `switch-no-dfll` keeps the CPU at hekate's clock. 1224 MHz held on the test console (landed 1198 MHz at 931 mV,
    SoC 21 C, 9 minutes); the cap is now 1785 MHz (1225 mV in the table), Horizon's boost clock, the same
    `TEGRA_DFLL_CPU_MAX_HZ` as the OLED's.
-7. **DRAM 1600 MHz.** A CPU-side T210 EMC clock change using hekate's trained table (Minerva's `minerva_change_freq`
-   path, or L4T's `tegra210-emc`). The VDD_CORE gate stays.
-8. **GPU.** MAX77621 VDD_GPU, T210 GPCPLL/voltage tables, then drop `switch-no-gpu`.
-9. **Wi-Fi, Bluetooth, audio, video engines.** T210 PCIe pad values, then the rest.
+7. **DRAM 1600 MHz.** hekate's L4T launch (`minerva_prep_boot_l4t`) trains every rate it keeps (204, 408, 800 MHz,
+   1333 MHz up), leaves the EMC at 800 MHz and copies the trained table to 0xFFE80000 (`MTCTABLE_BASE`, kept from XNU
+   by the loader). `drivers/TegraMinerva` runs hekate's own Minerva cell (`hekate/`, vendored from 8e1392d, its
+   register bases mapped) on the CPU: boot-arg `switch-emc-khz=1600000` makes SwitchEMC's fixed-rate setup switch to
+   that row first (refused unless the row is trained and VDD_CORE, hekate's 1125 mV, meets its `min_volt`), then run
+   the cell's periodic training every 100 ms and its over-temperature refresh every second, as hekate's GUI does.
+   Every cell entry runs with interrupts masked (erratum 832075: the cell's register loads are plain). Opt-in until it
+   has held on hardware. `//drivers/TegraMinerva/test:tegra_minerva_table_test`.
+8. **GPU.** VDD_GPU is the MAX77621 at 0x1C (`drivers/TegraGM20B/rail_icosa.c`): MAX77620 GPIO6 high (its enable pin,
+   as L4T's probe leaves it), hekate's HOS CONTROL1/2, voltage through VOUT_DVS, on and off with VOUT bit 7. L4T's
+   `NA_FREQ_CVB_TABLE` row for speedo ID 3 (810..1150 mV, 921.6 MHz top; `icosa_gpu_table_test`), the GPU speedo
+   converted as L4T does on a T210. First runs cap VDD_GPU at 968.75 mV, where the table rates 768 MHz at GPU speedo 2093; the B1 runs the fixed
+   PLL (the NAPLL is C1-only), 20% below that in frequency (`tgm_fixed_select_rate_khz`): 614.4 MHz. The first hardware
+   runs (1 December 2026) stayed at 76.8 MHz: the OLED's picker took the 20% on the voltage, which no T210 row fits.
+   At 76.8 MHz HW Test's heavy GPU tests ran into context-switch timeouts, and the recovery left a present waiting
+   on a killed channel: three SwitchDisplay "not completed in 10000 ms" panics. Then drop `switch-no-gpu`.
+9. **Wi-Fi, Bluetooth, audio, video engines.** Bluetooth needed nothing. Audio: PLLA_MISC0 takes the T210 default
+   (0x12000020), not the B01's lock-enable value. Rotation: the v1's motion sensor is ST's LSM6DS3H, whose mount
+   matrix is X = -y, Y = +x. Wi-Fi (`drivers/SwitchWLAN/TegraPCIe.cpp`, BCM4356 on port 1, lane pcie-0): the
+   T210's UPHY PLL calibration and DCO controls and root port tuning (ECTL, clamp threshold, PCA, ERPT) are nxk's; the
+   rest was matched against switchroot Ubuntu's registers read on the test console with Wi-Fi up (2 December):
+   MSELECT bit 24 off and 28 on, `AFI_PEX_CTRL` CLKREQ_EN off (0x19), the CLKREQ pad a tristated input, PH0 ("Wi-Fi
+   RF Disable") driven low, port 0 given its clock and PERST# pulse and then disabled before enumeration, PCIEXCLK
+   held while the AFI is programmed, and L4T's full root port setup, completion timeout included. Without MSELECT
+   and CLKREQ_EN as Linux has them, the first configuration read of the endpoint never completed. The PCIe bring-up
+   also calibrates the UPHY PLL that USB's SuperSpeed lane runs on. NVDEC is untested (`switch-no-nvdec`).
 10. **Sleep (SC7).** Last, because it depends on the panel cold init and T210 warmboot.
 
 ## Risk

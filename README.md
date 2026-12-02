@@ -59,17 +59,21 @@ the clock tables or the screen, so the v1 build is picked at build time with `--
 
 It boots to the Home Screen. The first boot was on 30 November 2026, iPadOS 17.7.11.
 
-| Works | Off for now |
+| Works | Not yet |
 |---|---|
-| Home Screen and apps | GPU: everything is drawn on the CPU, so it's slow |
-| Touch | CPU and memory clock scaling (stays at hekate's clocks) |
-| Power and volume buttons | Sleep |
-| Brightness | Wi-Fi and Bluetooth |
-| Charging and battery level | Audio |
-| | Video decode |
+| Home Screen and apps | Sleep |
+| Touch, power and volume buttons | Memory clock: stays at hekate's 800 MHz (1600 MHz is in progress) |
+| Brightness | Shut Down hangs on a black screen: hold POWER |
+| Charging and battery level | USB devices plugged into the Switch (drives, keyboards): untested |
+| GPU (Metal), at 614.4 MHz | Video decode: untested |
+| CPU up to 1785 MHz | |
+| Wi-Fi and Bluetooth | |
+| Audio (the speaker sounds treble-heavy) | |
+| Rotation | |
+| USB to a Mac | |
 
-What's off is held off by boot arguments until its phase in [ERISTA.md](ERISTA.md) is done. CPU clocks come next,
-then memory, then the GPU.
+The CPU boost sometimes freezes a boot. If it does, add `switch-no-dfll` to the boot arguments to stay at hekate's
+CPU clock. [ERISTA.md](ERISTA.md) has the details of each part.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -90,7 +94,7 @@ Toolchain (`xcodebuild -downloadComponent MetalToolchain`) and [Bazelisk](https:
 3. Create `switchroot/ios/bootargs.txt` on the card's FAT partition with the first-boot arguments:
 
    ```text
-   -v switch-no-gpu switch-no-sleep switch-no-wlan switch-no-bt switch-no-audio switch-no-nvdec switch-no-dfll
+   -v switch-no-sleep switch-no-nvdec
    ```
 
 4. In hekate, run `install-ios.bin` from Payloads, pick the image and the `userdata` partition, and press VOL+. It ends
