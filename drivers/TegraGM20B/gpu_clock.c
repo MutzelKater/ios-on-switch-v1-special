@@ -115,9 +115,16 @@ int tgm_clk_raise(char *line, unsigned int len)
 	tgm_napll.active = 0;
 	na_khz = tgm_napll_select_rate_khz(GPU_NAPLL_TARGET_KHZ, ceil_uv, 0, tegra_gm20b_dvfs_khz,
 					   tegra_gm20b_dvfs_na_uv, speedo, &na_best);
+#if SWITCH_BOARD_ICOSA
+	/* T210 NA voltages sit near the ceiling: the fixed PLL's margin is taken on the frequency, not the voltage */
+	fixed_khz = tgm_fixed_select_rate_khz(GPU_FIXED_TARGET_KHZ, ceil_uv, FIXED_PLL_MARGIN_PCT,
+					      tegra_gm20b_dvfs_khz, tegra_gm20b_dvfs_na_uv, speedo,
+					      &fixed_best);
+#else
 	fixed_khz = tgm_napll_select_rate_khz(GPU_FIXED_TARGET_KHZ, ceil_uv, FIXED_PLL_MARGIN_PCT,
 					      tegra_gm20b_dvfs_khz, tegra_gm20b_dvfs_na_uv, speedo,
 					      &fixed_best);
+#endif
 	/* platform.c carries T210B01 16nm CVB and 800 mV ceiling; gate NAPLL to C1 until B1 has its own. */
 	try_napll = chipset == TGM_CHIPSET_GM20B_C1 && na_khz > (u32)BOOT_KHZ &&
 		    tgm_napll_params_for_chipset(chipset, &params) == 0;
