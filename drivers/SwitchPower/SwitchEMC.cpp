@@ -11,14 +11,18 @@
 // the BPMP has restored the rate (ACTMON lost its state with the SoC).
 #include <IOKit/IOInterruptEventSource.h>
 #include <IOKit/IOLib.h>
+#include <IOKit/IOTimerEventSource.h>
 #include <IOKit/IOWorkLoop.h>
 #include <kern/clock.h>
 #include <kern/cpu_number.h>
 #include <machine/machine_routines.h>
 #include <os/log.h>
+#include <pexpert/pexpert.h>
 #include "../ArmGIC/SwitchInterrupts.h"
 #include "../TegraBPMP/TegraBPMP.h"
 #include "../TegraI2C/TegraI2C.h"
+#include "../TegraMinerva/TegraMinerva.h"
+#include "../SwitchSuspend/SwitchWake.h"
 #include "../../kits/SwitchCAR/SwitchCAR.h"
 #include "../../kits/SwitchIdle/switch_idle.h"
 #include "../../kits/SwitchMMIO/SwitchMMIOKernel.h"
@@ -163,6 +167,14 @@ class SwitchEMC : public OSObject {
             memorySignal->interruptOccurred(nullptr, nullptr, 0);
     }
 
+#if SWITCH_BOARD_ICOSA
+    static constexpr uint32_t kMinervaTrainMS = 100;            // hekate mtc.h EMC_PERIODIC_TRAIN_MS
+    static constexpr unsigned kMinervaTrainFromKhz = 1065600;  // hekate minerva_periodic_training: FREQ_1066 and up
+    IOTimerEventSource *minervaTimer = nullptr;
+    unsigned raiseIcosaEmc(unsigned now);
+    void startMinervaTraining();
+    static void minervaFired(OSObject *owner, IOTimerEventSource *timer);
+#endif
     void uncoveredDisplayMemory(uint32_t runningKhz, const char *why);
     bool programMemory(uint32_t before, uint32_t after, bool force = false);
     void programGpuMc(uint32_t dramKhz, bool logDump = false);
@@ -251,6 +263,7 @@ void framesStarted()
 #include "SwitchDisplayMemoryEMC.h"
 #include "SwitchEMCClock.h"
 #include "SwitchEMCFixed.h"
+#include "SwitchEMCMinerva.h"
 
 SwitchEMC *SwitchEMC::create(char *why, size_t size)
 {
@@ -281,6 +294,9 @@ void SwitchEMC::free()
 {
     dropSource(loop, actmon);
     dropSource(loop, memorySignal);
+#if SWITCH_BOARD_ICOSA
+    dropSource(loop, minervaTimer);
+#endif
     for (IOInterruptEventSource *source : signal)
         dropSource(loop, source);
     OSSafeReleaseNULL(loop);
@@ -303,6 +319,9 @@ bool SwitchEMC::setup(char *why, size_t size)
     if (rows < 0 || err) {
         car = switch_mmio_map(switchclk::kCarPA, 0x1000);
         now = carEmcKhz();
+#if SWITCH_BOARD_ICOSA
+        now = raiseIcosaEmc(now);
+#endif
         if (!useFixedRate(now)) {
             snprintf(why, size, "the BPMP gave no EMC table or rate (%d) and CLK_SOURCE_EMC reads no rate",
                      rows < 0 ? rows : err);
@@ -348,6 +367,9 @@ bool SwitchEMC::setup(char *why, size_t size)
         return false;
     }
     memorySignal->enable();
+#if SWITCH_BOARD_ICOSA
+    startMinervaTraining();
+#endif
     for (IOInterruptEventSource *&source : signal) {
         source = IOInterruptEventSource::interruptEventSource(this, &SwitchEMC::signalFired);
         if (!source || loop->addEventSource(source) != kIOReturnSuccess) {

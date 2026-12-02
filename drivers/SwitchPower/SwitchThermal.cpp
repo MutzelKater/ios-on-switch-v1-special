@@ -831,9 +831,8 @@ bool SwitchThermal::armAlert(int soc, int pcb)
 
 #if SWITCH_BOARD_ICOSA
 namespace {
-// CONTROL1 as L4T's icosa-sku0.dtb max77621@1b asks for it and hekate's HOS configuration leaves it: remote sense,
-// falling slew, active discharge, 12 mV/us (max8973-regulator.c max8973_init_dcdc; hekate
-// MAX77621_CPU_CTRL1_HOS_DEFAULT).
+// CONTROL1 as hekate's HOS configuration leaves it (bdk/power/max7762x.h MAX77621_CPU_CTRL1_HOS_DEFAULT): remote
+// sense, NFSR, active discharge, 12 mV/us.
 constexpr uint8_t kMax77621Control1 = 0xb0;
 // L4T's speedo ID 3 rows (clk-tegra124-dfll-fcpu.c CPU_CVB_TABLE_ODN): min_millivolts, max_millivolts.
 constexpr unsigned kOdnMinMicroVolts = 825000, kOdnMaxMicroVolts = 1257000;

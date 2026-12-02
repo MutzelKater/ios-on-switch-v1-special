@@ -62,6 +62,7 @@ kernel_driver(
         "drivers/TegraGM20B",
         "drivers/TegraGPIO",
         "drivers/TegraI2C",
+        "drivers/TegraMinerva",
         "kits/SwitchBoard",
         "kits/SwitchCAR",
         "kits/SwitchIdle",
@@ -86,6 +87,7 @@ kernel_driver(
     hdr_deps = [
         "diagnostics/switch",
         "drivers/SwitchBrightness",
+        "drivers/SwitchSuspend",
         "drivers/TegraBPMP",
         "drivers/TegraI2C",
         "kits/SwitchBoard",
