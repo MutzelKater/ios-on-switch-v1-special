@@ -43,7 +43,7 @@
 
 <img src="assets/switch-v1.jpg" alt="A Switch v1 showing the iPadOS 17 Home Screen" width="480">
 
-iPadOS 17 running directly on a first-generation Switch: HAC-001, unpatched, a Tegra X1 (T210) on the Icosa board. The
+iPadOS 26.2 running directly on a first-generation Switch: HAC-001, unpatched, a Tegra X1 (T210) on the Icosa board. The
 kernel is Apple's XNU built from Apple's published source, with drivers for the Switch's hardware. Everything else
 comes from the iPadOS IPSW, which the build downloads from Apple. You boot it from hekate, the same way people boot
 Android or Linux.
@@ -87,11 +87,11 @@ console.
 
 | Part | State | Notes |
 |---|---|---|
-| Home Screen, apps, Settings | ✅ Works | Slow in places (see memory and GPU) |
-| Touch | ✅ Works | |
-| Power and volume buttons | ✅ Works | |
-| Brightness | ✅ Works | PWM0 backlight |
-| Battery and charging | ✅ Works | Level and charging state are reported |
+| Home Screen, apps, Settings |  Works | Slow in places (see memory and GPU) |
+| Touch |  Works | |
+| Power and volume buttons |  Works | |
+| Brightness |  Works | PWM0 backlight |
+| Battery and charging |  Works | Level and charging state are reported |
 | Rotation | ✅ Works | LSM6DS3H motion sensor, the v1's mount matrix |
 | Bluetooth | ✅ Works | Pairs with AirPods and the like |
 | Audio | ✅ Works | Speaker output. It sounds treble-heavy: the v1 has no EQ tuned for it yet |
