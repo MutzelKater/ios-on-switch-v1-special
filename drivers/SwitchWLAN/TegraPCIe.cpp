@@ -31,6 +31,8 @@
 // training), bounded, as Linux and nxk do.
 #include <IOKit/IOLib.h>
 #include <kern/clock.h>
+#include <kern/debug.h>
+#include <pexpert/pexpert.h>
 #include "SwitchWLANPrivate.h"
 #include "SwitchWLANDma.h"
 #include "../TegraI2C/TegraI2C.h"
@@ -170,7 +172,13 @@ enum : uint32_t {
 
 constexpr uint32_t kAuxMuxLp0[3] = {1u << 29, 1u << 30, 1u << 31};  // CLAMP_EN, CLAMP_EN_EARLY, VCORE_DOWN
 constexpr uint32_t kLane0FunctionMask = 3u << 12;                   // pcie-0 function 0 = pcie-x1
+#if !SWITCH_BOARD_ICOSA
 constexpr uint32_t kLane0IddqDisable = 1u << 1;                     // FORCE_PCIE_PAD_IDDQ_DISABLE(0)
+#else
+// Lanes pcie-0..4 out of IDDQ: port 1's x1 and port 0's x4 (switchroot Linux on the v1 reads USB3_PAD_MUX 0x817fc0fe,
+// every PCIe lane's IDDQ_DISABLE set; nxk uphy_lanes does the same). Lanes 5 and 6 are USB's.
+constexpr uint32_t kPcieLanesIddqDisable = 0x1Fu << 1;
+#endif
 constexpr uint32_t kCtl1Iddq = 1u << 0, kCtl1Sleep = 3u << 1, kCtl1Enable = 1u << 3, kCtl1PwrOvrd = 1u << 4;
 constexpr uint32_t kCtl1Lockdet = 1u << 15, kCtl1Divs = (3u << 16) | (0xFFu << 20), kCtl1NdivUsb = 0x19u << 20;
 constexpr uint32_t kCtl2CalEn = 1u << 0, kCtl2CalDone = 1u << 1, kCtl2CalOvrd = 1u << 2;
@@ -274,7 +282,7 @@ constexpr uint32_t kPrivMiscClkClamps = (1u << 23) | (1u << 31);
 // as (offset, mask, value).
 constexpr uint32_t kPrivMiscClampMask = (0x7Fu << 16) | (0x7Fu << 24);
 constexpr uint32_t kPrivMiscClampThreshold = (0xFu << 16) | (0xFu << 24);
-constexpr uint32_t kVendCtl1Erpt = 1u << 13, kVendCtl2PcaEnable = 1u << 7;
+constexpr uint32_t kVendCtl1Erpt = 1u << 13;
 constexpr uint32_t kEctlT210[8][3] = {
     {0xE84, 0xFFFF, 0x0000000F},     {0xE8C, 0xFFFFu << 16, 0x0067u << 16}, {0xE90, 0xFFFFFFFF, 0x55010000},
     {0xE94, 0xFFFF, 0x00000001},     {0xEA4, 0xFFFF, 0x0000008F},           {0xEAC, 0xFFFFu << 16, 0x00C7u << 16},
@@ -563,7 +571,11 @@ bool TegraPcie::uphy(char *why, size_t whyLength)
         // USB's lane and controllers read-modify-write these two registers too (SwitchPadctl.h).
         const SwitchPadctlLocked locked;
         // Lane 0 to pcie-x1 and out of IDDQ; the other lanes' functions stay as the loader set them (XUSB's).
+#if SWITCH_BOARD_ICOSA
+        p.modify(PADCTL_USB3_PAD_MUX, kLane0FunctionMask, kPcieLanesIddqDisable);  // pcie-0 to pcie-x1 (switchroot DT)
+#else
         p.modify(PADCTL_USB3_PAD_MUX, kLane0FunctionMask, kLane0IddqDisable);  // pcie-0 to pcie-x1 (switchroot DT too)
+#endif
         IODelay(1);  // Tegra X1 TRM 22.8.4 step 8: "Wait 1 μs" before the AUX clamp release
         // AUX mux clamps off in Linux's order (aux_mux_lp0_clamp disable): CLAMP_EN, CLAMP_EN_EARLY, VCORE_DOWN.
         for (const uint32_t bit : kAuxMuxLp0) {
@@ -698,7 +710,7 @@ void TegraPcie::portEnableFinish()
 #endif
     pcie_.modify(kAfi + AFI_PEX1_CTRL, 0, kPexRst);
 #if SWITCH_BOARD_ICOSA
-    rpModify(RP_VEND_CTL2, 0, kVendCtl2PcaEnable);
+    // No PCA enable (VEND_CTL2 bit 7, nxk's): switchroot Linux on the v1 leaves it clear (0x00802804).
     rpModify(RP_VEND_CTL1, 0, kVendCtl1Erpt);
     rpModify(RP_VEND_XP, 0, kVendXpOppAck | kVendXpOppUpdateFc);
     rpModify(RP_PRIV_MISC, kPrivMiscClampMask, kPrivMiscClkClamps | kPrivMiscClampThreshold);
@@ -733,6 +745,20 @@ void TegraPcie::portEnableFinish()
     rpModify(RP_L1_PM_SS_CYA, (3u << 16) | (0x1Fu << 19), (1u << 16) | (7u << 19));
     rpModify(RP_PRIV_MISC, kPrivMiscPrsntMask, kPrivMiscPrsnt);  // presence detection overridden: present
 }
+
+#if SWITCH_BOARD_ICOSA
+namespace {
+// Boot-arg switch-wlan-dump: the SoC blocks around PCIe as they stand right before the first configuration read, to
+// the kernel log, then a panic so the panic log (which carries the kernel log) keeps them. Same blocks and layout as
+// the d.sh dump from switchroot Linux, for a diff. Let the panic warm-reset by itself so the next boot saves it.
+void dumpBlock(const char *name, const Mmio &m, uint32_t from, uint32_t to)
+{
+    for (uint32_t o = from; o < to; o += 16) {
+        IOLog("WD %s %04x: %08x %08x %08x %08x\n", name, o, m.r32(o), m.r32(o + 4), m.r32(o + 8), m.r32(o + 12));
+    }
+}
+}  // namespace
+#endif
 
 // AFI configuration window 0 aimed at the page holding `address` (tegra_pcie_conf_offset, bus 1 device 0; nxk
 // cfg_read): FPCI type-1 extended configuration space starts at 0xfe10000000.
@@ -781,6 +807,29 @@ bool TegraPcie::enumerate(Endpoint &ep, char *why, size_t whyLength)
     rpWrite(CFG_COMMAND, (rpRead(CFG_COMMAND) & 0xFFFF) | kCmdMemory | kCmdMaster);
 
     pcieMark(SWITCH_MARK_PCIE_ENUM + 2);  // the first configuration read across the link next
+#if SWITCH_BOARD_ICOSA
+    uint32_t dump = 0;
+    if (PE_parse_boot_argn("switch-wlan-dump", &dump, sizeof(dump)) && dump) {
+        Mmio afi = pcie_;
+        afi.base += kAfi;
+        Mmio rp = pcie_;
+        rp.base += kRp;
+        Mmio pmc = pmc_;
+        pmc.base += 0x400;
+        // The panic log keeps the tail of the kernel log: the PCIe blocks go last.
+        dumpBlock("car", car_, 0, 0x600);
+        dumpBlock("pmc", pmc, 0, 0x400);
+        dumpBlock("gpio", gpio_, 0, 0x800);
+        dumpBlock("pinmux", pinmux_, 0, 0x400);
+        dumpBlock("padctl", padctl_, 0, 0x400);
+        dumpBlock("rp1", rp, 0, 0x100);
+        dumpBlock("rp1", rp, 0xe00, 0x1000);
+        dumpBlock("afi", afi, 0, 0x200);
+        dumpBlock("mselect", mselect_, 0, 0x100);
+        IODelay(500000);
+        panic("SwitchWLAN: switch-wlan-dump done (registers before the first configuration read are in the log above)");
+    }
+#endif
     const uint32_t id = epConfigRead(CFG_ID);
     pcieMark(SWITCH_MARK_PCIE_ENUM + 3);  // it answered
     if (id == 0 || id == 0xFFFFFFFF) {
@@ -970,7 +1019,14 @@ StepStatus TegraPcie::step(Endpoint &ep, char *why, size_t whyLength, uint32_t &
         case kPhaseModResetLow:
             moduleResetHigh();
             phase_ = kPhaseModResetHigh;
+#if SWITCH_BOARD_ICOSA
+            // switchroot Linux raises WL_REG_ON at boot (a gpio-hog), seconds before PCIe probes. Given 100 ms from a
+            // cold power-on, the v1's BCM4356 trained the link but never answered its first configuration read; it
+            // only came up on a warm boot that followed one that had powered it (2 December).
+            waitMs = 1000;
+#else
             waitMs = 100;
+#endif
             return StepStatus::kWaitMs;
         case kPhaseModResetHigh:
             if (mode_ == kModeRestart) {

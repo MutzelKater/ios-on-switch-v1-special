@@ -95,6 +95,7 @@
 #include "SwitchMonotonicClock.h"
 #include "SwitchPower.h"
 #include "SwitchRtcWake.h"
+#include "../SwitchSuspend/SwitchWake.h"
 #include "../../kits/SwitchMMIO/SwitchMMIOKernel.h"
 
 // NOLINTNEXTLINE(readability-redundant-declaration): not every kernel configuration's headers declare it
@@ -164,6 +165,20 @@ int moduleClockOn()
                "SwitchPMIC: Wi-Fi/Bluetooth 32 kHz clock on (CNFG1_32K %#04x -> %#04x, AME_GPIO %#04x -> %#04x)", cnfg,
                cnfgOn, ame, ameOn);
     }
+#if SWITCH_BOARD_ICOSA
+    // Every MAX77620 register as this boot found them (0x00..0x5f; only the 32 kHz bits above are ours by now), for a diff
+    // against switchroot Linux's i2cdump: the v1's Wi-Fi came up after a Linux session but not from a cold boot after
+    // iOS (2 December). Logged every boot to power.log.
+    for (uint8_t row = 0; row < 0x60; row += 0x10) {
+        uint8_t v[16] = {};
+        for (uint8_t i = 0; i < 16; ++i)
+            (void)readByte(kPmic, static_cast<uint8_t>(row + i), &v[i]);
+        switch_power_journal("SwitchPMIC: at boot %02x: %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x "
+                             "%02x %02x %02x",
+                             row, v[0], v[1], v[2], v[3], v[4], v[5], v[6], v[7], v[8], v[9], v[10], v[11], v[12], v[13],
+                             v[14], v[15]);
+    }
+#endif
     return err;
 }
 
