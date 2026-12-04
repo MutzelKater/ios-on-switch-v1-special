@@ -4,6 +4,14 @@
 #include "TegraGM20BNapll.h"
 
 #define FIXED_PLL_MARGIN_PCT 20
+/* The Switch v1 runs its fixed PLL at the rate L4T's NA table gives the ceiling: 768 MHz at 968.75 mV for the test
+ * console, Horizon's docked GPU clock. 614.4 MHz (a 20% margin) held through HW Test on 1 December 2026. */
+#define ICOSA_FIXED_PLL_MARGIN_PCT 0
+#if SWITCH_BOARD_ICOSA
+#define BOARD_FIXED_PLL_MARGIN_PCT ICOSA_FIXED_PLL_MARGIN_PCT
+#else
+#define BOARD_FIXED_PLL_MARGIN_PCT FIXED_PLL_MARGIN_PCT
+#endif
 #define GPU_NAPLL_TARGET_KHZ 921600u
 #define GPU_FIXED_TARGET_KHZ 768000u
 #define BOOT_KHZ 76800
@@ -117,7 +125,7 @@ int tgm_clk_raise(char *line, unsigned int len)
 					   tegra_gm20b_dvfs_na_uv, speedo, &na_best);
 #if SWITCH_BOARD_ICOSA
 	/* T210 NA voltages sit near the ceiling: the fixed PLL's margin is taken on the frequency, not the voltage */
-	fixed_khz = tgm_fixed_select_rate_khz(GPU_FIXED_TARGET_KHZ, ceil_uv, FIXED_PLL_MARGIN_PCT,
+	fixed_khz = tgm_fixed_select_rate_khz(GPU_FIXED_TARGET_KHZ, ceil_uv, ICOSA_FIXED_PLL_MARGIN_PCT,
 					      tegra_gm20b_dvfs_khz, tegra_gm20b_dvfs_na_uv, speedo,
 					      &fixed_best);
 #else
@@ -143,7 +151,7 @@ int tgm_clk_raise(char *line, unsigned int len)
 	ret = tegra_gm20b_rail_get_uv(&uv);
 	nvxnu_step("tegra-gm20b: CLK step: chip %03x speedo %d ceil %d uV (NA %u/%u kHz, "
 		   "fixed +%d%% %u/%u kHz); VDD_GPU %d uV (ret %d)\n",
-		   chipset, speedo, ceil_uv, na_khz, na_best, FIXED_PLL_MARGIN_PCT, fixed_khz,
+		   chipset, speedo, ceil_uv, na_khz, na_best, BOARD_FIXED_PLL_MARGIN_PCT, fixed_khz,
 		   fixed_best, uv, ret);
 
 	/* Converge rail to ceil_uv before raising the clock; rail_set_uv clamps to GPU_UV_CEIL. */
