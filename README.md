@@ -57,23 +57,77 @@ the clock tables or the screen, so the v1 build is picked at build time with `--
 
 ## Status
 
-It boots to the Home Screen. The first boot was on 30 November 2026, iPadOS 17.7.11.
+It boots to the Home Screen and is usable, with gaps. The first boot was on 30 November 2026 with iPadOS 17.7.11; the
+current test builds are iPadOS 27.2 (`--config=ios27`). This section is the state as of 3 December 2026, on one test
+console.
 
-| Works | Not yet |
+### The console
+
+| | |
 |---|---|
-| Home Screen and apps | Sleep |
-| Touch, power and volume buttons | Memory clock: stays at hekate's 800 MHz (1600 MHz is in progress) |
-| Brightness | Shut Down hangs on a black screen: hold POWER |
-| Charging and battery level | USB devices plugged into the Switch (drives, keyboards): untested |
-| GPU (Metal), at 614.4 MHz | Video decode: untested |
-| CPU up to 1785 MHz | |
-| Wi-Fi and Bluetooth | |
-| Audio (the speaker sounds treble-heavy) | |
-| Rotation | |
-| USB to a Mac | |
+| Model | HAC-001, first-generation Switch, unpatched (RCM through hekate) |
+| SoC | NVIDIA Tegra X1, T210 ("Erista"), Icosa board |
+| CPU | 4× Cortex-A57 (the A53 cluster is unused) |
+| GPU | Maxwell GM20B (B1), 256 cores |
+| RAM | 4 GB LPDDR4 (Samsung on the test console) |
+| Screen | 6.2" 1280×720 LCD |
+| Wi-Fi and Bluetooth | Broadcom BCM4356 combo module (Wi-Fi on PCIe, Bluetooth on UART) |
+| Power | MAX77620 PMIC, MAX77621 CPU and GPU regulators, BQ24193 charger, BM92T36 USB-PD |
+| Storage | the microSD card. The eMMC (Horizon) isn't touched |
 
-The CPU boost sometimes freezes a boot. If it does, add `switch-no-dfll` to the boot arguments to stay at hekate's
-CPU clock. [ERISTA.md](ERISTA.md) has the details of each part.
+### Software
+
+- **Kernel:** Apple's XNU, built from Apple's published source, with drivers for the Switch's hardware.
+- **Userland:** iPadOS itself, from Apple's IPSW, which the build downloads.
+- **Jailbreak:** a rootless Sileo bootstrap with ElleKit is built in. Development builds add OpenSSH.
+- **Boot:** hekate (L4T launch) → U-Boot → XNU. A cold boot takes about 3 minutes to reach the Home Screen; the first
+  boot after an install takes a few minutes longer.
+
+### Features
+
+| Part | State | Notes |
+|---|---|---|
+| Home Screen, apps, Settings | ✅ Works | Slow in places (see memory and GPU) |
+| Touch | ✅ Works | |
+| Power and volume buttons | ✅ Works | |
+| Brightness | ✅ Works | PWM0 backlight |
+| Battery and charging | ✅ Works | Level and charging state are reported |
+| Rotation | ✅ Works | LSM6DS3H motion sensor, the v1's mount matrix |
+| Bluetooth | ✅ Works | Pairs with AirPods and the like |
+| Audio | ✅ Works | Speaker output. It sounds treble-heavy: the v1 has no EQ tuned for it yet |
+| USB to a Mac | ✅ Works | Device mode. SuperSpeed needs the PCIe bring-up to have run, since the two share a PLL |
+| GPU (Metal) | ✅ Works | 768 MHz at 968.75 mV, the rate L4T's table gives this chip at that voltage |
+| CPU clock | ⚠️ Mostly | 1785 MHz on the DFLL. About one boot in several freezes when the DFLL drops out of closed loop. `switch-no-dfll` avoids it and leaves the CPU at hekate's 998 MHz |
+| Wi-Fi | ⚠️ Unreliable | The PCIe controller now matches switchroot Linux register for register, and Wi-Fi has come up and connected. But on most cold boots the chip never answers its first configuration request: the boot stalls about 40 s, then panics. Boot with `switch-no-wlan` until this is fixed |
+| Memory clock | ⚠️ 800 MHz | hekate leaves it at 800 MHz. Switching to 1600 MHz from the kernel corrupted memory, so it's off (opt-in `switch-emc-khz`). Linux runs this RAM at 1600 MHz, so it's a driver problem, not the hardware. This is the main cause of the lag on the lock screen and widgets |
+| Shut Down | ❌ Hangs | The screen goes black and the console stays on. Hold POWER |
+| Sleep | ❌ Off | Needs the panel's cold init and T210 warmboot. `switch-no-sleep` keeps the system awake |
+| USB devices plugged into the Switch | ❌ Not working | Drives and keyboards (host mode) |
+| Video decode | ❓ Untested | Off with `switch-no-nvdec` |
+| Joy-Con, dock and TV out | ❓ Untested on the v1 | |
+
+### Booting it
+
+Recommended boot arguments for now (`switchroot/ios/bootargs.txt`):
+
+```text
+-v switch-no-sleep switch-no-nvdec switch-no-wlan
+```
+
+Add `switch-no-dfll` if a boot freezes with the CPU boost. If a boot panics, let it reset on its own: the next boot
+saves the panic log to the Data volume. Holding POWER loses it.
+
+### What's next
+
+1. **Wi-Fi on a cold boot.** The controller side is settled; what's left is why the BCM4356 doesn't finish starting
+   on our boots.
+2. **Memory at 1600 MHz,** by porting L4T's T210 EMC driver. A register snapshot of Linux running at 1600 MHz on this
+   console is the reference.
+3. **The DFLL freeze,** so the CPU boost can stay on.
+4. **Shut Down, then sleep.**
+5. **USB host mode, the speaker EQ and video decode.**
+
+[ERISTA.md](ERISTA.md) has the details of each part.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -94,7 +148,7 @@ Toolchain (`xcodebuild -downloadComponent MetalToolchain`) and [Bazelisk](https:
 3. Create `switchroot/ios/bootargs.txt` on the card's FAT partition with the first-boot arguments:
 
    ```text
-   -v switch-no-sleep switch-no-nvdec
+   -v switch-no-sleep switch-no-nvdec switch-no-wlan
    ```
 
 4. In hekate, run `install-ios.bin` from Payloads, pick the image and the `userdata` partition, and press VOL+. It ends

@@ -87,10 +87,10 @@ in RCM, since a plain reboot of an unpatched console starts Horizon instead of h
 ## Phases
 
 Done: 1 to 3, the brightness of 4, 6, 8 and most of 9. On 30 November 2026 the test console booted iPadOS 17.7.11 to the
-Home Screen with the first-boot arguments; by 2 December the GPU (614.4 MHz), the CPU on the DFLL (1785 MHz), audio,
-Bluetooth, Wi-Fi, rotation and USB to a Mac work, booted with `-v switch-no-sleep switch-no-nvdec`. Open: the memory
-clock (7), sleep (10), Shut Down, which hangs at the end, an occasional freeze of the DFLL's closed loop (then
-`switch-no-dfll`), USB host mode, NVDEC, and a speaker EQ for the v1. The OLED's boot script and ADT come out
+Home Screen with the first-boot arguments; by 3 December the GPU (768 MHz), the CPU on the DFLL (1785 MHz), audio,
+Bluetooth, rotation and USB to a Mac work, booted with `-v switch-no-sleep switch-no-nvdec switch-no-wlan`. Open:
+Wi-Fi on a cold boot (9), the memory clock (7), sleep (10), Shut Down, which hangs at the end, an occasional freeze of
+the DFLL's closed loop (then `switch-no-dfll`), USB host mode, NVDEC, and a speaker EQ for the v1. The OLED's boot script and ADT come out
 byte-identical.
 
 1. **Build host.** A Mac with the pinned Xcode. Nothing below builds without it.
@@ -128,7 +128,8 @@ byte-identical.
    as L4T's probe leaves it), hekate's HOS CONTROL1/2, voltage through VOUT_DVS, on and off with VOUT bit 7. L4T's
    `NA_FREQ_CVB_TABLE` row for speedo ID 3 (810..1150 mV, 921.6 MHz top; `icosa_gpu_table_test`), the GPU speedo
    converted as L4T does on a T210. First runs cap VDD_GPU at 968.75 mV, where the table rates 768 MHz at GPU speedo 2093; the B1 runs the fixed
-   PLL (the NAPLL is C1-only), 20% below that in frequency (`tgm_fixed_select_rate_khz`): 614.4 MHz. The first hardware
+   PLL (the NAPLL is C1-only). 614.4 MHz, 20% below that in frequency (`tgm_fixed_select_rate_khz`), held through HW
+   Test on 1 December; since 3 December the v1 takes no margin and runs 768 MHz at that voltage. The first hardware
    runs (1 December 2026) stayed at 76.8 MHz: the OLED's picker took the 20% on the voltage, which no T210 row fits.
    At 76.8 MHz HW Test's heavy GPU tests ran into context-switch timeouts, and the recovery left a present waiting
    on a killed channel: three SwitchDisplay "not completed in 10000 ms" panics. Then drop `switch-no-gpu`.
@@ -140,7 +141,11 @@ byte-identical.
    MSELECT bit 24 off and 28 on, `AFI_PEX_CTRL` CLKREQ_EN off (0x19), the CLKREQ pad a tristated input, PH0 ("Wi-Fi
    RF Disable") driven low, port 0 given its clock and PERST# pulse and then disabled before enumeration, PCIEXCLK
    held while the AFI is programmed, and L4T's full root port setup, completion timeout included. Without MSELECT
-   and CLKREQ_EN as Linux has them, the first configuration read of the endpoint never completed. The PCIe bring-up
+   and CLKREQ_EN as Linux has them, the first configuration read of the endpoint never completed. It still doesn't on
+   most cold boots (3 December): the link trains, then the first read is retried for about 40 s and ends in an SError,
+   so the chip looks to answer "not ready" without end. The PMIC (all 96 registers), the lanes' IDDQ and PCA were
+   compared with Linux and ruled out; boot with `switch-no-wlan` meanwhile. `switch-wlan-dump` prints the PCIe-side
+   registers just before that read and panics, for a diff against switchroot Linux. The PCIe bring-up
    also calibrates the UPHY PLL that USB's SuperSpeed lane runs on. NVDEC is untested (`switch-no-nvdec`).
 10. **Sleep (SC7).** Last, because it depends on the panel cold init and T210 warmboot.
 
