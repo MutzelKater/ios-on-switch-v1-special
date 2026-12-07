@@ -107,6 +107,14 @@ py_binary(
     deps = [":image_lib"],
 )
 
+# Make a ZIP whose contents can be extracted to the SD card's FAT partition.
+py_binary(
+    name = "package_sd",
+    srcs = ["package_sd.py"],
+    imports = ["../.."],
+    deps = [":lib"],
+)
+
 py_test(
     name = "cryptex_record_test",
     size = "small",
