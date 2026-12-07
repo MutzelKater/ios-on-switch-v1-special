@@ -132,4 +132,4 @@ jobs:
             out/${{ steps.version.outputs.file }}.enc
             out/${{ steps.version.outputs.file }}.enc.sha256
           if-no-files-found: error
-          retention-days: 1
+          retention-days: 3
