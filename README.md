@@ -157,6 +157,22 @@ Toolchain (`xcodebuild -downloadComponent MetalToolchain`) and [Bazelisk](https:
 
 The build fetches only the parts of the IPSW it needs, so there's nothing to download by hand.
 
+### Make a copy-ready ZIP
+
+After `//:image` succeeds, the generated folder can be packaged without writing to a physical disk:
+
+```sh
+bazel run //tools/install:package_sd -- --image IOS17 --ios-label "iPadOS 17.7.11"
+```
+
+For an iPadOS 27.2 image, use `--config=ios27` when building and pass `--image IOS27 --ios-label "iPadOS 27.2"`
+when packaging. The ZIP contains the image parts, Hekate payload/menu files, first-boot arguments and a Japanese install
+note. Extract its contents directly to the SD card's FAT32/exFAT partition; do not copy the ZIP itself. This packaging
+step does not format or write to a disk.
+
+The image itself contains files obtained from Apple's IPSW. Do not publish or redistribute the generated ZIP; keep it
+for your own installation. The build still requires the pinned macOS/Xcode environment described above.
+
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ## Contributing
