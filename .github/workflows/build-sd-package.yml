@@ -27,6 +27,38 @@ jobs:
     steps:
       - uses: actions/checkout@v7.0.1
 
+      # iPadOS 27 needs tens of GB for decrypted OS images, Cryptexes, and translated volumes.
+      # Keep the exact Xcode build pinned by bazel/host/xcode.bzl and remove unused runner payloads.
+      - name: Free disk space
+        shell: bash
+        run: |
+          set -euo pipefail
+          df -h /
+          build="$(sed -n 's/^    "build": "\(.*\)",$/\1/p' bazel/host/xcode.bzl)"
+          keep=""
+          for app in /Applications/Xcode*.app; do
+            if [ "$( /usr/libexec/PlistBuddy -c 'Print :ProductBuildVersion' "$app/Contents/version.plist" 2>/dev/null || true )" = "$build" ]; then
+              keep="$(cd "$app" && pwd -P)"
+              break
+            fi
+          done
+          if [ -z "$keep" ]; then
+            echo "::error::No Xcode $build on this runner."
+            exit 1
+          fi
+          echo "Keeping $keep"
+          for app in /Applications/Xcode*.app; do
+            if [ "$(cd "$app" && pwd -P)" != "$keep" ]; then
+              sudo rm -rf "$app"
+            fi
+          done
+          sudo xcode-select -s "$keep/Contents/Developer"
+          xcrun simctl runtime delete all >/dev/null 2>&1 || true
+          sudo rm -rf ~/Library/Android /usr/local/share/dotnet ~/.dotnet ~/hostedtoolcache /Users/runner/hostedtoolcache \
+            /Library/Developer/CoreSimulator/Volumes ~/Library/Developer/CoreSimulator/Caches || true
+          df -h /
+
+
       - name: Check private package password
         shell: bash
         env:
@@ -45,7 +77,7 @@ jobs:
         with:
           cache: sd-image
           buildbuddy-api-key: ${{ secrets.BUILDBUDDY_API_KEY }}
-          upload: false
+          upload: true
 
       - name: Select the requested iPadOS build
         id: version
