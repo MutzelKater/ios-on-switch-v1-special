@@ -1,0 +1,103 @@
+name: Build encrypted Switch V1 SD package
+
+on:
+  workflow_dispatch:
+    inputs:
+      ios_version:
+        description: iPadOS image to build
+        required: true
+        type: choice
+        default: "27"
+        options:
+          - "27"
+          - "17"
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: sd-image-${{ inputs.ios_version }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: xcode-27
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v7.0.1
+
+      - name: Check private package password
+        shell: bash
+        env:
+          SD_PACKAGE_PASSWORD: ${{ secrets.SD_PACKAGE_PASSWORD }}
+        run: |
+          if [ -z "$SD_PACKAGE_PASSWORD" ]; then
+            echo "::error::Add SD_PACKAGE_PASSWORD in Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+          if [ "${#SD_PACKAGE_PASSWORD}" -lt 20 ]; then
+            echo "::error::SD_PACKAGE_PASSWORD must be at least 20 characters."
+            exit 1
+          fi
+
+      - uses: ./.github/actions/bazel
+        with:
+          cache: sd-image
+          buildbuddy-api-key: ${{ secrets.BUILDBUDDY_API_KEY }}
+          upload: false
+
+      - name: Select the requested iPadOS build
+        id: version
+        shell: bash
+        env:
+          IOS_VERSION: ${{ inputs.ios_version }}
+        run: |
+          if [ "$IOS_VERSION" = "27" ]; then
+            echo "config=--config=ios27" >> "$GITHUB_OUTPUT"
+            echo "image=IOS27" >> "$GITHUB_OUTPUT"
+            echo "label=iPadOS 27.2" >> "$GITHUB_OUTPUT"
+            echo "file=ios-on-switch-v1-icosa-ipados27.2-sd.zip" >> "$GITHUB_OUTPUT"
+          else
+            echo "config=--config=ios17" >> "$GITHUB_OUTPUT"
+            echo "image=IOS17" >> "$GITHUB_OUTPUT"
+            echo "label=iPadOS 17.7.11" >> "$GITHUB_OUTPUT"
+            echo "file=ios-on-switch-v1-icosa-ipados17.7.11-sd.zip" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build the Icosa install image
+        shell: bash
+        run: |
+          bazel run --config=icosa --config=release \
+            "${{ steps.version.outputs.config }}" \
+            --//install:prebuilt=local //:image -- --out out/sd
+
+      - name: Package the FAT-partition files
+        shell: bash
+        run: |
+          bazel run //tools/install:package_sd -- \
+            --source out/sd \
+            --output "out/${{ steps.version.outputs.file }}" \
+            --image "${{ steps.version.outputs.image }}" \
+            --ios-label "${{ steps.version.outputs.label }}"
+
+      - name: Encrypt the package for the repository owner
+        shell: bash
+        env:
+          SD_PACKAGE_PASSWORD: ${{ secrets.SD_PACKAGE_PASSWORD }}
+          PACKAGE: out/${{ steps.version.outputs.file }}
+        run: |
+          set +x
+          openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt \
+            -in "$PACKAGE" -out "$PACKAGE.enc" \
+            -pass env:SD_PACKAGE_PASSWORD
+          shasum -a 256 "$PACKAGE.enc" > "$PACKAGE.enc.sha256"
+
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: switch-ios-v1-${{ inputs.ios_version }}-encrypted-sd-package
+          path: |
+            out/${{ steps.version.outputs.file }}.enc
+            out/${{ steps.version.outputs.file }}.enc.sha256
+          if-no-files-found: error
+          retention-days: 1
