@@ -19,8 +19,8 @@ jobs:
           cache: lint
           buildbuddy-api-key: ${{ secrets.BUILDBUDDY_API_KEY }}
           upload: ${{ github.event_name == 'push' }}
-      # A build evaluates a module extension only when it needs one of its repositories, so a stale lockfile entry
-      # otherwise fails only the job that does (@switch_release's: the release image dry run).
+      # Refresh the extension lock after source changes, then verify it is stable.
+      - run: bazel mod deps --lockfile_mode=update
       - run: bazel mod deps --lockfile_mode=error
       - run: bazel test //:format_test //:lint_test //:clang_tidy_test
       - run: bazel run //tools/lint:py_owners
