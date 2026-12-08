@@ -11,10 +11,15 @@ on:
         options:
           - "27"
           - "17"
+      source_run_id:
+        description: Successful CI run ID containing the release-assets artifact
+        required: true
+        type: number
+        default: 47981524556
 
 permissions:
   contents: read
-  actions: write
+  actions: read
 
 concurrency:
   group: sd-image-${{ inputs.ios_version }}
@@ -27,8 +32,27 @@ jobs:
     steps:
       - uses: actions/checkout@v7.0.1
 
-      # iPadOS 27 needs tens of GB for decrypted OS images, Cryptexes, and translated volumes.
-      # Keep the exact Xcode build pinned by bazel/host/xcode.bzl and remove unused runner payloads.
+      - name: Download preserved release assets
+        uses: actions/download-artifact@v8.0.2
+        with:
+          name: release-assets
+          repository: ${{ github.repository }}
+          run-id: ${{ inputs.source_run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/release-assets
+
+      - name: Verify preserved assets
+        shell: bash
+        env:
+          ASSETS: ${{ runner.temp }}/release-assets
+        run: |
+          set -euo pipefail
+          test -s "$ASSETS/ios-on-switch-lmao-0.1.0-image-inputs.tar"
+          test -s "$ASSETS/ios-on-switch-lmao-0.1.0-host-tools-darwin-arm64.tar"
+          test -s "$ASSETS/ios-on-switch-lmao-0.1.0-sd.zip"
+          (cd "$ASSETS" && shasum -a 256 -c SHA256SUMS)
+
+      # iPadOS images need substantial temporary disk space.
       - name: Free disk space
         shell: bash
         run: |
@@ -58,7 +82,6 @@ jobs:
             /Library/Developer/CoreSimulator/Volumes ~/Library/Developer/CoreSimulator/Caches || true
           df -h /
 
-
       - name: Check private package password
         shell: bash
         env:
@@ -79,6 +102,9 @@ jobs:
           buildbuddy-api-key: ${{ secrets.BUILDBUDDY_API_KEY }}
           upload: true
 
+      - name: Refresh Bazel module lock
+        run: bazel mod deps --lockfile_mode=update
+
       - name: Select the requested iPadOS build
         id: version
         shell: bash
@@ -97,16 +123,22 @@ jobs:
             echo "file=ios-on-switch-v1-icosa-ipados17.7.11-sd.zip" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Build the Icosa install image
+      - name: Build Icosa image using preserved release assets
         shell: bash
+        env:
+          RELEASE_DIR: ${{ runner.temp }}/release-assets
         run: |
+          set -euo pipefail
           bazel run --config=icosa --config=release \
             "${{ steps.version.outputs.config }}" \
-            --//install:prebuilt=local //:image -- --out out/sd
+            --repo_env=SWITCH_RELEASE_DIR="$RELEASE_DIR" \
+            --//install:prebuilt=release \
+            //:image -- --out out/sd
 
       - name: Package the FAT-partition files
         shell: bash
         run: |
+          set -euo pipefail
           bazel run //tools/install:package_sd -- \
             --source out/sd \
             --output "out/${{ steps.version.outputs.file }}" \
