@@ -102,8 +102,11 @@ jobs:
             - third_party/mesa/bazel/repos.bzl
           cache-save: false
           bazelrc: build --show_progress_rate_limit=30
-      - name: Refresh Bazel module lock
-        run: bazel mod deps --lockfile_mode=update
+      - name: Refresh Bazel module lock using this build's assets
+        shell: bash
+        env:
+          ASSETS: ${{ runner.temp }}/assets
+        run: bazel mod deps --repo_env=SWITCH_RELEASE_DIR="$ASSETS" --lockfile_mode=update
       - name: Check the image builder runs no compiler and nothing of Xcode
         env:
           ASSETS: ${{ runner.temp }}/assets
