@@ -60,6 +60,7 @@ jobs:
           name: release-assets
           path: ${{ runner.temp }}/dist
           if-no-files-found: error
+          retention-days: 90
       - if: inputs.upload && !cancelled()
         uses: ./.github/actions/bazel-save
         with:
@@ -101,7 +102,8 @@ jobs:
             - third_party/mesa/bazel/repos.bzl
           cache-save: false
           bazelrc: build --show_progress_rate_limit=30
-      # The action graph, before anything runs: a regression is named by its actions, not by the first one to fail.
+      - name: Refresh Bazel module lock
+        run: bazel mod deps --lockfile_mode=update
       - name: Check the image builder runs no compiler and nothing of Xcode
         env:
           ASSETS: ${{ runner.temp }}/assets
