@@ -1,6 +1,8 @@
 name: Build encrypted Switch V1 SD package
 
 on:
+  push:
+    branches: [feature/64gb-sd-support]
   workflow_dispatch:
     inputs:
       ios_version:
