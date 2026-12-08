@@ -42,9 +42,10 @@ partitions to make it fit.
 ## Build a copy-ready package
 
 Use the repository's **Build encrypted Switch V1 SD package** Actions workflow and
-select iPadOS 27.2. After a successful run, decrypt the artifact using the
-repository's instructions, verify its SHA-256 file, and extract the ZIP contents
-to the root of the FAT32/exFAT partition. The ZIP itself is not copied as a file.
+select iPadOS 27.2. After a successful run, download both artifact files and verify
+the encrypted ZIP against its SHA-256 file before decrypting it. Then extract the
+decrypted ZIP contents to the root of the FAT32/exFAT partition. The ZIP itself is
+not copied as a file.
 
 The workflow artifact is encrypted and short-lived. Keep the password in the
 repository Actions secret `SD_PACKAGE_PASSWORD`; never put it in a commit, issue,
