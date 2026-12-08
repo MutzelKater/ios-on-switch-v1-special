@@ -183,14 +183,22 @@ The repository includes a manual cloud-build workflow, so the local PC does not 
    Use a password of at least 20 characters. Do not post it in an issue or send it to anyone.
 2. Open **Actions → Build encrypted Switch V1 SD package → Run workflow**.
 3. Choose iPadOS 27.2 (the current test build) or iPadOS 17.7.11 (the version with the documented first Home Screen boot).
-4. When the run succeeds, download its encrypted artifact within 24 hours.
-5. Decrypt the `.zip.enc` file on Windows with OpenSSL, using the same password:
+4. When the run succeeds, download both files from its encrypted artifact (retained for 3 days).
+5. Verify the encrypted file against its SHA-256 file before decrypting. In PowerShell, use the actual downloaded
+   filenames:
+   ```powershell
+   $enc = Get-ChildItem *.zip.enc | Select-Object -First 1
+   $expected = (Get-Content "$($enc.Name).sha256" -Raw).Split()[0].ToLower()
+   $actual = (Get-FileHash $enc.FullName -Algorithm SHA256).Hash.ToLower()
+   if ($actual -ne $expected) { throw "SHA-256 mismatch" }
+   ```
+6. Decrypt the `.zip.enc` file on Windows with OpenSSL, using the same password:
    ```powershell
    $env:SD_PACKAGE_PASSWORD = "your-password"
-   openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in .\\package.zip.enc -out .\\package.zip -pass env:SD_PACKAGE_PASSWORD
+   openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in $enc.FullName -out .\\package.zip -pass env:SD_PACKAGE_PASSWORD
    Remove-Item Env:SD_PACKAGE_PASSWORD
    ```
-6. Extract the ZIP contents to the SD card's FAT32/exFAT partition root.
+7. Extract the ZIP contents to the SD card's FAT32/exFAT partition root.
 
 Only the encrypted ZIP is uploaded as a GitHub Actions artifact; the unencrypted package is not published as a Release.
 The workflow runs on the project's pinned macOS/Xcode runner and can take several hours. The first build may fail if
