@@ -102,8 +102,11 @@ jobs:
           buildbuddy-api-key: ${{ secrets.BUILDBUDDY_API_KEY }}
           upload: true
 
-      - name: Refresh Bazel module lock
-        run: bazel mod deps --lockfile_mode=update
+      - name: Refresh Bazel module lock using the preserved assets
+        shell: bash
+        env:
+          RELEASE_DIR: ${{ runner.temp }}/release-assets
+        run: bazel mod deps --repo_env=SWITCH_RELEASE_DIR="$RELEASE_DIR" --lockfile_mode=update
 
       - name: Select the requested iPadOS build
         id: version
