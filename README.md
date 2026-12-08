@@ -133,6 +133,8 @@ saves the panic log to the Data volume. Holding POWER loses it.
 
 ## Installing
 
+For a nominal 64 GB microSD card, see [the 64 GB card guide](docs/SD_CARD_64GB.md). The generated ZIP is capacity-agnostic; the installer checks the actual `userdata` partition against the image manifest.
+
 You need an unpatched Switch v1 that boots hekate through RCM, a microSD card, and a Mac with Xcode 27.2, its Metal
 Toolchain (`xcodebuild -downloadComponent MetalToolchain`) and [Bazelisk](https://github.com/bazelbuild/bazelisk).
 
