@@ -1,0 +1,69 @@
+name: Switch v1 image
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  image:
+    runs-on: xcode-27
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v7.0.1
+      # iOS 27's image needs tens of GB (decrypted OS image and cryptexes, their cached downloads, the translated
+      # volumes): keep only the Xcode bazel/host/xcode.bzl pins and delete what the build never uses.
+      - name: Free disk space
+        run: |
+          df -h /
+          build="$(sed -n 's/^    "build": "\(.*\)",$/\1/p' bazel/host/xcode.bzl)"
+          keep=""
+          for app in /Applications/Xcode*.app; do
+            if [ "$(/usr/libexec/PlistBuddy -c 'Print :ProductBuildVersion' "$app/Contents/version.plist" 2>/dev/null)" = "$build" ]; then
+              keep="$(cd "$app" && pwd -P)"
+              break
+            fi
+          done
+          if [ -z "$keep" ]; then
+            echo "::error::No Xcode $build on this runner."
+            exit 1
+          fi
+          echo "Keeping $keep"
+          for app in /Applications/Xcode*.app; do
+            if [ "$(cd "$app" && pwd -P)" != "$keep" ]; then
+              sudo rm -rf "$app"
+            fi
+          done
+          sudo xcode-select -s "$keep/Contents/Developer"
+          xcrun simctl runtime delete all >/dev/null 2>&1 || true
+          sudo rm -rf ~/Library/Android /usr/local/share/dotnet ~/.dotnet ~/hostedtoolcache /Users/runner/hostedtoolcache \
+            /Library/Developer/CoreSimulator/Volumes ~/Library/Developer/CoreSimulator/Caches || true
+          df -h /
+      - uses: ./.github/actions/bazel
+        with:
+          cache: v1-image
+          buildbuddy-api-key: ${{ secrets.BUILDBUDDY_API_KEY }}
+          upload: "true"
+      - run: bazel run --config=icosa --config=ios27 //:image
+      - name: Show the card's files
+        run: find out/sd -type f -exec ls -lh {} +
+      - name: Encrypt the card's files
+        env:
+          IMAGE_PASSWORD: ${{ secrets.IMAGE_PASSWORD }}
+        run: |
+          if [ -z "$IMAGE_PASSWORD" ]; then
+            echo "::error::Add a repository secret named IMAGE_PASSWORD first."
+            exit 1
+          fi
+          brew install sevenzip
+          cd out/sd
+          7zz a -t7z -mx=0 -mhe=on -p"$IMAGE_PASSWORD" "$RUNNER_TEMP/v1-sd-card.7z" bootloader switchroot
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: v1-sd-card
+          path: ${{ runner.temp }}/v1-sd-card.7z
+          compression-level: 0
+          retention-days: 3
+          if-no-files-found: error
+      - if: ${{ !cancelled() }}
+        uses: ./.github/actions/bazel-save
+        with:
+          cache: v1-image
